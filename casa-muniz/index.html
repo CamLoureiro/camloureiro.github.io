@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Casa en Muñiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400..600&display=swap">
+<style>
+/* Layout: misma identidad que el portfolio (papel cálido + azul tinta). Cabecera, visor 3D protagonista, controles debajo, paleta y supuestos. */
+:root{
+  --bg:#F3ECE1; --surface:#E4D5BE; --ink:#221A13; --muted:#6A5B47; --accent:#2C3B54; --on-accent:#F3ECE1;
+  --line:color-mix(in srgb,var(--ink) 16%,transparent);
+  --sky:#E9DFCF; --sky-3d:#dfe6ea; --ground-3d:#b8ae9b;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --step-0:clamp(1rem,.96rem + .2vw,1.125rem); --step-1:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.4rem); --step-3:clamp(2.2rem,1.6rem + 3vw,4rem);
+  --max:72rem; --radius:4px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141A24; --surface:#1E2735; --ink:#EFE6D8; --muted:#A3AAB6; --accent:#D4B483; --on-accent:#141A24;
+  --sky:#1A2230; --sky-3d:#1f2836; --ground-3d:#2a3140; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141A24; --surface:#1E2735; --ink:#EFE6D8; --muted:#A3AAB6; --accent:#D4B483; --on-accent:#141A24;
+  --sky:#1A2230; --sky-3d:#1f2836; --ground-3d:#2a3140; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.55}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--ink);text-decoration:none}
+.logo__mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-style:italic;font-size:1rem}
+.tag{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hero .wrap{padding-block:clamp(2rem,1rem + 4vw,4rem) 1.5rem;display:grid;gap:1rem}
+h1{font-family:var(--font-display);font-weight:400;font-size:var(--step-3);line-height:1.05;margin:0;text-wrap:balance;max-width:18ch}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+h2{font-family:var(--font-display);font-weight:400;font-size:var(--step-2);line-height:1.1;margin:0 0 1rem;text-wrap:balance}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{max-width:62ch;color:var(--muted);margin:0}
+.viewer{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--sky-3d);height:min(72vh,640px);min-height:360px;max-width:100%;border:1px solid var(--line)}
+.viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+.viewer__cap{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;pointer-events:none}
+.pill{background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:.82rem;backdrop-filter:blur(6px)}
+.pill--title{font-family:var(--font-display);font-size:1rem}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:2rem;padding-block:1.5rem 0}
+@media (max-width:760px){.controls{grid-template-columns:1fr;gap:1.25rem}}
+.group{min-width:0}
+.group h3{margin:0 0 .6rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip:disabled{opacity:.45;cursor:default}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip:focus-visible,.toggle input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.subhead{display:block;font-size:.75rem;color:var(--muted);margin:.8rem 0 .35rem}
+.subhead:first-of-type{margin-top:0}
+.toggles{display:grid;gap:.35rem}
+.toggle{display:flex;align-items:center;gap:.55rem;cursor:pointer;font-size:.95rem}
+.toggle input{accent-color:var(--accent);width:1rem;height:1rem}
+.hint{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+section.band{padding-block:clamp(2.5rem,2rem + 3vw,4.5rem)}
+section.band--surface{background:var(--surface)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:1rem;list-style:none;margin:0;padding:0}
+.swatch{display:grid;gap:.4rem}
+.swatch i{display:block;height:4.5rem;border-radius:var(--radius);border:1px solid var(--line)}
+.swatch b{font-weight:600;font-size:.95rem}
+.swatch span{font-size:.82rem;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
+.notes ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
+.notes li{max-width:60ch}
+.mono{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <span class="logo"><span class="logo__mark" aria-hidden="true">cl</span><span>Casa en Muñiz</span></span>
+  <span class="tag">Maqueta 3D · provisoria</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Aristóbulo del Valle y Zuviría · San Miguel</span>
+  <h1>La casa, <em>antes de construirla.</em></h1>
+  <p class="lead">Maqueta armada desde el plano municipal, con los cambios acordados y la paleta del prompt maestro. Girala, entrá a cada ambiente y prendé o apagá techos y muebles.</p>
+</div></section>
+
+<div class="wrap">
+  <div class="viewer" id="viewer">
+    <div class="loading" id="loading">Cargando maqueta…</div>
+    <div class="walkpad" id="walkpad" hidden>
+      <button type="button" class="wk wk--f" data-k="f" aria-label="Avanzar">▲</button>
+      <button type="button" class="wk wk--l" data-k="l" aria-label="Paso a la izquierda">◀</button>
+      <button type="button" class="wk wk--b" data-k="b" aria-label="Retroceder">▼</button>
+      <button type="button" class="wk wk--r" data-k="r" aria-label="Paso a la derecha">▶</button>
+      <button type="button" class="chip wk-exit" id="walk-exit">Salir</button>
+    </div>
+    <div class="viewer__cap"><span class="pill pill--title" id="viewName">Exterior desde la esquina</span><span class="pill" id="hint">Arrastrá para girar · rueda o pellizco para zoom</span></div>
+  </div>
+  <div class="controls">
+    <div class="group">
+      <h3>Vistas</h3>
+      <span class="subhead">Exterior</span>
+      <div class="chips" data-set="ext"></div>
+      <span class="subhead">Plantas sin techo</span>
+      <div class="chips" data-set="plan"></div>
+      <span class="subhead">Interiores</span>
+      <div class="chips" data-set="int"></div>
+    </div>
+    <div class="group">
+      <h3>Capas</h3>
+      <div class="toggles" id="layers"></div>
+      <p class="hint">En las plantas, techos y árboles se apagan solos y se prenden las medidas. La huerta tiene su propia capa.</p>
+      <h3 style="margin-top:1.25rem">Paredes</h3>
+      <div class="chips" role="group" aria-label="Altura de paredes">
+        <button type="button" class="chip" id="walls-full" aria-pressed="true">Completas</button>
+        <button type="button" class="chip" id="walls-cut" aria-pressed="false">Cortadas a 1,20 m</button>
+      </div>
+      <div class="toggles" style="margin-top:.7rem">
+        <label class="toggle"><input type="checkbox" id="patio-view"><span>Ocultar paredes y puertas que dan al patio</span></label>
+        <label class="toggle"><input type="checkbox" id="patio-doors" checked><span>Puertas-ventana al patio</span></label>
+        <label class="toggle"><input type="checkbox" id="tap-hide"><span>Tocar una pared para ocultarla</span></label>
+      </div>
+      <div class="chips" style="margin-top:.7rem"><button type="button" class="chip" id="walls-reset" disabled>Mostrar todas las paredes</button></div>
+      <h3 style="margin-top:1.25rem">Puertas-ventana del living y la cocina</h3>
+      <div class="chips" role="group" aria-label="Cantidad de hojas">
+        <button type="button" class="chip" id="hojas-2" aria-pressed="true">2 hojas · 2,40 m</button>
+        <button type="button" class="chip" id="hojas-3" aria-pressed="false">3 hojas · 3,00 m</button>
+      </div>
+    </div>
+    <div class="group" id="people-group">
+      <h3>Personas</h3>
+      <p class="hint" style="margin:0 0 .6rem">Como el muñequito de Street View: elegí a quién, mirá arrastrando y caminá con las flechas, WASD o los botones. Tocá el piso para ir ahí.</p>
+      <div class="chips"><button type="button" class="chip" data-walk="Camil" aria-pressed="false">Ver como Camil · 1,60</button><button type="button" class="chip" data-walk="Bra" aria-pressed="false">Ver como Bra · 1,75</button></div>
+      <p class="hint">Para cambiarlas de lugar, prendé “Mover árboles, huertas y personas”. Las paredes no frenan: se pueden atravesar.</p>
+    </div>
+    <div class="group" id="sun-group">
+      <h3>Sol</h3>
+      <p class="sunread" id="sun-read">21 de diciembre · 13:00</p>
+      <label class="rng"><span>Mes</span><input type="range" id="sun-month" min="0" max="11" step="1" value="11"><output id="sun-month-out">Diciembre</output></label>
+      <label class="rng"><span>Hora</span><input type="range" id="sun-hour" min="5" max="21" step="0.25" value="13"><output id="sun-hour-out">13:00</output></label>
+      <div class="chips" style="margin-top:.6rem">
+        <button type="button" class="chip" data-m="11">Verano</button><button type="button" class="chip" data-m="2">Otoño</button><button type="button" class="chip" data-m="5">Invierno</button><button type="button" class="chip" data-m="8">Primavera</button>
+      </div>
+      <div class="chips" style="margin-top:.6rem"><button type="button" class="chip" id="sun-play" aria-pressed="false">▶ Ver el día</button></div>
+      <p class="hint" id="sun-alt">Altura del sol 78°</p>
+      <div class="toggles" style="margin-top:.8rem">
+        <label class="toggle"><input type="checkbox" id="tree-mode"><span>Mover árboles, huertas y personas (arrastralos)</span></label>
+      </div>
+      <div class="chips" style="margin-top:.6rem"><button type="button" class="chip" id="tree-reset" disabled>Todo a su lugar</button></div>
+    </div>
+  </div>
+</div>
+
+<section class="band band--surface" style="margin-top:3rem"><div class="wrap">
+  <span class="eyebrow">Paleta</span>
+  <h2>Materiales <em>de la maqueta</em></h2>
+  <ul class="swatches" id="swatches"></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Para revisar</span>
+  <h2>Qué sale del plano <em>y qué supuse</em></h2>
+  <div class="notes">
+    <div>
+      <h3 class="eyebrow" style="margin:0 0 .6rem">Del plano y lo acordado</h3>
+      <ul>
+        <li>Planta en L de 98 m², con cocina de <span class="mono">3,00 m</span>, toilette de <span class="mono">2,00 m</span> y cantero de <span class="mono">0,30 m</span>.</li>
+        <li>Volúmenes de <span class="mono">3,45</span> y <span class="mono">4,05 m</span> y torre de tanque a <span class="mono">5,35 m</span>. Cielorraso a <span class="mono">2,65 m</span> libres.</li>
+        <li>Arena en los volúmenes altos y gris cálido en los bajos. Carpinterías de PVC negro.</li>
+        <li>Norte confirmado: el fondo mira al norte.</li>
+        <li>Casa corrida <span class="mono">3,25 m</span> hacia el fondo: el comedor queda a <span class="mono">4,00 m</span> de la reja de Zuviría y la cocina a <span class="mono">4,30 m</span>. El estar y el dormitorio quedan a <span class="mono">4,00 m</span> de la reja de A. del Valle.</li>
+        <li>Comedor de <span class="mono">3,90 × 2,85</span>, como en el anteproyecto.</li>
+        <li>Muebles y medidas de las fichas: isla en cascada de <span class="mono">0,60 × 2,00</span>, duchas dobles, armarios de <span class="mono">60 cm</span> y sillón en L.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="eyebrow" style="margin:0 0 .6rem">Supuestos míos</h3>
+      <ul>
+        <li>Tamaños de ventanas, sacados de la planilla de iluminación del plano.</li>
+        <li>La torre de tanque, ubicada sobre el hall.</li>
+        <li>El dormitorio, armado como en el primer recorrido porque todavía no tiene ficha.</li>
+        <li>Las puertas interiores, dibujadas abiertas para ver los pasos.</li>
+                <li>La cochera, extendida desde el portón de Zuviría hasta el hall, porque la casa ahora queda más lejos de la reja.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band band--surface" id="huerta"><div class="wrap">
+  <span class="eyebrow">Huerta</span>
+  <h2>Qué va en cada bancal <em>y por qué ahí</em></h2>
+  <p class="lead" style="margin-bottom:1.5rem">El fondo mira al norte, así que el sol llega desde el lado del muro del fondo y las sombras caen hacia la casa. Los almendros sombrean lo que tienen al sur, y el muro de 2 m del fondo hace sombra de casi 2 m en el invierno. Por eso la huerta va al este del segundo almendro, a más de 2 m del muro del fondo y del medianero. Los bancales van con el lado largo de norte a sur, para que los dos costados reciban sol parejo. Todo se puede mover con “Mover árboles y huertas”.</p>
+  <div class="beds">
+    <article class="bed"><span class="bed__n">1</span><h3>Tomates, lechuga y albahaca</h3><p class="bed__m">Bancal elevado de 0,60 × 1,80 m, 0,85 m de alto y 35 cm de tierra.</p>
+      <ul><li><b>Tomates:</b> 3 plantas al centro, cada 55 cm, con tutores de 1,50 m. Plantines de septiembre a noviembre.</li>
+      <li><b>Albahaca:</b> entre los tomates, porque se acompañan bien. Se siembra de octubre a diciembre.</li>
+      <li><b>Lechuga:</b> en la punta sur, a la sombra de los tomates en pleno verano. Fuera de enero y febrero se da casi todo el año.</li>
+      <li><b>Copetes y caléndulas:</b> en las esquinas. Atraen polinizadores y ayudan a alejar pulgones y nematodos.</li></ul>
+      <p class="bed__w">Es el bancal más alto, así que va al sur del grupo: su sombra cae hacia la casa y no tapa a los demás.</p></article>
+    <article class="bed"><span class="bed__n">2</span><h3>Papas y zanahorias</h3><p class="bed__m">Bancal bajo de 0,80 × 1,60 m y 0,40 m de alto, apoyado sobre el pasto.</p>
+      <ul><li><b>Papas:</b> 6 plantas. Se plantan en agosto o septiembre y otra vez en febrero. Hay que ir aporcándolas, o sea, sumarles tierra.</li>
+      <li><b>Zanahorias:</b> dos hileras en la punta norte. Se siembran de febrero a abril y de agosto a noviembre.</li></ul>
+      <p class="bed__w">Sugiero bancal bajo antes que directo en el pasto. Así la tierra queda suelta y sin piedras, y las raíces no compiten con el césped. Va en la punta este, a pleno sol.</p></article>
+    <article class="bed"><span class="bed__n">3</span><h3>Cebollas y ajos</h3><p class="bed__m">Bancal elevado de 0,60 × 1,80 m, con 3 hileras cada 15 cm.</p>
+      <ul><li><b>Ajo:</b> se planta de marzo a mayo y se cosecha en noviembre o diciembre.</li>
+      <li><b>Cebolla:</b> la de verdeo se da todo el año. La de bulbo se siembra en almácigo en marzo o abril.</li></ul>
+      <p class="bed__w">Son plantas bajas que necesitan mucho sol, así que van en la fila norte. Conviene no ponerlas al lado de arvejas o habas.</p></article>
+    <article class="bed"><span class="bed__n">4</span><h3>Morrones y ajíes picantes</h3><p class="bed__m">Bancal elevado de 0,60 × 1,80 m, con 4 plantas cada 45 cm.</p>
+      <ul><li><b>Morrones:</b> 2 o 3 plantas. Plantines en octubre y noviembre.</li>
+      <li><b>Ajíes picantes:</b> en una de las puntas, separados de los morrones si querés guardar semillas.</li></ul>
+      <p class="bed__w">Piden calor y sol pleno: van en la fila norte, la más soleada.</p></article>
+    <article class="bed"><span class="bed__n">5</span><h3>Huerta vertical</h3><p class="bed__m">Marco de madera con malla de 1,20 × 1,85 m y 8 cajones de 0,50 m.</p>
+      <ul><li><b>Arriba:</b> romero, tomillo, orégano y salvia, que prefieren estar más secos.</li>
+      <li><b>Al medio:</b> perejil, ciboulette, frutillas y flores como copetes, caléndulas, petunias o pensamientos en invierno.</li>
+      <li><b>Abajo:</b> albahaca morada, cilantro y la menta en maceta propia, porque invade.</li></ul>
+      <p class="bed__w">Va contra la cara norte del volumen del vestidor, que recibe sol todo el día y da al piso blanco. Conviene ponerle riego por goteo con programador, como en la foto.</p></article>
+    <article class="bed"><span class="bed__n">6</span><h3>Higuera en maceta</h3><p class="bed__m">Maceta de 0,66 m de diámetro (unos 60 litros) y planta de unos 2 m.</p>
+      <ul><li>Necesita mucho sol y calor. Pierde las hojas en invierno y da higos en verano.</li>
+      <li>Conviene una variedad autofértil y una poda de formación a fin de invierno para mantenerla baja.</li></ul>
+      <p class="bed__w">Va en el rincón cálido al este del dormitorio. Su sombra cae hacia la casa y no sobre la huerta.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="medidas"><div class="wrap">
+  <span class="eyebrow">Resumen</span>
+  <h2>Todas las medidas <em>en un lugar</em></h2>
+  <div class="mtables">
+    <div><h3>Terreno y retiros</h3><table>
+      <tr><td>Lote</td><td>445,47 m²</td></tr><tr><td>Frente A. del Valle</td><td>22,98</td></tr><tr><td>Frente Zuviría</td><td>14,32</td></tr><tr><td>Ochava</td><td>4,24</td></tr>
+      <tr><td>Cerco del frente</td><td>muro 0,30 + reja 2,00</td></tr><tr><td>Comedor a la reja de Zuviría</td><td>4,00</td></tr><tr><td>Cocina a la reja de Zuviría</td><td>4,30</td></tr><tr><td>Estar y dormitorio a la reja de A. del Valle</td><td>4,00</td></tr>
+      <tr><td>Aleros y piso perimetral</td><td>0,60</td></tr></table></div>
+    <div><h3>Casa y ambientes</h3><table>
+      <tr><td>Planta en L</td><td>98 m²</td></tr><tr><td>Altura de los volúmenes</td><td>3,45 y 4,05</td></tr><tr><td>Torre de tanque</td><td>5,35</td></tr><tr><td>Cielorraso libre</td><td>2,65</td></tr>
+      <tr><td>Cocina</td><td>3,00 × 5,59</td></tr><tr><td>Comedor</td><td>3,90 × 2,85</td></tr><tr><td>Toilette</td><td>2,00 × 1,10</td></tr><tr><td>Hall</td><td>1,28 de ancho</td></tr><tr><td>Estar y oficina</td><td>3,80 × 3,84</td></tr>
+      <tr><td>Baño</td><td>1,60 × 2,24</td></tr><tr><td>Vestidor</td><td>1,60 × 1,68 + placar</td></tr><tr><td>Dormitorio</td><td>3,24 × 3,84</td></tr></table></div>
+    <div><h3>Aberturas</h3><table>
+      <tr><td>Puertas-ventana al patio (estar, cocina, dormitorio)</td><td>2,40 o 3,00</td></tr><tr><td>Puerta-ventana del comedor al patio</td><td>2,40</td></tr>
+      <tr><td>Puerta de entrada</td><td>0,90 × 2,20 + paño 0,40</td></tr><tr><td>Ventana fija del hall</td><td>1,28 × 2,00</td></tr><tr><td>Ventana de la mesada</td><td>1,40 × 0,82</td></tr></table></div>
+    <div><h3>Muebles</h3><table>
+      <tr><td>Isla</td><td>0,60 × 2,00</td></tr><tr><td>Heladera · torre de horno · esquinero</td><td>1,00 · 0,65 · 0,80</td></tr><tr><td>Anafe y bacha</td><td>0,75 c/u</td></tr>
+      <tr><td>Mesa del comedor</td><td>1,00 × 1,20</td></tr><tr><td>Mesa de la galería</td><td>0,80 × 1,60</td></tr><tr><td>Escritorio</td><td>2,00 × 0,50</td></tr><tr><td>Sillón + puff</td><td>2,00 + 0,75</td></tr>
+      <tr><td>Cama · cómoda</td><td>1,60 × 2,00 · 1,20</td></tr><tr><td>Placares hall · pasillo · vestidor</td><td>0,60 · 1,10 · 1,60, prof. 0,60</td></tr><tr><td>Lavatorio del baño</td><td>prof. 0,40</td></tr><tr><td>Nichos de ducha</td><td>0,40 × 0,80</td></tr></table></div>
+    <div><h3>Huerta</h3><table>
+      <tr><td>Bancales 1, 3 y 4</td><td>0,60 × 1,80, alto 0,85</td></tr><tr><td>Bancal 2 (bajo)</td><td>0,80 × 1,60, alto 0,40</td></tr><tr><td>Huerta vertical</td><td>1,20 × 1,85</td></tr><tr><td>Higuera</td><td>maceta Ø 0,66, planta ~2,00</td></tr>
+      <tr><td>Paso entre bancales</td><td>0,70</td></tr><tr><td>Distancia mínima al muro del fondo</td><td>2,00</td></tr></table></div>
+  </div>
+  <p class="hint">Medidas en metros, interiores entre paredes. Son de la maqueta de estudio, no de obra.</p>
+</div></section>
+
+<section class="band" id="retiro"><div class="wrap">
+  <span class="eyebrow">Retiros</span>
+  <h2>El jardín de los retiros <em>y qué lleva</em></h2>
+  <p class="lead" style="margin-bottom:1.5rem">Se ve con la capa “Retiro” y las vistas “Retiro A. del Valle” y “Retiro Zuviría”. Delante de la casa, el retiro de A. del Valle queda a la sombra en invierno. Pero el tramo al este del dormitorio tiene sol todo el año, así que ahí sí pueden ir bancales, como en tu captura. Lo único en contra es que da a la calle a través de la reja, con polvo y a la vista. Los tomates y morrones, que son los que más se ven y más cuidado piden, quedan mejor en el patio. La higuera puede ir en el rincón de la ochava: en invierno le da la sombra de la cocina, pero en esa época no tiene hojas.</p>
+  <div class="beds">
+    <article class="bed"><span class="bed__n">A</span><h3>Cantero al pie de la reja</h3><p class="bed__m">A. del Valle, 0,60 × 9,20 m, junto al muro.</p>
+      <ul><li><b>Salvia guaranítica</b> cada 60 cm: flores azules casi todo el año, atrae picaflores y tolera media sombra.</li>
+      <li><b>Mburucuyá</b> trepando la reja: da privacidad, flores y fruta.</li></ul>
+      <p class="bed__w">Es el lado más lejos de la casa, así que recibe algo de sol aun en invierno.</p></article>
+    <article class="bed"><span class="bed__n">B</span><h3>Cantero de sombra junto a la fachada</h3><p class="bed__m">A. del Valle, 0,60 × 9,20 m, delante del piso perimetral.</p>
+      <ul><li><b>Agapantos</b> alternados con <b>clivias</b>: flores azules en verano y naranjas a fin de invierno.</li>
+      <li>Las dos soportan bien la sombra de la casa y casi no necesitan cuidado.</li></ul>
+      <p class="bed__w">Entre los dos canteros queda el pasto libre, de unos 2 m.</p></article>
+    <article class="bed"><span class="bed__n">C</span><h3>Esquina soleada del frente</h3><p class="bed__m">Junto al medianero este, donde la casa ya no da sombra.</p>
+      <ul><li><b>Limonero “4 estaciones”</b> al centro.</li>
+      <li><b>Lavandas</b> en círculo alrededor, a 1,20 m del tronco.</li></ul>
+      <p class="bed__w">Es el único rincón del frente con sol todo el año. Dejé libre el tramo entre el dormitorio y el limonero para los bancales, como en tu captura.</p></article>
+    <article class="bed"><span class="bed__n">D</span><h3>Cerco vivo sobre Zuviría</h3><p class="bed__m">Contra la reja, una planta cada 0,75 m, de 1,60 a 1,80 m de alto.</p>
+      <ul><li><b>Guayabo del país (feijoa)</b>: aguanta heladas, da flores comestibles y fruta en otoño.</li>
+      <li>Tapa la vista desde la calle hacia la cocina y el comedor.</li></ul>
+      <p class="bed__w">Este retiro tiene sol a la tarde todo el año.</p></article>
+    <article class="bed"><span class="bed__n">E</span><h3>Aromáticas frente a la cocina</h3><p class="bed__m">Zuviría, cantero de 0,90 × 4,00 m, debajo de la ventana de la mesada.</p>
+      <ul><li><b>Cedrón</b> en las puntas, que es el más alto.</li>
+      <li><b>Romero, burrito y lavanda</b> al medio.</li></ul>
+      <p class="bed__w">Quedan a pasos de la cocina y aprovechan el sol de la tarde. Acá también podría ir el bancal de papas y zanahorias.</p></article>
+    <article class="bed"><span class="bed__n">F</span><h3>Granado y camino de lajas</h3><p class="bed__m">Zuviría, entre la cocina y la puerta del comedor.</p>
+      <ul><li><b>Granado</b>: rústico, con flores rojas y fruta en otoño.</li>
+      <li><b>Lajas</b> de 0,40 × 0,60 m que salen de la puerta del comedor hacia el jardín.</li></ul>
+      <p class="bed__w">Deja libre el frente de la puerta-ventana del comedor.</p></article>
+  </div>
+</div></section>
+
+<section class="band band--surface" id="plantas"><div class="wrap">
+  <span class="eyebrow">Para decidir</span>
+  <h2>Qué vale la pena plantar <em>en Muñiz</em></h2>
+  <p class="lead" style="margin-bottom:1rem">El clima de Muñiz es templado y húmedo, con veranos calurosos, heladas suaves en invierno y unos 1.100 mm de lluvia por año. Es una guía orientativa: marcá lo que te interese y lo sumo a la maqueta.</p>
+  <div class="zguide">
+    <article class="zg"><i class="zt z1">Patio</i><p>Sol todo el día, protegido de la calle. Es el mejor lugar para la huerta que más cuidado pide (tomates, morrones), los frutales en maceta y la parra.</p></article>
+    <article class="zg"><i class="zt z2">Frente al sol</i><p>El tramo del retiro de A. del Valle al este del dormitorio. Tiene sol todo el año, pero se ve desde la calle. Sirve para bancales resistentes (cebollas, ajos, papas), cítricos y lavandas.</p></article>
+    <article class="zg"><i class="zt z3">Frente a la sombra</i><p>El retiro de A. del Valle delante de la casa. En invierno queda a la sombra. Es para plantas de media sombra (agapantos, clivias, salvias) y para trepadoras en la reja.</p></article>
+    <article class="zg"><i class="zt z4">Zuviría</i><p>Sol de la tarde todo el año. Sirve para un cerco vivo, para frutales rústicos como el granado y para las aromáticas cerca de la cocina.</p></article>
+  </div>
+  <p class="hint" style="margin:0 0 1.5rem">Cada planta tiene arriba una etiqueta con los lugares que le convienen, del mejor al tercero. Abajo están las tres ubicaciones concretas.</p>
+  <div class="plist">
+    <h3>Frutales</h3>
+    <div class="pgrid">
+      <article class="pl"><b>Limonero “4 estaciones”</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i><i class="zt z4">Zuviría</i></span><span>Da todo el año, en tierra o en maceta a pleno sol.</span><ol><li>Patio, al este de la huerta</li><li>Jardín de Zuviría, cerca de la cocina</li><li>Maceta grande junto a la galería</li></ol></article>
+      <article class="pl"><b>Mandarino o kumquat</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i></span><span>Entran en maceta grande.</span><ol><li>Maceta sobre el piso perimetral, frente al estar</li><li>Galería, junto a la columna</li><li>Patio, cerca de la higuera</li></ol></article>
+      <article class="pl"><b>Guayabo del país (feijoa)</b><span class="ztags"><i class="zt z4">Zuviría</i><i class="zt z1">Patio</i></span><span>Aguanta heladas, da flores comestibles y sirve de cerco.</span><ol><li>Contra el medianero este</li><li>Contra la reja de Zuviría, como cerco vivo</li><li>Rincón noreste del fondo</li></ol></article>
+      <article class="pl"><b>Parra o vid</b><span class="ztags"><i class="zt z1">Patio</i></span><span>Da sombra en verano y deja pasar el sol en invierno.</span><ol><li>Sobre la pérgola de la galería</li><li>Sobre el alero del estar y el dormitorio</li><li>Contra el medianero este, con alambres</li></ol></article>
+      <article class="pl"><b>Mburucuyá</b><span class="ztags"><i class="zt z3">Frente a la sombra</i><i class="zt z4">Zuviría</i><i class="zt z1">Patio</i></span><span>Enredadera nativa, con fruta y mariposas.</span><ol><li>Reja del frente sobre A. del Valle</li><li>Reja de Zuviría</li><li>Medianero este</li></ol></article>
+      <article class="pl"><b>Arándanos</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i></span><span>En maceta, con tierra ácida.</span><ol><li>Maceta en la galería</li><li>Piso perimetral frente al dormitorio</li><li>Al lado de la huerta vertical</li></ol></article>
+      <article class="pl"><b>Granado</b><span class="ztags"><i class="zt z4">Zuviría</i><i class="zt z2">Frente al sol</i></span><span>Rústico y de flor muy linda.</span><ol><li>Jardín de Zuviría</li><li>Frente, junto a la reja de A. del Valle</li><li>Patio, en el rincón del fondo</li></ol></article>
+    </div>
+    <h3>Huerta de cada estación</h3>
+    <div class="pgrid">
+      <article class="pl"><b>Otoño e invierno</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i></span><span>Habas, arvejas, acelga, espinaca, rúcula, remolacha, brócoli y repollo.</span><ol><li>Bancales 3 y 4, cuando terminan los morrones</li><li>Bancal 1, después de los tomates</li><li>Un bancal nuevo junto a la huerta</li></ol></article>
+      <article class="pl"><b>Primavera y verano</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z4">Zuviría</i><i class="zt z2">Frente al sol</i></span><span>Zapallitos, pepinos, chauchas, berenjenas y maíz dulce.</span><ol><li>Un bancal bajo nuevo, al lado del bancal 2</li><li>Pepinos y chauchas trepando el medianero este</li><li>Jardín de Zuviría, que tiene sol a la tarde</li></ol></article>
+      <article class="pl"><b>Todo el año</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z4">Zuviría</i></span><span>Verdeo, perejil, rúcula, y lechuga a media sombra en verano.</span><ol><li>Huerta vertical</li><li>Bancal 3, entre los ajos</li><li>Macetas junto a la puerta de la cocina</li></ol></article>
+      <article class="pl"><b>Frutillas</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i></span><span>Dan desde la primavera hasta el otoño.</span><ol><li>Cajones de abajo de la huerta vertical</li><li>Borde del bancal 1</li><li>Macetas colgantes en la galería</li></ol></article>
+    </div>
+    <h3>Aromáticas y flores útiles</h3>
+    <div class="pgrid">
+      <article class="pl"><b>Lavanda y romero</b><span class="ztags"><i class="zt z2">Frente al sol</i><i class="zt z4">Zuviría</i><i class="zt z1">Patio</i></span><span>A pleno sol, con poco riego.</span><ol><li>Cantero del piso perimetral, frente al estar</li><li>Frente, a lo largo de la reja</li><li>Cajones de arriba de la huerta vertical</li></ol></article>
+      <article class="pl"><b>Cedrón y burrito</b><span class="ztags"><i class="zt z4">Zuviría</i><i class="zt z1">Patio</i></span><span>Arbustos aromáticos para el mate.</span><ol><li>Junto a la galería, cerca de la cocina</li><li>Jardín de Zuviría</li><li>Maceta grande en la galería</li></ol></article>
+      <article class="pl"><b>Salvia guaranítica y verbenas nativas</b><span class="ztags"><i class="zt z3">Frente a la sombra</i><i class="zt z4">Zuviría</i><i class="zt z1">Patio</i></span><span>Atraen picaflores y mariposas.</span><ol><li>Frente, al pie de la reja</li><li>Alrededor de la huerta</li><li>Jardín de Zuviría</li></ol></article>
+      <article class="pl"><b>Copetes, caléndulas y capuchinas</b><span class="ztags"><i class="zt z1">Patio</i><i class="zt z2">Frente al sol</i></span><span>Atraen polinizadores.</span><ol><li>Esquinas de los bancales</li><li>Entre los bancales, en el pasto</li><li>Huerta vertical</li></ol></article>
+    </div>
+    <h3>Para la sombra</h3>
+    <div class="pgrid">
+      <article class="pl"><b>Menta, perejil, espinaca y helechos</b><span class="ztags"><i class="zt z3">Frente a la sombra</i><i class="zt z1">Patio</i></span><span>Toleran poco sol.</span><ol><li>Pie del muro del fondo</li><li>Contra el cantero de la cocina, del lado del toilette</li><li>Macetas en el lado sombreado de la galería</li></ol></article>
+      <article class="pl"><b>Agapantos, clivias y lirios</b><span class="ztags"><i class="zt z3">Frente a la sombra</i></span><span>Soportan media sombra.</span><ol><li>Frente sobre A. del Valle, cerca de la casa</li><li>Junto al camino de entrada</li><li>Al pie del muro del fondo</li></ol></article>
+    </div>
+  </div>
+</div></section>
+<style>
+.plist>h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:1.6rem 0 .7rem}
+.plist>h3:first-child{margin-top:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.8rem}
+.pl{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;display:grid;gap:.3rem;align-content:start}
+.pl b{font-weight:600}
+.pl span{font-size:.88rem;color:var(--muted)}
+.zguide{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:0 0 1rem}
+.zg{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.zg p{margin:.5rem 0 0;font-size:.9rem}
+.ztags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .15rem}
+.zt{font-style:normal;font-size:.75rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;display:inline-block}
+.z1{background:#d9e6c8;color:#2f4a1c}.z2{background:#f3dfae;color:#5a3f08}.z3{background:#d5dbe8;color:#2c3b54}.z4{background:#ecd2c4;color:#5c2e17}
+.pl ol{margin:.3rem 0 0;padding-left:1.2rem;font-size:.9rem;display:grid;gap:.15rem}
+</style>
+
+<style>
+.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
+.bed{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.1rem 1rem}
+.bed h3{font-family:var(--font-display);font-weight:400;font-size:1.2rem;margin:0 2.2rem .3rem 0}
+.bed__n{position:absolute;top:1rem;right:1rem;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:.85rem}
+.bed__m{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.bed ul,.plants ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.92rem}
+.bed__w{font-size:.88rem;margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid var(--line)}
+.mtables{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.5rem}
+.mtables h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 .5rem}
+.mtables table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mtables td{padding:.35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mtables td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:.8rem;white-space:nowrap}
+</style>
+
+<footer><div class="wrap"><span>Casa en Muñiz · maqueta de estudio, no es documentación de obra</span><span>Medidas en metros</span></div></footer>
+
+<style>
+@media (min-width:1000px){.controls{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}}
+.sunread{margin:0 0 .5rem;font-size:1.05rem;font-weight:500}
+.rng{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 5.6rem;align-items:center;gap:.5rem;font-size:.9rem;margin:.35rem 0}
+.rng input{width:100%;accent-color:var(--accent);min-height:28px}
+.rng output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.walkpad{position:absolute;right:12px;bottom:56px;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px) auto;gap:6px;z-index:3}
+.walkpad[hidden]{display:none}
+.wk{font:inherit;font-size:1rem;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);cursor:pointer;touch-action:none;user-select:none}
+.wk:active{background:var(--accent);color:var(--on-accent)}
+.wk--f{grid-column:2;grid-row:1}.wk--l{grid-column:1;grid-row:2}.wk--b{grid-column:2;grid-row:2}.wk--r{grid-column:3;grid-row:2}
+.wk-exit{grid-column:1/4;grid-row:3;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+@media (min-width:1000px){.controls{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script id="data" type="application/json">{"mats":[{"n":"Blanco mate","c":"#f2f1ec","o":1},{"n":"Revestimiento gris calido","c":"#969189","o":1},{"n":"Revestimiento arena","c":"#cebea3","o":1},{"n":"Cemento alisado claro","c":"#d6d3cb","o":1},{"n":"Platea hormigon","c":"#a09e98","o":1},{"n":"Cesped","c":"#789654","o":1},{"n":"Vereda","c":"#c4c0b8","o":1},{"n":"Ladrillo revocado","c":"#c8c4bc","o":1},{"n":"PVC negro","c":"#19191b","o":1},{"n":"Vidrio DVH","c":"#aac8d7","o":0.35},{"n":"Chapa puerta negra","c":"#141416","o":1},{"n":"Acero inox","c":"#bec0c3","o":1},{"n":"Azul pizarra","c":"#4b5670","o":1},{"n":"Encimera blanca","c":"#f6f4ee","o":1},{"n":"Madera roble claro","c":"#c4a074","o":1},{"n":"Metal negro","c":"#1e1e20","o":1},{"n":"Techo chapa","c":"#afb2b4","o":1},{"n":"Tierra cantero","c":"#6e553c","o":1},{"n":"Tronco","c":"#6e5a46","o":1},{"n":"Follaje almendro","c":"#789655","o":1},{"n":"Porcelana blanca","c":"#fafafa","o":1},{"n":"Tela sillon azul","c":"#4b5670","o":1},{"n":"Negro mate","c":"#232326","o":1},{"n":"Pantalla TV","c":"#0f0f12","o":1},{"n":"Banquina gris","c":"#aaa8a0","o":1}],"layers":["Terreno y cerco","Estructura","Aberturas","Techos y cielorrasos","Muebles","Vegetacion","Medidas"],"boxes":[[-3.8,-6.8,-0.02,25.18,-3.85,0.0,6,0,0,-1,0],[-3.8,-3.85,-0.02,-0.8,13.47,0.0,6,0,0,-1,0],[-0.8,-0.85,0.0,6.99,3.09,0.12,24,0,0,-1,0],[6.99,-3.85,0.0,8.27,3.09,0.12,24,0,0,-1,0],[7.59,13.32,0.0,25.18,13.47,2.0,7,0,0,-1,0],[25.03,-3.85,0.0,25.18,13.32,2.0,7,0,0,-1,0],[5.3,-3.85,0.0,25.03,-3.7,0.3,7,0,0,-1,0],[-0.8,3.0,0.0,-0.65,13.47,0.3,7,0,0,-1,0],[2.23,-3.85,0.0,3.74,-3.7,0.3,7,0,0,-1,0],[5.4,-3.8,0.3,5.425,-3.775,2.3,15,0,0,-1,0],[5.52,-3.8,0.3,5.545,-3.775,2.3,15,0,0,-1,0],[5.64,-3.8,0.3,5.665,-3.775,2.3,15,0,0,-1,0],[5.76,-3.8,0.3,5.785,-3.775,2.3,15,0,0,-1,0],[5.88,-3.8,0.3,5.905,-3.775,2.3,15,0,0,-1,0],[6.0,-3.8,0.3,6.025,-3.775,2.3,15,0,0,-1,0],[6.12,-3.8,0.3,6.145,-3.775,2.3,15,0,0,-1,0],[6.24,-3.8,0.3,6.265,-3.775,2.3,15,0,0,-1,0],[6.36,-3.8,0.3,6.385,-3.775,2.3,15,0,0,-1,0],[6.48,-3.8,0.3,6.505,-3.775,2.3,15,0,0,-1,0],[6.6,-3.8,0.3,6.625,-3.775,2.3,15,0,0,-1,0],[6.72,-3.8,0.3,6.745,-3.775,2.3,15,0,0,-1,0],[6.84,-3.8,0.3,6.865,-3.775,2.3,15,0,0,-1,0],[6.96,-3.8,0.3,6.985,-3.775,2.3,15,0,0,-1,0],[7.08,-3.8,0.3,7.105,-3.775,2.3,15,0,0,-1,0],[7.2,-3.8,0.3,7.225,-3.775,2.3,15,0,0,-1,0],[7.32,-3.8,0.3,7.345,-3.775,2.3,15,0,0,-1,0],[7.44,-3.8,0.3,7.465,-3.775,2.3,15,0,0,-1,0],[7.56,-3.8,0.3,7.585,-3.775,2.3,15,0,0,-1,0],[7.68,-3.8,0.3,7.705,-3.775,2.3,15,0,0,-1,0],[7.8,-3.8,0.3,7.825,-3.775,2.3,15,0,0,-1,0],[7.92,-3.8,0.3,7.945,-3.775,2.3,15,0,0,-1,0],[8.04,-3.8,0.3,8.065,-3.775,2.3,15,0,0,-1,0],[8.16,-3.8,0.3,8.185,-3.775,2.3,15,0,0,-1,0],[8.28,-3.8,0.3,8.305,-3.775,2.3,15,0,0,-1,0],[8.4,-3.8,0.3,8.425,-3.775,2.3,15,0,0,-1,0],[8.52,-3.8,0.3,8.545,-3.775,2.3,15,0,0,-1,0],[8.64,-3.8,0.3,8.665,-3.775,2.3,15,0,0,-1,0],[8.76,-3.8,0.3,8.785,-3.775,2.3,15,0,0,-1,0],[8.88,-3.8,0.3,8.905,-3.775,2.3,15,0,0,-1,0],[9.0,-3.8,0.3,9.025,-3.775,2.3,15,0,0,-1,0],[9.12,-3.8,0.3,9.145,-3.775,2.3,15,0,0,-1,0],[9.24,-3.8,0.3,9.265,-3.775,2.3,15,0,0,-1,0],[9.36,-3.8,0.3,9.385,-3.775,2.3,15,0,0,-1,0],[9.48,-3.8,0.3,9.505,-3.775,2.3,15,0,0,-1,0],[9.6,-3.8,0.3,9.625,-3.775,2.3,15,0,0,-1,0],[9.72,-3.8,0.3,9.745,-3.775,2.3,15,0,0,-1,0],[9.84,-3.8,0.3,9.865,-3.775,2.3,15,0,0,-1,0],[9.96,-3.8,0.3,9.985,-3.775,2.3,15,0,0,-1,0],[10.08,-3.8,0.3,10.105,-3.775,2.3,15,0,0,-1,0],[10.2,-3.8,0.3,10.225,-3.775,2.3,15,0,0,-1,0],[10.32,-3.8,0.3,10.345,-3.775,2.3,15,0,0,-1,0],[10.44,-3.8,0.3,10.465,-3.775,2.3,15,0,0,-1,0],[10.56,-3.8,0.3,10.585,-3.775,2.3,15,0,0,-1,0],[10.68,-3.8,0.3,10.705,-3.775,2.3,15,0,0,-1,0],[10.8,-3.8,0.3,10.825,-3.775,2.3,15,0,0,-1,0],[10.92,-3.8,0.3,10.945,-3.775,2.3,15,0,0,-1,0],[11.04,-3.8,0.3,11.065,-3.775,2.3,15,0,0,-1,0],[11.16,-3.8,0.3,11.185,-3.775,2.3,15,0,0,-1,0],[11.28,-3.8,0.3,11.305,-3.775,2.3,15,0,0,-1,0],[11.4,-3.8,0.3,11.425,-3.775,2.3,15,0,0,-1,0],[11.52,-3.8,0.3,11.545,-3.775,2.3,15,0,0,-1,0],[11.64,-3.8,0.3,11.665,-3.775,2.3,15,0,0,-1,0],[11.76,-3.8,0.3,11.785,-3.775,2.3,15,0,0,-1,0],[11.88,-3.8,0.3,11.905,-3.775,2.3,15,0,0,-1,0],[12.0,-3.8,0.3,12.025,-3.775,2.3,15,0,0,-1,0],[12.12,-3.8,0.3,12.145,-3.775,2.3,15,0,0,-1,0],[12.24,-3.8,0.3,12.265,-3.775,2.3,15,0,0,-1,0],[12.36,-3.8,0.3,12.385,-3.775,2.3,15,0,0,-1,0],[12.48,-3.8,0.3,12.505,-3.775,2.3,15,0,0,-1,0],[12.6,-3.8,0.3,12.625,-3.775,2.3,15,0,0,-1,0],[12.72,-3.8,0.3,12.745,-3.775,2.3,15,0,0,-1,0],[12.84,-3.8,0.3,12.865,-3.775,2.3,15,0,0,-1,0],[12.96,-3.8,0.3,12.985,-3.775,2.3,15,0,0,-1,0],[13.08,-3.8,0.3,13.105,-3.775,2.3,15,0,0,-1,0],[13.2,-3.8,0.3,13.225,-3.775,2.3,15,0,0,-1,0],[13.32,-3.8,0.3,13.345,-3.775,2.3,15,0,0,-1,0],[13.44,-3.8,0.3,13.465,-3.775,2.3,15,0,0,-1,0],[13.56,-3.8,0.3,13.585,-3.775,2.3,15,0,0,-1,0],[13.68,-3.8,0.3,13.705,-3.775,2.3,15,0,0,-1,0],[13.8,-3.8,0.3,13.825,-3.775,2.3,15,0,0,-1,0],[13.92,-3.8,0.3,13.945,-3.775,2.3,15,0,0,-1,0],[14.04,-3.8,0.3,14.065,-3.775,2.3,15,0,0,-1,0],[14.16,-3.8,0.3,14.185,-3.775,2.3,15,0,0,-1,0],[14.28,-3.8,0.3,14.305,-3.775,2.3,15,0,0,-1,0],[14.4,-3.8,0.3,14.425,-3.775,2.3,15,0,0,-1,0],[14.52,-3.8,0.3,14.545,-3.775,2.3,15,0,0,-1,0],[14.64,-3.8,0.3,14.665,-3.775,2.3,15,0,0,-1,0],[14.76,-3.8,0.3,14.785,-3.775,2.3,15,0,0,-1,0],[14.88,-3.8,0.3,14.905,-3.775,2.3,15,0,0,-1,0],[15.0,-3.8,0.3,15.025,-3.775,2.3,15,0,0,-1,0],[15.12,-3.8,0.3,15.145,-3.775,2.3,15,0,0,-1,0],[15.24,-3.8,0.3,15.265,-3.775,2.3,15,0,0,-1,0],[15.36,-3.8,0.3,15.385,-3.775,2.3,15,0,0,-1,0],[15.48,-3.8,0.3,15.505,-3.775,2.3,15,0,0,-1,0],[15.6,-3.8,0.3,15.625,-3.775,2.3,15,0,0,-1,0],[15.72,-3.8,0.3,15.745,-3.775,2.3,15,0,0,-1,0],[15.84,-3.8,0.3,15.865,-3.775,2.3,15,0,0,-1,0],[15.96,-3.8,0.3,15.985,-3.775,2.3,15,0,0,-1,0],[16.08,-3.8,0.3,16.105,-3.775,2.3,15,0,0,-1,0],[16.2,-3.8,0.3,16.225,-3.775,2.3,15,0,0,-1,0],[16.32,-3.8,0.3,16.345,-3.775,2.3,15,0,0,-1,0],[16.44,-3.8,0.3,16.465,-3.775,2.3,15,0,0,-1,0],[16.56,-3.8,0.3,16.585,-3.775,2.3,15,0,0,-1,0],[16.68,-3.8,0.3,16.705,-3.775,2.3,15,0,0,-1,0],[16.8,-3.8,0.3,16.825,-3.775,2.3,15,0,0,-1,0],[16.92,-3.8,0.3,16.945,-3.775,2.3,15,0,0,-1,0],[17.04,-3.8,0.3,17.065,-3.775,2.3,15,0,0,-1,0],[17.16,-3.8,0.3,17.185,-3.775,2.3,15,0,0,-1,0],[17.28,-3.8,0.3,17.305,-3.775,2.3,15,0,0,-1,0],[17.4,-3.8,0.3,17.425,-3.775,2.3,15,0,0,-1,0],[17.52,-3.8,0.3,17.545,-3.775,2.3,15,0,0,-1,0],[17.64,-3.8,0.3,17.665,-3.775,2.3,15,0,0,-1,0],[17.76,-3.8,0.3,17.785,-3.775,2.3,15,0,0,-1,0],[17.88,-3.8,0.3,17.905,-3.775,2.3,15,0,0,-1,0],[18.0,-3.8,0.3,18.025,-3.775,2.3,15,0,0,-1,0],[18.12,-3.8,0.3,18.145,-3.775,2.3,15,0,0,-1,0],[18.24,-3.8,0.3,18.265,-3.775,2.3,15,0,0,-1,0],[18.36,-3.8,0.3,18.385,-3.775,2.3,15,0,0,-1,0],[18.48,-3.8,0.3,18.505,-3.775,2.3,15,0,0,-1,0],[18.6,-3.8,0.3,18.625,-3.775,2.3,15,0,0,-1,0],[18.72,-3.8,0.3,18.745,-3.775,2.3,15,0,0,-1,0],[18.84,-3.8,0.3,18.865,-3.775,2.3,15,0,0,-1,0],[18.96,-3.8,0.3,18.985,-3.775,2.3,15,0,0,-1,0],[19.08,-3.8,0.3,19.105,-3.775,2.3,15,0,0,-1,0],[19.2,-3.8,0.3,19.225,-3.775,2.3,15,0,0,-1,0],[19.32,-3.8,0.3,19.345,-3.775,2.3,15,0,0,-1,0],[19.44,-3.8,0.3,19.465,-3.775,2.3,15,0,0,-1,0],[19.56,-3.8,0.3,19.585,-3.775,2.3,15,0,0,-1,0],[19.68,-3.8,0.3,19.705,-3.775,2.3,15,0,0,-1,0],[19.8,-3.8,0.3,19.825,-3.775,2.3,15,0,0,-1,0],[19.92,-3.8,0.3,19.945,-3.775,2.3,15,0,0,-1,0],[20.04,-3.8,0.3,20.065,-3.775,2.3,15,0,0,-1,0],[20.16,-3.8,0.3,20.185,-3.775,2.3,15,0,0,-1,0],[20.28,-3.8,0.3,20.305,-3.775,2.3,15,0,0,-1,0],[20.4,-3.8,0.3,20.425,-3.775,2.3,15,0,0,-1,0],[20.52,-3.8,0.3,20.545,-3.775,2.3,15,0,0,-1,0],[20.64,-3.8,0.3,20.665,-3.775,2.3,15,0,0,-1,0],[20.76,-3.8,0.3,20.785,-3.775,2.3,15,0,0,-1,0],[20.88,-3.8,0.3,20.905,-3.775,2.3,15,0,0,-1,0],[21.0,-3.8,0.3,21.025,-3.775,2.3,15,0,0,-1,0],[21.12,-3.8,0.3,21.145,-3.775,2.3,15,0,0,-1,0],[21.24,-3.8,0.3,21.265,-3.775,2.3,15,0,0,-1,0],[21.36,-3.8,0.3,21.385,-3.775,2.3,15,0,0,-1,0],[21.48,-3.8,0.3,21.505,-3.775,2.3,15,0,0,-1,0],[21.6,-3.8,0.3,21.625,-3.775,2.3,15,0,0,-1,0],[21.72,-3.8,0.3,21.745,-3.775,2.3,15,0,0,-1,0],[21.84,-3.8,0.3,21.865,-3.775,2.3,15,0,0,-1,0],[21.96,-3.8,0.3,21.985,-3.775,2.3,15,0,0,-1,0],[22.08,-3.8,0.3,22.105,-3.775,2.3,15,0,0,-1,0],[22.2,-3.8,0.3,22.225,-3.775,2.3,15,0,0,-1,0],[22.32,-3.8,0.3,22.345,-3.775,2.3,15,0,0,-1,0],[22.44,-3.8,0.3,22.465,-3.775,2.3,15,0,0,-1,0],[22.56,-3.8,0.3,22.585,-3.775,2.3,15,0,0,-1,0],[22.68,-3.8,0.3,22.705,-3.775,2.3,15,0,0,-1,0],[22.8,-3.8,0.3,22.825,-3.775,2.3,15,0,0,-1,0],[22.92,-3.8,0.3,22.945,-3.775,2.3,15,0,0,-1,0],[23.04,-3.8,0.3,23.065,-3.775,2.3,15,0,0,-1,0],[23.16,-3.8,0.3,23.185,-3.775,2.3,15,0,0,-1,0],[23.28,-3.8,0.3,23.305,-3.775,2.3,15,0,0,-1,0],[23.4,-3.8,0.3,23.425,-3.775,2.3,15,0,0,-1,0],[23.52,-3.8,0.3,23.545,-3.775,2.3,15,0,0,-1,0],[23.64,-3.8,0.3,23.665,-3.775,2.3,15,0,0,-1,0],[23.76,-3.8,0.3,23.785,-3.775,2.3,15,0,0,-1,0],[23.88,-3.8,0.3,23.905,-3.775,2.3,15,0,0,-1,0],[24.0,-3.8,0.3,24.025,-3.775,2.3,15,0,0,-1,0],[24.12,-3.8,0.3,24.145,-3.775,2.3,15,0,0,-1,0],[24.24,-3.8,0.3,24.265,-3.775,2.3,15,0,0,-1,0],[24.36,-3.8,0.3,24.385,-3.775,2.3,15,0,0,-1,0],[24.48,-3.8,0.3,24.505,-3.775,2.3,15,0,0,-1,0],[24.6,-3.8,0.3,24.625,-3.775,2.3,15,0,0,-1,0],[24.72,-3.8,0.3,24.745,-3.775,2.3,15,0,0,-1,0],[24.84,-3.8,0.3,24.865,-3.775,2.3,15,0,0,-1,0],[24.96,-3.8,0.3,24.985,-3.775,2.3,15,0,0,-1,0],[2.3,-3.8,0.3,2.325,-3.775,2.3,15,0,0,-1,0],[2.42,-3.8,0.3,2.445,-3.775,2.3,15,0,0,-1,0],[2.54,-3.8,0.3,2.565,-3.775,2.3,15,0,0,-1,0],[2.66,-3.8,0.3,2.685,-3.775,2.3,15,0,0,-1,0],[2.78,-3.8,0.3,2.805,-3.775,2.3,15,0,0,-1,0],[2.9,-3.8,0.3,2.925,-3.775,2.3,15,0,0,-1,0],[3.02,-3.8,0.3,3.045,-3.775,2.3,15,0,0,-1,0],[3.14,-3.8,0.3,3.165,-3.775,2.3,15,0,0,-1,0],[3.26,-3.8,0.3,3.285,-3.775,2.3,15,0,0,-1,0],[3.38,-3.8,0.3,3.405,-3.775,2.3,15,0,0,-1,0],[3.5,-3.8,0.3,3.525,-3.775,2.3,15,0,0,-1,0],[3.62,-3.8,0.3,3.645,-3.775,2.3,15,0,0,-1,0],[2.23,-3.8,2.24,3.74,-3.775,2.3,15,0,0,-1,0],[-0.74,3.1,0.3,-0.715,3.125,2.3,15,0,0,-1,0],[-0.74,3.22,0.3,-0.715,3.245,2.3,15,0,0,-1,0],[-0.74,3.34,0.3,-0.715,3.365,2.3,15,0,0,-1,0],[-0.74,3.46,0.3,-0.715,3.485,2.3,15,0,0,-1,0],[-0.74,3.58,0.3,-0.715,3.605,2.3,15,0,0,-1,0],[-0.74,3.7,0.3,-0.715,3.725,2.3,15,0,0,-1,0],[-0.74,3.82,0.3,-0.715,3.845,2.3,15,0,0,-1,0],[-0.74,3.94,0.3,-0.715,3.965,2.3,15,0,0,-1,0],[-0.74,4.06,0.3,-0.715,4.085,2.3,15,0,0,-1,0],[-0.74,4.18,0.3,-0.715,4.205,2.3,15,0,0,-1,0],[-0.74,4.3,0.3,-0.715,4.325,2.3,15,0,0,-1,0],[-0.74,4.42,0.3,-0.715,4.445,2.3,15,0,0,-1,0],[-0.74,4.54,0.3,-0.715,4.565,2.3,15,0,0,-1,0],[-0.74,4.66,0.3,-0.715,4.685,2.3,15,0,0,-1,0],[-0.74,4.78,0.3,-0.715,4.805,2.3,15,0,0,-1,0],[-0.74,4.9,0.3,-0.715,4.925,2.3,15,0,0,-1,0],[-0.74,5.02,0.3,-0.715,5.045,2.3,15,0,0,-1,0],[-0.74,5.14,0.3,-0.715,5.165,2.3,15,0,0,-1,0],[-0.74,5.26,0.3,-0.715,5.285,2.3,15,0,0,-1,0],[-0.74,5.38,0.3,-0.715,5.405,2.3,15,0,0,-1,0],[-0.74,5.5,0.3,-0.715,5.525,2.3,15,0,0,-1,0],[-0.74,5.62,0.3,-0.715,5.645,2.3,15,0,0,-1,0],[-0.74,5.74,0.3,-0.715,5.765,2.3,15,0,0,-1,0],[-0.74,5.86,0.3,-0.715,5.885,2.3,15,0,0,-1,0],[-0.74,5.98,0.3,-0.715,6.005,2.3,15,0,0,-1,0],[-0.74,6.1,0.3,-0.715,6.125,2.3,15,0,0,-1,0],[-0.74,6.22,0.3,-0.715,6.245,2.3,15,0,0,-1,0],[-0.74,6.34,0.3,-0.715,6.365,2.3,15,0,0,-1,0],[-0.74,6.46,0.3,-0.715,6.485,2.3,15,0,0,-1,0],[-0.74,6.58,0.3,-0.715,6.605,2.3,15,0,0,-1,0],[-0.74,6.7,0.3,-0.715,6.725,2.3,15,0,0,-1,0],[-0.74,6.82,0.3,-0.715,6.845,2.3,15,0,0,-1,0],[-0.74,6.94,0.3,-0.715,6.965,2.3,15,0,0,-1,0],[-0.74,7.06,0.3,-0.715,7.085,2.3,15,0,0,-1,0],[-0.74,7.18,0.3,-0.715,7.205,2.3,15,0,0,-1,0],[-0.74,7.3,0.3,-0.715,7.325,2.3,15,0,0,-1,0],[-0.74,7.42,0.3,-0.715,7.445,2.3,15,0,0,-1,0],[-0.74,7.54,0.3,-0.715,7.565,2.3,15,0,0,-1,0],[-0.74,7.66,0.3,-0.715,7.685,2.3,15,0,0,-1,0],[-0.74,7.78,0.3,-0.715,7.805,2.3,15,0,0,-1,0],[-0.74,7.9,0.3,-0.715,7.925,2.3,15,0,0,-1,0],[-0.74,8.02,0.3,-0.715,8.045,2.3,15,0,0,-1,0],[-0.74,8.14,0.3,-0.715,8.165,2.3,15,0,0,-1,0],[-0.74,8.26,0.3,-0.715,8.285,2.3,15,0,0,-1,0],[-0.74,8.38,0.3,-0.715,8.405,2.3,15,0,0,-1,0],[-0.74,8.5,0.3,-0.715,8.525,2.3,15,0,0,-1,0],[-0.74,8.62,0.3,-0.715,8.645,2.3,15,0,0,-1,0],[-0.74,8.74,0.3,-0.715,8.765,2.3,15,0,0,-1,0],[-0.74,8.86,0.3,-0.715,8.885,2.3,15,0,0,-1,0],[-0.74,8.98,0.3,-0.715,9.005,2.3,15,0,0,-1,0],[-0.74,9.1,0.3,-0.715,9.125,2.3,15,0,0,-1,0],[-0.74,9.22,0.3,-0.715,9.245,2.3,15,0,0,-1,0],[-0.74,9.34,0.3,-0.715,9.365,2.3,15,0,0,-1,0],[-0.74,9.46,0.3,-0.715,9.485,2.3,15,0,0,-1,0],[-0.74,9.58,0.3,-0.715,9.605,2.3,15,0,0,-1,0],[-0.74,9.7,0.3,-0.715,9.725,2.3,15,0,0,-1,0],[-0.74,9.82,0.3,-0.715,9.845,2.3,15,0,0,-1,0],[-0.74,9.94,0.3,-0.715,9.965,2.3,15,0,0,-1,0],[-0.74,10.06,0.3,-0.715,10.085,2.3,15,0,0,-1,0],[-0.74,10.18,0.3,-0.715,10.205,2.3,15,0,0,-1,0],[-0.74,10.3,0.3,-0.715,10.325,2.3,15,0,0,-1,0],[-0.74,10.42,0.3,-0.715,10.445,2.3,15,0,0,-1,0],[-0.74,10.54,0.3,-0.715,10.565,2.3,15,0,0,-1,0],[-0.74,10.66,0.3,-0.715,10.685,2.3,15,0,0,-1,0],[-0.74,10.78,0.3,-0.715,10.805,2.3,15,0,0,-1,0],[-0.74,10.9,0.3,-0.715,10.925,2.3,15,0,0,-1,0],[-0.74,11.02,0.3,-0.715,11.045,2.3,15,0,0,-1,0],[-0.74,11.14,0.3,-0.715,11.165,2.3,15,0,0,-1,0],[-0.74,11.26,0.3,-0.715,11.285,2.3,15,0,0,-1,0],[-0.74,11.38,0.3,-0.715,11.405,2.3,15,0,0,-1,0],[-0.74,11.5,0.3,-0.715,11.525,2.3,15,0,0,-1,0],[-0.74,11.62,0.3,-0.715,11.645,2.3,15,0,0,-1,0],[-0.74,11.74,0.3,-0.715,11.765,2.3,15,0,0,-1,0],[-0.74,11.86,0.3,-0.715,11.885,2.3,15,0,0,-1,0],[-0.74,11.98,0.3,-0.715,12.005,2.3,15,0,0,-1,0],[-0.74,12.1,0.3,-0.715,12.125,2.3,15,0,0,-1,0],[-0.74,12.22,0.3,-0.715,12.245,2.3,15,0,0,-1,0],[-0.74,12.34,0.3,-0.715,12.365,2.3,15,0,0,-1,0],[-0.74,12.46,0.3,-0.715,12.485,2.3,15,0,0,-1,0],[-0.74,12.58,0.3,-0.715,12.605,2.3,15,0,0,-1,0],[-0.74,12.7,0.3,-0.715,12.725,2.3,15,0,0,-1,0],[-0.74,12.82,0.3,-0.715,12.845,2.3,15,0,0,-1,0],[-0.74,12.94,0.3,-0.715,12.965,2.3,15,0,0,-1,0],[-0.74,13.06,0.3,-0.715,13.085,2.3,15,0,0,-1,0],[-0.74,13.18,0.3,-0.715,13.205,2.3,15,0,0,-1,0],[-0.74,13.3,0.3,-0.715,13.325,2.3,15,0,0,-1,0],[5.3,-3.8,2.24,25.03,-3.775,2.3,15,0,0,-1,0],[-0.74,3.0,2.24,-0.715,13.47,2.3,15,0,0,-1,0],[-0.74,-0.7,0.05,-0.715,-0.675,2.3,15,0,0,-1,0],[-0.74,-0.58,0.05,-0.715,-0.555,2.3,15,0,0,-1,0],[-0.74,-0.46,0.05,-0.715,-0.435,2.3,15,0,0,-1,0],[-0.74,-0.34,0.05,-0.715,-0.315,2.3,15,0,0,-1,0],[-0.74,-0.22,0.05,-0.715,-0.195,2.3,15,0,0,-1,0],[-0.74,-0.1,0.05,-0.715,-0.075,2.3,15,0,0,-1,0],[-0.74,0.02,0.05,-0.715,0.045,2.3,15,0,0,-1,0],[-0.74,0.14,0.05,-0.715,0.165,2.3,15,0,0,-1,0],[-0.74,0.26,0.05,-0.715,0.285,2.3,15,0,0,-1,0],[-0.74,0.38,0.05,-0.715,0.405,2.3,15,0,0,-1,0],[-0.74,0.5,0.05,-0.715,0.525,2.3,15,0,0,-1,0],[-0.74,0.62,0.05,-0.715,0.645,2.3,15,0,0,-1,0],[-0.74,0.74,0.05,-0.715,0.765,2.3,15,0,0,-1,0],[-0.74,0.86,0.05,-0.715,0.885,2.3,15,0,0,-1,0],[-0.74,0.98,0.05,-0.715,1.005,2.3,15,0,0,-1,0],[-0.74,1.1,0.05,-0.715,1.125,2.3,15,0,0,-1,0],[-0.74,1.22,0.05,-0.715,1.245,2.3,15,0,0,-1,0],[-0.74,1.34,0.05,-0.715,1.365,2.3,15,0,0,-1,0],[-0.74,1.46,0.05,-0.715,1.485,2.3,15,0,0,-1,0],[-0.74,1.58,0.05,-0.715,1.605,2.3,15,0,0,-1,0],[-0.74,1.7,0.05,-0.715,1.725,2.3,15,0,0,-1,0],[-0.74,1.82,0.05,-0.715,1.845,2.3,15,0,0,-1,0],[-0.74,1.94,0.05,-0.715,1.965,2.3,15,0,0,-1,0],[-0.74,2.06,0.05,-0.715,2.085,2.3,15,0,0,-1,0],[-0.74,2.18,0.05,-0.715,2.205,2.3,15,0,0,-1,0],[-0.74,2.3,0.05,-0.715,2.325,2.3,15,0,0,-1,0],[-0.74,2.42,0.05,-0.715,2.445,2.3,15,0,0,-1,0],[-0.74,2.54,0.05,-0.715,2.565,2.3,15,0,0,-1,0],[-0.74,2.66,0.05,-0.715,2.685,2.3,15,0,0,-1,0],[-0.74,2.78,0.05,-0.715,2.805,2.3,15,0,0,-1,0],[-0.74,2.9,0.05,-0.715,2.925,2.3,15,0,0,-1,0],[-0.75,-0.75,0.0,-0.7,3.0,0.08,15,0,0,-1,0],[-0.75,-0.75,2.24,-0.7,3.0,2.3,15,0,0,-1,0],[3.74,-3.8,0.0,5.3,-3.775,2.3,15,0,0,-1,0],[3.25,3.09,0.0,3.55,10.18,0.2,17,0,0,-1,0],[12.47,0.2,0.0,14.07,0.76,0.2,17,0,0,-1,0],[3.25,10.18,0,7.59,13.43,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[3.55,8.86,0,7.59,10.18,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[3.55,3.09,0,6.99,8.86,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[6.99,3.09,0,8.27,5.36,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[8.27,0.2,0,17.71,4.48,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[12.29,4.48,0,14.25,5.3,0.25,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[6.99,5.36,0,8.64,8.86,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[3.25,13.21,0.25,7.59,13.43,3.7,0,1,{"N":2},0,0],[3.25,13.21,3.7,7.59,13.43,4.3,2,1,0,0,0],[3.25,10.18,0.25,3.47,10.9,3.7,0,1,{"W":2},1,0],[3.25,10.9,2.45,3.47,12.9,3.7,0,1,{"W":2},1,0],[3.25,12.9,0.25,3.47,13.21,3.7,0,1,{"W":2},1,0],[3.25,10.18,3.7,3.47,13.21,4.3,2,1,0,1,0],[7.37,10.18,0.25,7.59,10.585,3.7,0,1,{"E":2},2,0],[7.37,10.585,2.45,7.59,12.985,3.7,0,1,{"E":2},2,0],[7.37,12.985,0.25,7.59,13.21,3.7,0,1,{"E":2},2,0],[7.37,10.18,3.7,7.59,13.21,4.3,2,1,0,2,0],[3.47,10.18,0.25,5.95,10.36,3.7,0,1,0,3,0],[5.95,10.18,2.45,6.77,10.36,3.7,0,1,0,3,0],[6.77,10.18,0.25,7.37,10.36,3.7,0,1,0,3,0],[3.47,10.18,3.7,7.37,10.36,4.3,2,1,0,3,0],[3.25,10.16,0,3.55,10.18,4.3,2,1,0,1,0],[3.55,3.09,0.25,3.77,6.402,3.7,0,1,{"W":1,"T":1},4,0],[3.55,6.402,0.25,3.77,7.802,1.45,0,1,{"W":1},4,0],[3.55,6.402,2.27,3.77,7.802,3.7,0,1,{"W":1,"T":1},4,0],[3.55,7.802,0.25,3.77,9.5,3.7,0,1,{"W":1,"T":1},4,0],[3.55,9.5,0.25,3.77,9.9,1.95,0,1,{"W":1},4,0],[3.55,9.5,2.45,3.77,9.9,3.7,0,1,{"W":1,"T":1},4,0],[3.55,9.9,0.25,3.77,10.18,3.7,0,1,{"W":1,"T":1},4,0],[3.55,3.09,0.25,4.95,3.31,3.7,0,1,{"S":1,"T":1},5,0],[4.95,3.09,0.25,5.85,3.31,1.25,0,1,{"S":1},5,0],[4.95,3.09,2.25,5.85,3.31,3.7,0,1,{"S":1,"T":1},5,0],[5.85,3.09,0.25,6.99,3.31,3.7,0,1,{"S":1,"T":1},5,0],[6.77,3.31,0.25,6.99,4.1,3.7,0,1,{"E":1,"T":1},6,0],[6.77,4.1,2.45,6.99,5.1,3.7,0,1,{"E":1,"T":1},6,0],[6.77,5.1,0.25,6.99,5.5,3.7,0,1,{"E":1,"T":1},6,0],[6.77,5.5,2.45,6.99,8.5,3.7,0,1,{"E":1,"T":1},6,0],[6.77,8.5,0.25,6.99,8.86,3.7,0,1,{"E":1,"T":1},6,0],[6.77,5.5,0.25,6.99,5.8,3.7,0,1,{"E":1,"T":1},6,2],[6.77,8.2,0.25,6.99,8.5,3.7,0,1,{"E":1,"T":1},6,2],[3.77,8.9,0.25,5.95,9.08,2.9,0,1,0,7,0],[5.77,9.08,0.25,5.95,9.35,2.9,0,1,0,8,0],[5.77,9.35,2.3,5.95,10.05,2.9,0,1,0,8,0],[5.77,10.05,0.25,5.95,10.18,2.9,0,1,0,8,0],[6.77,8.86,0.25,7.59,9.08,3.7,0,1,{"S":1,"T":1},9,0],[7.37,9.08,2.9,7.59,10.18,3.7,0,1,{"E":1,"T":1},10,0],[6.99,3.09,0.25,7.01,3.31,3.7,0,1,{"S":1,"T":1},11,0],[7.01,3.09,2.45,8.25,3.31,3.7,0,1,{"S":1,"T":1},11,0],[8.25,3.09,0.25,8.27,3.31,3.7,0,1,{"S":1,"T":1},11,0],[6.99,5.18,0.25,8.27,5.36,0.45,0,1,{"N":1},12,0],[6.99,5.18,2.45,8.27,5.36,3.7,0,1,{"N":1,"T":1},12,0],[8.27,5.18,0.25,8.49,5.36,3.7,0,1,{"N":1,"T":1},12,0],[8.27,4.48,0.25,8.49,4.58,3.7,0,1,{"E":1,"T":1},13,0],[8.27,4.58,2.9,8.49,5.18,3.7,0,1,{"E":1,"T":1},13,0],[8.27,0.2,0.25,8.49,3.09,3.7,0,1,{"W":1,"T":1},14,0],[8.27,3.09,0.25,8.49,3.5,3.7,0,1,0,15,0],[8.27,3.5,2.45,8.49,4.3,3.7,0,1,0,15,0],[8.27,4.3,0.25,8.49,4.48,3.7,0,1,0,15,0],[8.49,0.2,0.25,9.59,0.42,3.7,0,1,{"S":1,"T":1},16,0],[9.59,0.2,0.25,11.19,0.42,1.25,0,1,{"S":1},16,0],[9.59,0.2,2.25,11.19,0.42,3.7,0,1,{"S":1,"T":1},16,0],[11.19,0.2,0.25,12.29,0.42,3.7,0,1,{"S":1,"T":1},16,0],[8.49,4.26,0.25,9.13,4.48,3.7,0,1,{"N":1,"T":1},17,0],[9.13,4.26,2.45,12.13,4.48,3.7,0,1,{"N":1,"T":1},17,0],[12.13,4.26,0.25,12.29,4.48,3.7,0,1,{"N":1,"T":1},17,0],[9.13,4.26,0.25,9.43,4.48,3.7,0,1,{"N":1,"T":1},17,2],[11.83,4.26,0.25,12.13,4.48,3.7,0,1,{"N":1,"T":1},17,2],[12.29,0.2,0.25,12.47,0.76,3.7,0,1,{"S":1,"E":1,"T":1},18,0],[12.29,0.76,0.25,12.47,3.6,3.7,0,1,0,19,0],[12.29,3.6,2.3,12.47,4.3,3.7,0,1,0,19,0],[12.29,4.3,0.25,12.47,5.3,3.7,0,1,0,19,0],[12.29,0.76,3.7,12.47,5.3,4.3,2,1,0,19,0],[14.07,0.2,0.25,14.25,0.76,3.7,0,1,{"S":1,"W":1,"T":1},20,0],[14.07,0.76,0.25,14.25,3.6,3.7,0,1,0,21,0],[14.07,3.6,2.3,14.25,4.3,3.7,0,1,0,21,0],[14.07,4.3,0.25,14.25,5.3,3.7,0,1,0,21,0],[14.07,0.76,3.7,14.25,5.3,4.3,2,1,0,21,0],[12.47,0.76,0.25,13.05,0.98,3.7,0,1,{"S":2},22,0],[13.05,0.76,0.25,13.55,0.98,2.0,0,1,{"S":2},22,0],[13.05,0.76,2.4,13.55,0.98,3.7,0,1,{"S":2},22,0],[13.55,0.76,0.25,14.07,0.98,3.7,0,1,{"S":2},22,0],[12.47,0.76,3.7,14.07,0.98,4.3,2,1,0,22,0],[12.29,5.08,0.25,12.47,5.3,3.7,0,1,{"N":2},23,0],[12.47,5.08,2.9,14.07,5.3,3.7,0,1,{"N":2},23,0],[14.07,5.08,0.25,14.25,5.3,3.7,0,1,{"N":2},23,0],[12.29,5.08,3.7,14.25,5.3,4.3,2,1,0,23,0],[8.87,4.48,0,8.97,5.36,3.7,1,1,0,-1,0],[8.49,5.18,0,8.87,5.36,3.7,1,1,0,-1,0],[8.49,4.48,0,8.87,4.58,3.7,1,1,0,-1,0],[7.97,8.86,0,8.07,10.36,3.7,1,1,0,-1,0],[7.59,8.86,0,7.97,9.08,3.7,1,1,0,-1,0],[7.59,10.18,0,7.97,10.36,3.7,1,1,0,-1,0],[12.29,5.68,0,14.25,5.78,4.3,2,1,0,-1,0],[12.29,5.3,0,12.47,5.68,4.3,2,1,0,-1,0],[14.07,5.3,0,14.25,5.68,4.3,2,1,0,-1,0],[12.47,3.22,0.25,13.3,3.4,2.9,0,1,0,24,0],[13.3,3.22,2.3,14.0,3.4,2.9,0,1,0,24,0],[14.0,3.22,0.25,14.07,3.4,2.9,0,1,0,24,0],[12.27,4.48,0,12.29,5.3,4.3,2,1,0,19,0],[14.25,4.48,0,14.27,5.3,4.3,2,1,0,21,0],[14.25,0.2,0.25,15.15,0.42,3.7,0,1,{"S":1,"T":1},25,0],[15.15,0.2,0.25,16.75,0.42,1.25,0,1,{"S":1},25,0],[15.15,0.2,2.25,16.75,0.42,3.7,0,1,{"S":1,"T":1},25,0],[16.75,0.2,0.25,17.71,0.42,3.7,0,1,{"S":1,"T":1},25,0],[17.49,0.42,0.25,17.71,4.48,3.7,0,1,{"E":1,"T":1},26,0],[14.25,4.26,0.25,14.37,4.48,3.7,0,1,{"N":1,"T":1},27,0],[14.37,4.26,2.45,17.37,4.48,3.7,0,1,{"N":1,"T":1},27,0],[17.37,4.26,0.25,17.49,4.48,3.7,0,1,{"N":1,"T":1},27,0],[14.37,4.26,0.25,14.67,4.48,3.7,0,1,{"N":1,"T":1},27,2],[17.07,4.26,0.25,17.37,4.48,3.7,0,1,{"N":1,"T":1},27,2],[6.99,3.9,3.3,8.27,5.18,5.6,2,3,0,-1,0],[8.56,5.36,0.2,8.64,5.44,2.89,15,1,0,-1,0],[8.56,8.78,0.2,8.64,8.86,2.89,15,1,0,-1,0],[6.99,5.36,2.89,8.64,5.44,2.97,15,1,0,-1,0],[6.99,8.78,2.89,8.64,8.86,2.97,15,1,0,-1,0],[8.56,5.44,2.89,8.64,8.78,2.97,15,1,0,-1,0],[6.99,5.46,2.97,8.64,5.53,3.05,14,1,0,-1,0],[6.99,5.64,2.97,8.64,5.71,3.05,14,1,0,-1,0],[6.99,5.82,2.97,8.64,5.89,3.05,14,1,0,-1,0],[6.99,6.0,2.97,8.64,6.07,3.05,14,1,0,-1,0],[6.99,6.18,2.97,8.64,6.25,3.05,14,1,0,-1,0],[6.99,6.36,2.97,8.64,6.43,3.05,14,1,0,-1,0],[6.99,6.54,2.97,8.64,6.61,3.05,14,1,0,-1,0],[6.99,6.72,2.97,8.64,6.79,3.05,14,1,0,-1,0],[6.99,6.9,2.97,8.64,6.97,3.05,14,1,0,-1,0],[6.99,7.08,2.97,8.64,7.15,3.05,14,1,0,-1,0],[6.99,7.26,2.97,8.64,7.33,3.05,14,1,0,-1,0],[6.99,7.44,2.97,8.64,7.51,3.05,14,1,0,-1,0],[6.99,7.62,2.97,8.64,7.69,3.05,14,1,0,-1,0],[6.99,7.8,2.97,8.64,7.87,3.05,14,1,0,-1,0],[6.99,7.98,2.97,8.64,8.05,3.05,14,1,0,-1,0],[6.99,8.16,2.97,8.64,8.23,3.05,14,1,0,-1,0],[6.99,8.34,2.97,8.64,8.41,3.05,14,1,0,-1,0],[6.99,8.52,2.97,8.64,8.59,3.05,14,1,0,-1,0],[6.99,8.7,2.97,8.64,8.77,3.05,14,1,0,-1,0],[6.99,2.09,2.89,8.49,2.17,2.97,15,1,0,-1,0],[6.99,2.17,2.89,7.07,3.09,2.97,15,1,0,-1,0],[8.41,2.17,2.89,8.49,3.09,2.97,15,1,0,-1,0],[7.05,2.09,2.97,7.12,3.09,3.05,14,1,0,-1,0],[7.23,2.09,2.97,7.3,3.09,3.05,14,1,0,-1,0],[7.41,2.09,2.97,7.48,3.09,3.05,14,1,0,-1,0],[7.59,2.09,2.97,7.66,3.09,3.05,14,1,0,-1,0],[7.77,2.09,2.97,7.84,3.09,3.05,14,1,0,-1,0],[7.95,2.09,2.97,8.02,3.09,3.05,14,1,0,-1,0],[8.13,2.09,2.97,8.2,3.09,3.05,14,1,0,-1,0],[8.31,2.09,2.97,8.38,3.09,3.05,14,1,0,-1,0],[8.56,8.86,2.89,8.64,13.65,2.97,15,1,0,-1,0],[7.59,8.86,2.89,8.56,8.94,2.97,15,1,0,-1,0],[7.59,13.57,2.89,8.56,13.65,2.97,15,1,0,-1,0],[7.59,8.96,2.97,8.64,9.03,3.05,14,1,0,-1,0],[7.59,9.14,2.97,8.64,9.21,3.05,14,1,0,-1,0],[7.59,9.32,2.97,8.64,9.39,3.05,14,1,0,-1,0],[7.59,9.5,2.97,8.64,9.57,3.05,14,1,0,-1,0],[7.59,9.68,2.97,8.64,9.75,3.05,14,1,0,-1,0],[7.59,9.86,2.97,8.64,9.93,3.05,14,1,0,-1,0],[7.59,10.04,2.97,8.64,10.11,3.05,14,1,0,-1,0],[7.59,10.22,2.97,8.64,10.29,3.05,14,1,0,-1,0],[7.59,10.4,2.97,8.64,10.47,3.05,14,1,0,-1,0],[7.59,10.58,2.97,8.64,10.65,3.05,14,1,0,-1,0],[7.59,10.76,2.97,8.64,10.83,3.05,14,1,0,-1,0],[7.59,10.94,2.97,8.64,11.01,3.05,14,1,0,-1,0],[7.59,11.12,2.97,8.64,11.19,3.05,14,1,0,-1,0],[7.59,11.3,2.97,8.64,11.37,3.05,14,1,0,-1,0],[7.59,11.48,2.97,8.64,11.55,3.05,14,1,0,-1,0],[7.59,11.66,2.97,8.64,11.73,3.05,14,1,0,-1,0],[7.59,11.84,2.97,8.64,11.91,3.05,14,1,0,-1,0],[7.59,12.02,2.97,8.64,12.09,3.05,14,1,0,-1,0],[7.59,12.2,2.97,8.64,12.27,3.05,14,1,0,-1,0],[7.59,12.38,2.97,8.64,12.45,3.05,14,1,0,-1,0],[7.59,12.56,2.97,8.64,12.63,3.05,14,1,0,-1,0],[7.59,12.74,2.97,8.64,12.81,3.05,14,1,0,-1,0],[7.59,12.92,2.97,8.64,12.99,3.05,14,1,0,-1,0],[7.59,13.1,2.97,8.64,13.17,3.05,14,1,0,-1,0],[7.59,13.28,2.97,8.64,13.35,3.05,14,1,0,-1,0],[7.59,13.46,2.97,8.64,13.53,3.05,14,1,0,-1,0],[8.56,13.57,0.2,8.64,13.65,2.89,15,1,0,-1,0],[7.59,8.86,0,8.64,13.65,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[8.97,5.0,2.89,12.29,5.08,2.97,15,1,0,-1,0],[8.97,4.48,2.89,9.05,5.0,2.97,15,1,0,-1,0],[12.21,4.48,2.89,12.29,5.0,2.97,15,1,0,-1,0],[9.07,4.48,2.97,9.14,5.08,3.05,14,1,0,-1,0],[9.25,4.48,2.97,9.32,5.08,3.05,14,1,0,-1,0],[9.43,4.48,2.97,9.5,5.08,3.05,14,1,0,-1,0],[9.61,4.48,2.97,9.68,5.08,3.05,14,1,0,-1,0],[9.79,4.48,2.97,9.86,5.08,3.05,14,1,0,-1,0],[9.97,4.48,2.97,10.04,5.08,3.05,14,1,0,-1,0],[10.15,4.48,2.97,10.22,5.08,3.05,14,1,0,-1,0],[10.33,4.48,2.97,10.4,5.08,3.05,14,1,0,-1,0],[10.51,4.48,2.97,10.58,5.08,3.05,14,1,0,-1,0],[10.69,4.48,2.97,10.76,5.08,3.05,14,1,0,-1,0],[10.87,4.48,2.97,10.94,5.08,3.05,14,1,0,-1,0],[11.05,4.48,2.97,11.12,5.08,3.05,14,1,0,-1,0],[11.23,4.48,2.97,11.3,5.08,3.05,14,1,0,-1,0],[11.41,4.48,2.97,11.48,5.08,3.05,14,1,0,-1,0],[11.59,4.48,2.97,11.66,5.08,3.05,14,1,0,-1,0],[11.77,4.48,2.97,11.84,5.08,3.05,14,1,0,-1,0],[11.95,4.48,2.97,12.02,5.08,3.05,14,1,0,-1,0],[12.13,4.48,2.97,12.2,5.08,3.05,14,1,0,-1,0],[14.25,5.0,2.89,17.71,5.08,2.97,15,1,0,-1,0],[14.25,4.48,2.89,14.33,5.0,2.97,15,1,0,-1,0],[17.63,4.48,2.89,17.71,5.0,2.97,15,1,0,-1,0],[14.35,4.48,2.97,14.42,5.08,3.05,14,1,0,-1,0],[14.53,4.48,2.97,14.6,5.08,3.05,14,1,0,-1,0],[14.71,4.48,2.97,14.78,5.08,3.05,14,1,0,-1,0],[14.89,4.48,2.97,14.96,5.08,3.05,14,1,0,-1,0],[15.07,4.48,2.97,15.14,5.08,3.05,14,1,0,-1,0],[15.25,4.48,2.97,15.32,5.08,3.05,14,1,0,-1,0],[15.43,4.48,2.97,15.5,5.08,3.05,14,1,0,-1,0],[15.61,4.48,2.97,15.68,5.08,3.05,14,1,0,-1,0],[15.79,4.48,2.97,15.86,5.08,3.05,14,1,0,-1,0],[15.97,4.48,2.97,16.04,5.08,3.05,14,1,0,-1,0],[16.15,4.48,2.97,16.22,5.08,3.05,14,1,0,-1,0],[16.33,4.48,2.97,16.4,5.08,3.05,14,1,0,-1,0],[16.51,4.48,2.97,16.58,5.08,3.05,14,1,0,-1,0],[16.69,4.48,2.97,16.76,5.08,3.05,14,1,0,-1,0],[16.87,4.48,2.97,16.94,5.08,3.05,14,1,0,-1,0],[17.05,4.48,2.97,17.12,5.08,3.05,14,1,0,-1,0],[17.23,4.48,2.97,17.3,5.08,3.05,14,1,0,-1,0],[17.41,4.48,2.97,17.48,5.08,3.05,14,1,0,-1,0],[17.59,4.48,2.97,17.66,5.08,3.05,14,1,0,-1,0],[8.97,4.48,0,12.27,5.08,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[8.97,5.08,0,9.09,5.36,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[14.27,4.48,0,17.71,5.08,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[11.67,5.08,0,14.87,6.38,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[17.71,-0.4,0,18.31,5.08,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[8.27,-0.4,0,17.71,0.2,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[2.65,10.18,0,3.25,13.65,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[2.65,3.09,0,3.25,10.18,0.2,3,1,{"N":4,"S":4,"E":4,"W":4},-1,0],[3.325,10.9,0.25,3.395,10.95,2.45,8,2,0,1,0],[3.325,12.85,0.25,3.395,12.9,2.45,8,2,0,1,0],[3.325,10.95,0.25,3.395,12.85,0.3,8,2,0,1,0],[3.325,10.95,2.4,3.395,12.85,2.45,8,2,0,1,0],[3.345,11.875,0.3,3.395,11.925,2.4,8,2,0,1,0],[3.354,10.95,0.3,3.366,12.85,2.4,9,2,0,1,0],[7.445,10.585,0.25,7.515,10.635,2.45,8,2,0,2,0],[7.445,12.935,0.25,7.515,12.985,2.45,8,2,0,2,0],[7.445,10.635,0.25,7.515,12.935,0.3,8,2,0,2,0],[7.445,10.635,2.4,7.515,12.935,2.45,8,2,0,2,0],[7.465,11.76,0.3,7.515,11.81,2.4,8,2,0,2,0],[7.474,10.635,0.3,7.486,12.935,2.4,9,2,0,2,0],[3.625,6.402,1.45,3.695,6.452,2.27,8,2,0,4,0],[3.625,7.752,1.45,3.695,7.802,2.27,8,2,0,4,0],[3.625,6.452,1.45,3.695,7.752,1.5,8,2,0,4,0],[3.625,6.452,2.22,3.695,7.752,2.27,8,2,0,4,0],[3.645,7.077,1.5,3.695,7.127,2.22,8,2,0,4,0],[3.654,6.452,1.5,3.666,7.752,2.22,9,2,0,4,0],[3.625,9.5,1.95,3.695,9.55,2.45,8,2,0,4,0],[3.625,9.85,1.95,3.695,9.9,2.45,8,2,0,4,0],[3.625,9.55,1.95,3.695,9.85,2.0,8,2,0,4,0],[3.625,9.55,2.4,3.695,9.85,2.45,8,2,0,4,0],[3.654,9.55,2.0,3.666,9.85,2.4,9,2,0,4,0],[6.845,5.8,0.25,6.915,5.85,2.45,8,2,0,6,2],[6.845,8.15,0.25,6.915,8.2,2.45,8,2,0,6,2],[6.845,5.85,0.25,6.915,8.15,0.3,8,2,0,6,2],[6.845,5.85,2.4,6.915,8.15,2.45,8,2,0,6,2],[6.865,6.975,0.3,6.915,7.025,2.4,8,2,0,6,2],[6.874,5.85,0.3,6.886,8.15,2.4,9,2,0,6,2],[6.845,5.5,0.25,6.915,5.55,2.45,8,2,0,6,3],[6.845,8.45,0.25,6.915,8.5,2.45,8,2,0,6,3],[6.845,5.55,0.25,6.915,8.45,0.3,8,2,0,6,3],[6.845,5.55,2.4,6.915,8.45,2.45,8,2,0,6,3],[6.865,6.492,0.3,6.915,6.542,2.4,8,2,0,6,3],[6.845,7.458,0.3,6.915,7.508,2.4,8,2,0,6,3],[6.874,5.55,0.3,6.886,8.45,2.4,9,2,0,6,3],[6.99,5.235,0.45,7.04,5.305,2.45,8,2,0,6,0],[8.22,5.235,0.45,8.27,5.305,2.45,8,2,0,12,0],[7.04,5.235,0.45,8.22,5.305,0.5,8,2,0,12,0],[7.04,5.235,2.4,8.22,5.305,2.45,8,2,0,12,0],[7.04,5.264,0.5,8.22,5.276,2.4,9,2,0,12,0],[4.95,3.165,1.25,5.0,3.235,2.25,8,2,0,5,0],[5.8,3.165,1.25,5.85,3.235,2.25,8,2,0,5,0],[5.0,3.165,1.25,5.8,3.235,1.3,8,2,0,5,0],[5.0,3.165,2.2,5.8,3.235,2.25,8,2,0,5,0],[5.0,3.194,1.3,5.8,3.206,2.2,9,2,0,5,0],[9.59,0.275,1.25,9.64,0.345,2.25,8,2,0,16,0],[11.14,0.275,1.25,11.19,0.345,2.25,8,2,0,16,0],[9.64,0.275,1.25,11.14,0.345,1.3,8,2,0,16,0],[9.64,0.275,2.2,11.14,0.345,2.25,8,2,0,16,0],[10.365,0.295,1.3,10.415,0.345,2.2,8,2,0,16,0],[9.64,0.304,1.3,11.14,0.316,2.2,9,2,0,16,0],[9.43,4.335,0.25,9.48,4.405,2.45,8,2,0,17,2],[11.78,4.335,0.25,11.83,4.405,2.45,8,2,0,17,2],[9.48,4.335,0.25,11.78,4.405,0.3,8,2,0,17,2],[9.48,4.335,2.4,11.78,4.405,2.45,8,2,0,17,2],[10.605,4.355,0.3,10.655,4.405,2.4,8,2,0,17,2],[9.48,4.364,0.3,11.78,4.376,2.4,9,2,0,17,2],[9.13,4.335,0.25,9.18,4.405,2.45,8,2,0,17,3],[12.08,4.335,0.25,12.13,4.405,2.45,8,2,0,17,3],[9.18,4.335,0.25,12.08,4.405,0.3,8,2,0,17,3],[9.18,4.335,2.4,12.08,4.405,2.45,8,2,0,17,3],[10.122,4.355,0.3,10.172,4.405,2.4,8,2,0,17,3],[11.088,4.335,0.3,11.138,4.405,2.4,8,2,0,17,3],[9.18,4.364,0.3,12.08,4.376,2.4,9,2,0,17,3],[13.05,0.835,2.0,13.1,0.905,2.4,8,2,0,22,0],[13.5,0.835,2.0,13.55,0.905,2.4,8,2,0,22,0],[13.1,0.835,2.0,13.5,0.905,2.05,8,2,0,22,0],[13.1,0.835,2.35,13.5,0.905,2.4,8,2,0,22,0],[13.1,0.864,2.05,13.5,0.876,2.35,9,2,0,22,0],[15.15,0.275,1.25,15.2,0.345,2.25,8,2,0,25,0],[16.7,0.275,1.25,16.75,0.345,2.25,8,2,0,25,0],[15.2,0.275,1.25,16.7,0.345,1.3,8,2,0,25,0],[15.2,0.275,2.2,16.7,0.345,2.25,8,2,0,25,0],[15.925,0.295,1.3,15.975,0.345,2.2,8,2,0,25,0],[15.2,0.304,1.3,16.7,0.316,2.2,9,2,0,25,0],[14.67,4.335,0.25,14.72,4.405,2.45,8,2,0,27,2],[17.02,4.335,0.25,17.07,4.405,2.45,8,2,0,27,2],[14.72,4.335,0.25,17.02,4.405,0.3,8,2,0,27,2],[14.72,4.335,2.4,17.02,4.405,2.45,8,2,0,27,2],[15.845,4.355,0.3,15.895,4.405,2.4,8,2,0,27,2],[14.72,4.364,0.3,17.02,4.376,2.4,9,2,0,27,2],[14.37,4.335,0.25,14.42,4.405,2.45,8,2,0,27,3],[17.32,4.335,0.25,17.37,4.405,2.45,8,2,0,27,3],[14.42,4.335,0.25,17.32,4.405,0.3,8,2,0,27,3],[14.42,4.335,2.4,17.32,4.405,2.45,8,2,0,27,3],[15.362,4.355,0.3,15.412,4.405,2.4,8,2,0,27,3],[16.328,4.335,0.3,16.378,4.405,2.4,8,2,0,27,3],[14.42,4.364,0.3,17.32,4.376,2.4,9,2,0,27,3],[7.01,3.16,0.25,7.06,3.24,2.45,8,2,0,5,0],[8.2,3.16,0.25,8.25,3.24,2.45,8,2,0,11,0],[7.06,3.16,2.4,8.2,3.24,2.45,8,2,0,11,0],[7.96,3.16,0.25,8.01,3.24,2.4,8,2,0,11,0],[7.06,3.175,0.25,7.96,3.225,2.4,10,2,0,11,0],[8.01,3.194,0.25,8.2,3.206,2.4,9,2,0,11,0],[7.85,3.11,0.8,7.88,3.14,1.8,11,2,0,11,0],[7.85,3.14,0.85,7.88,3.175,0.88,11,2,0,11,0],[7.85,3.14,1.72,7.88,3.175,1.75,11,2,0,11,0],[7.87,3.165,1.18,7.91,3.175,1.22,11,2,0,11,0],[5.27,10.04,0.25,5.77,10.08,2.3,0,2,0,-1,0],[12.47,4.3,0.25,12.51,5.0,2.3,0,2,0,19,0],[14.25,4.26,0.25,14.29,4.96,2.3,0,2,0,21,0],[13.96,3.4,0.25,14.0,4.1,2.3,0,2,0,-1,0],[3.77,3.31,3.3,6.77,8.64,3.36,16,3,0,-1,0],[3.77,9.08,3.3,7.37,9.96,3.36,16,3,0,-1,0],[7.21,3.31,3.3,8.27,5.14,3.36,16,3,0,-1,0],[8.49,0.42,3.3,12.07,4.26,3.36,16,3,0,-1,0],[14.47,0.42,3.3,17.49,4.26,3.36,16,3,0,-1,0],[12.51,0.42,3.3,14.03,0.54,3.36,16,3,0,-1,0],[3.47,10.36,3.9,7.37,13.21,3.96,16,3,0,-1,0],[12.47,0.98,3.9,14.07,5.08,3.96,16,3,0,-1,0],[3.77,3.31,2.9,6.77,8.9,2.93,0,3,0,-1,0],[3.77,9.08,2.9,5.77,10.18,2.93,0,3,0,-1,0],[5.95,9.08,2.9,7.37,10.18,2.93,0,3,0,-1,0],[3.47,10.36,2.9,7.37,13.21,2.93,0,3,0,-1,0],[6.99,3.31,2.9,8.27,5.18,2.93,0,3,0,-1,0],[8.49,0.42,2.9,12.29,4.26,2.93,0,3,0,-1,0],[12.47,3.4,2.9,14.07,5.08,2.93,0,3,0,-1,0],[14.25,0.42,2.9,17.49,4.26,2.93,0,3,0,-1,0],[12.47,0.98,2.8,14.07,3.22,2.83,0,3,0,-1,0],[4.92,3.31,0.35,4.94,3.91,2.56,12,4,0,-1,0],[3.77,4.46,0.35,4.37,4.48,2.56,12,4,0,-1,0],[3.77,4.48,0.25,4.37,5.13,2.6,12,4,0,-1,0],[4.37,4.51,1.15,4.38,5.1,1.75,22,4,0,-1,0],[3.77,5.13,0.25,4.35,7.9,1.11,12,4,0,-1,0],[4.35,5.13,0.25,4.37,7.9,0.35,22,4,0,-1,0],[4.35,5.55,0.35,4.353,5.556,1.11,24,4,0,-1,0],[4.35,6.3,0.35,4.353,6.306,1.11,24,4,0,-1,0],[4.35,6.724,0.35,4.353,6.73,1.11,24,4,0,-1,0],[4.35,7.474,0.35,4.353,7.48,1.11,24,4,0,-1,0],[3.77,5.13,1.11,4.39,7.9,1.15,13,4,0,-1,0],[3.84,5.578,1.15,4.34,6.278,1.16,22,4,0,-1,0],[3.77,5.553,1.93,4.27,6.303,1.98,22,4,0,-1,0],[3.927,5.788,2.22,4.113,6.068,2.6,22,4,0,-1,0],[3.87,6.827,1.125,4.29,7.377,1.155,11,4,0,-1,0],[3.81,7.077,1.15,3.85,7.127,1.5,22,4,0,-1,0],[3.77,7.9,0.25,4.42,8.9,2.6,12,4,0,-1,0],[4.42,7.9,1.1,4.425,8.9,1.11,22,4,0,-1,0],[3.77,3.31,2.6,4.42,8.9,2.9,0,4,0,-1,0],[4.42,3.31,2.6,4.94,3.91,2.9,0,4,0,-1,0],[4.94,3.31,0.25,6.12,3.94,1.11,12,4,0,-1,0],[4.94,3.94,0.25,6.12,3.96,0.35,22,4,0,-1,0],[6.12,3.31,0.25,6.17,3.94,1.11,12,4,0,-1,0],[6.72,3.31,0.25,6.77,3.94,1.11,12,4,0,-1,0],[6.17,3.32,0.27,6.72,3.9,1.09,20,4,0,-1,0],[5.527,3.94,0.35,5.533,3.943,1.11,24,4,0,-1,0],[4.94,3.31,1.11,6.77,3.96,1.15,13,4,0,-1,0],[6.3,3.31,1.75,6.7,3.56,2.4,20,4,0,-1,0],[5.35,5.34,0.25,5.63,7.26,1.11,12,4,0,-1,0],[5.63,5.34,0.25,5.65,7.26,1.11,14,4,0,-1,0],[5.35,5.3,1.11,5.95,7.3,1.15,13,4,0,-1,0],[5.35,5.3,0.25,5.95,5.34,1.11,13,4,0,-1,0],[5.35,7.26,0.25,5.95,7.3,1.11,13,4,0,-1,0],[5.87,5.53,0.87,6.22,5.88,0.9,22,4,0,-1,0],[6.03,5.69,0.25,6.06,5.72,0.87,22,4,0,-1,0],[5.93,5.59,0.25,6.16,5.82,0.27,22,4,0,-1,0],[5.87,6.13,0.87,6.22,6.48,0.9,22,4,0,-1,0],[6.03,6.29,0.25,6.06,6.32,0.87,22,4,0,-1,0],[5.93,6.19,0.25,6.16,6.42,0.27,22,4,0,-1,0],[5.87,6.73,0.87,6.22,7.08,0.9,22,4,0,-1,0],[6.03,6.89,0.25,6.06,6.92,0.87,22,4,0,-1,0],[5.93,6.79,0.25,6.16,7.02,0.27,22,4,0,-1,0],[5.64,5.745,2.2,5.65,5.755,2.9,22,4,0,-1,0],[5.54,5.65,1.98,5.76,5.85,2.2,22,4,0,-1,0],[5.64,6.295,2.2,5.65,6.305,2.9,22,4,0,-1,0],[5.54,6.2,1.98,5.76,6.4,2.2,22,4,0,-1,0],[5.64,6.845,2.2,5.65,6.855,2.9,22,4,0,-1,0],[5.54,6.75,1.98,5.76,6.95,2.2,22,4,0,-1,0],[8.27,4.58,0.25,8.87,5.18,2.9,0,4,0,-1,0],[7.37,9.08,0.25,7.97,10.18,2.9,0,4,0,-1,0],[7.367,9.626,0.25,7.37,9.634,2.9,24,4,0,-1,0],[12.47,5.08,0.25,14.07,5.68,2.9,0,4,0,-1,0],[13.266,5.077,0.25,13.274,5.08,2.9,24,4,0,-1,0],[3.77,9.44,0.25,3.95,9.82,1.05,20,4,0,-1,0],[3.95,9.45,0.25,4.35,9.81,0.67,20,4,0,-1,0],[4.75,9.8,0.7,5.35,10.18,1.05,14,4,0,-1,0],[4.75,9.8,1.05,5.35,10.18,1.09,13,4,0,-1,0],[4.8,10.17,1.3,5.3,10.18,2.1,9,4,0,-1,0],[4.82,11.29,0.97,6.02,12.29,1.01,14,4,0,-1,0],[4.87,11.34,0.25,4.92,11.39,0.97,14,4,0,-1,0],[5.92,11.34,0.25,5.97,11.39,0.97,14,4,0,-1,0],[4.87,12.19,0.25,4.92,12.24,0.97,14,4,0,-1,0],[5.92,12.19,0.25,5.97,12.24,0.97,14,4,0,-1,0],[5.2,10.71,0.25,5.23,10.74,0.67,14,4,0,-1,0],[5.61,10.71,0.25,5.64,10.74,0.67,14,4,0,-1,0],[5.2,11.12,0.25,5.23,11.15,0.67,14,4,0,-1,0],[5.61,11.12,0.25,5.64,11.15,0.67,14,4,0,-1,0],[5.2,10.71,0.67,5.64,11.15,0.7,14,4,0,-1,0],[5.2,10.71,0.7,5.64,10.74,1.1,14,4,0,-1,0],[5.2,12.42,0.25,5.23,12.45,0.67,14,4,0,-1,0],[5.61,12.42,0.25,5.64,12.45,0.67,14,4,0,-1,0],[5.2,12.83,0.25,5.23,12.86,0.67,14,4,0,-1,0],[5.61,12.83,0.25,5.64,12.86,0.67,14,4,0,-1,0],[5.2,12.42,0.67,5.64,12.86,0.7,14,4,0,-1,0],[5.2,12.83,0.7,5.64,12.86,1.1,14,4,0,-1,0],[4.25,11.57,0.25,4.28,11.6,0.67,14,4,0,-1,0],[4.66,11.57,0.25,4.69,11.6,0.67,14,4,0,-1,0],[4.25,11.98,0.25,4.28,12.01,0.67,14,4,0,-1,0],[4.66,11.98,0.25,4.69,12.01,0.67,14,4,0,-1,0],[4.25,11.57,0.67,4.69,12.01,0.7,14,4,0,-1,0],[4.25,11.57,0.7,4.28,12.01,1.1,14,4,0,-1,0],[6.15,11.57,0.25,6.18,11.6,0.67,14,4,0,-1,0],[6.56,11.57,0.25,6.59,11.6,0.67,14,4,0,-1,0],[6.15,11.98,0.25,6.18,12.01,0.67,14,4,0,-1,0],[6.56,11.98,0.25,6.59,12.01,0.67,14,4,0,-1,0],[6.15,11.57,0.67,6.59,12.01,0.7,14,4,0,-1,0],[6.56,11.57,0.7,6.59,12.01,1.1,14,4,0,-1,0],[4.75,13.18,1.2,6.15,13.21,2.0,23,4,0,-1,0],[4.6,12.86,0.25,6.3,13.21,0.7,0,4,0,-1,0],[3.47,12.91,0.25,3.49,13.21,2.9,0,4,0,-1,0],[4.58,12.91,0.25,4.6,13.21,2.9,0,4,0,-1,0],[3.47,12.91,0.25,4.6,13.21,0.275,0,4,0,-1,0],[3.47,12.91,0.63,4.6,13.21,0.655,0,4,0,-1,0],[3.47,12.91,1.01,4.6,13.21,1.035,0,4,0,-1,0],[3.47,12.91,1.39,4.6,13.21,1.415,0,4,0,-1,0],[3.47,12.91,1.77,4.6,13.21,1.795,0,4,0,-1,0],[3.47,12.91,2.15,4.6,13.21,2.175,0,4,0,-1,0],[3.47,12.91,2.53,4.6,13.21,2.555,0,4,0,-1,0],[6.3,12.91,0.25,6.32,13.21,2.9,0,4,0,-1,0],[7.35,12.91,0.25,7.37,13.21,2.9,0,4,0,-1,0],[6.3,12.91,0.25,7.37,13.21,0.275,0,4,0,-1,0],[6.3,12.91,0.63,7.37,13.21,0.655,0,4,0,-1,0],[6.3,12.91,1.01,7.37,13.21,1.035,0,4,0,-1,0],[6.3,12.91,1.39,7.37,13.21,1.415,0,4,0,-1,0],[6.3,12.91,1.77,7.37,13.21,1.795,0,4,0,-1,0],[6.3,12.91,2.15,7.37,13.21,2.175,0,4,0,-1,0],[6.3,12.91,2.53,7.37,13.21,2.555,0,4,0,-1,0],[7.42,6.3,0.92,8.22,7.9,0.96,14,4,0,-1,0],[7.47,6.35,0.2,7.52,6.4,0.92,14,4,0,-1,0],[8.12,6.35,0.2,8.17,6.4,0.92,14,4,0,-1,0],[7.47,7.8,0.2,7.52,7.85,0.92,14,4,0,-1,0],[8.12,7.8,0.2,8.17,7.85,0.92,14,4,0,-1,0],[7.0,6.5,0.2,7.03,6.53,0.62,14,4,0,-1,0],[7.41,6.5,0.2,7.44,6.53,0.62,14,4,0,-1,0],[7.0,6.91,0.2,7.03,6.94,0.62,14,4,0,-1,0],[7.41,6.91,0.2,7.44,6.94,0.62,14,4,0,-1,0],[7.0,6.5,0.62,7.44,6.94,0.65,14,4,0,-1,0],[7.0,6.5,0.65,7.03,6.94,1.05,14,4,0,-1,0],[7.0,7.2,0.2,7.03,7.23,0.62,14,4,0,-1,0],[7.41,7.2,0.2,7.44,7.23,0.62,14,4,0,-1,0],[7.0,7.61,0.2,7.03,7.64,0.62,14,4,0,-1,0],[7.41,7.61,0.2,7.44,7.64,0.62,14,4,0,-1,0],[7.0,7.2,0.62,7.44,7.64,0.65,14,4,0,-1,0],[7.0,7.2,0.65,7.03,7.64,1.05,14,4,0,-1,0],[8.2,6.5,0.2,8.23,6.53,0.62,14,4,0,-1,0],[8.61,6.5,0.2,8.64,6.53,0.62,14,4,0,-1,0],[8.2,6.91,0.2,8.23,6.94,0.62,14,4,0,-1,0],[8.61,6.91,0.2,8.64,6.94,0.62,14,4,0,-1,0],[8.2,6.5,0.62,8.64,6.94,0.65,14,4,0,-1,0],[8.61,6.5,0.65,8.64,6.94,1.05,14,4,0,-1,0],[8.2,7.2,0.2,8.23,7.23,0.62,14,4,0,-1,0],[8.61,7.2,0.2,8.64,7.23,0.62,14,4,0,-1,0],[8.2,7.61,0.2,8.23,7.64,0.62,14,4,0,-1,0],[8.61,7.61,0.2,8.64,7.64,0.62,14,4,0,-1,0],[8.2,7.2,0.62,8.64,7.64,0.65,14,4,0,-1,0],[8.61,7.2,0.65,8.64,7.64,1.05,14,4,0,-1,0],[8.49,1.25,1.05,8.52,2.65,1.85,23,4,0,-1,0],[8.49,1.05,0.25,8.84,2.85,0.7,14,4,0,-1,0],[8.51,0.65,0.25,8.75,0.95,1.25,22,4,0,-1,0],[8.51,2.95,0.25,8.75,3.25,1.25,22,4,0,-1,0],[10.8,0.95,0.96,11.3,2.95,1.0,14,4,0,-1,0],[10.85,1.0,0.25,10.9,1.05,0.96,14,4,0,-1,0],[11.2,1.0,0.25,11.25,1.05,0.96,14,4,0,-1,0],[10.85,2.85,0.25,10.9,2.9,0.96,14,4,0,-1,0],[11.2,2.85,0.25,11.25,2.9,0.96,14,4,0,-1,0],[11.4,1.33,0.25,11.43,1.36,0.67,22,4,0,-1,0],[11.81,1.33,0.25,11.84,1.36,0.67,22,4,0,-1,0],[11.4,1.74,0.25,11.43,1.77,0.67,22,4,0,-1,0],[11.81,1.74,0.25,11.84,1.77,0.67,22,4,0,-1,0],[11.4,1.33,0.67,11.84,1.77,0.7,22,4,0,-1,0],[11.81,1.33,0.7,11.84,1.77,1.1,22,4,0,-1,0],[11.4,2.13,0.25,11.43,2.16,0.67,22,4,0,-1,0],[11.81,2.13,0.25,11.84,2.16,0.67,22,4,0,-1,0],[11.4,2.54,0.25,11.43,2.57,0.67,22,4,0,-1,0],[11.81,2.54,0.25,11.84,2.57,0.67,22,4,0,-1,0],[11.4,2.13,0.67,11.84,2.57,0.7,22,4,0,-1,0],[11.81,2.13,0.7,11.84,2.57,1.1,22,4,0,-1,0],[11.56,4.62,0.78,11.88,4.98,0.82,14,4,0,-1,0],[11.61,4.67,0.2,11.66,4.72,0.78,14,4,0,-1,0],[11.78,4.67,0.2,11.83,4.72,0.78,14,4,0,-1,0],[11.61,4.88,0.2,11.66,4.93,0.78,14,4,0,-1,0],[11.78,4.88,0.2,11.83,4.93,0.78,14,4,0,-1,0],[11.16,4.6,0.2,11.19,4.63,0.62,14,4,0,-1,0],[11.53,4.6,0.2,11.56,4.63,0.62,14,4,0,-1,0],[11.16,4.97,0.2,11.19,5.0,0.62,14,4,0,-1,0],[11.53,4.97,0.2,11.56,5.0,0.62,14,4,0,-1,0],[11.16,4.6,0.62,11.56,5.0,0.65,14,4,0,-1,0],[11.16,4.6,0.65,11.19,5.0,1.05,14,4,0,-1,0],[11.88,4.6,0.2,11.91,4.63,0.62,14,4,0,-1,0],[12.25,4.6,0.2,12.28,4.63,0.62,14,4,0,-1,0],[11.88,4.97,0.2,11.91,5.0,0.62,14,4,0,-1,0],[12.25,4.97,0.2,12.28,5.0,0.62,14,4,0,-1,0],[11.88,4.6,0.62,12.28,5.0,0.65,14,4,0,-1,0],[12.25,4.6,0.65,12.28,5.0,1.05,14,4,0,-1,0],[9.65,0.95,0.25,10.55,2.95,0.67,21,4,0,-1,0],[10.35,0.95,0.67,10.55,2.95,1.05,21,4,0,-1,0],[9.65,2.77,0.67,10.35,2.95,0.87,21,4,0,-1,0],[9.65,0.95,0.67,10.35,1.13,0.87,21,4,0,-1,0],[8.9,0.95,0.25,9.63,1.68,0.67,21,4,0,-1,0],[12.47,2.07,0.25,12.97,2.09,2.25,9,4,0,-1,0],[13.57,2.07,0.25,14.07,2.09,2.25,9,4,0,-1,0],[12.47,2.06,2.23,12.97,2.1,2.26,15,4,0,-1,0],[13.57,2.06,2.23,14.07,2.1,2.26,15,4,0,-1,0],[12.95,2.06,0.25,12.98,2.1,2.26,15,4,0,-1,0],[13.56,2.06,0.25,13.59,2.1,2.26,15,4,0,-1,0],[12.47,1.4,2.28,12.75,1.65,2.31,22,4,0,-1,0],[13.79,1.4,2.28,14.07,1.65,2.31,22,4,0,-1,0],[13.17,0.98,1.05,13.37,1.0,1.2,22,4,0,-1,0],[12.47,1.75,1.0,12.5,1.78,1.9,22,4,0,-1,0],[13.62,0.98,0.25,14.07,2.06,0.7,24,4,0,-1,0],[12.47,1.1,1.2,12.475,1.5,2.0,24,4,0,-1,0],[14.065,1.1,1.2,14.07,1.5,2.0,24,4,0,-1,0],[12.47,2.18,0.25,12.65,2.56,1.05,20,4,0,-1,0],[12.65,2.19,0.25,13.02,2.55,0.67,20,4,0,-1,0],[12.47,2.68,0.25,13.0,3.04,0.67,20,4,0,-1,0],[13.67,2.18,0.75,14.07,2.98,1.07,14,4,0,-1,0],[13.67,2.18,1.07,14.07,2.98,1.11,13,4,0,-1,0],[14.01,2.56,1.11,14.05,2.6,1.35,22,4,0,-1,0],[14.06,2.23,1.25,14.07,2.93,2.05,9,4,0,-1,0],[15.49,1.54,0.25,17.43,3.14,0.55,14,4,0,-1,0],[15.51,1.56,0.55,17.41,3.12,0.75,0,4,0,-1,0],[15.47,1.52,0.43,17.03,3.16,0.78,21,4,0,-1,0],[17.07,1.64,0.75,17.37,2.3,0.88,0,4,0,-1,0],[17.07,2.38,0.75,17.37,3.04,0.88,0,4,0,-1,0],[17.43,1.5,0.25,17.49,3.18,1.35,14,4,0,-1,0],[14.25,1.74,0.25,14.7,2.94,1.05,14,4,0,-1,0],[14.7,2.337,0.3,14.703,2.343,1.0,24,4,0,-1,0],[14.7,1.74,0.647,14.703,2.94,0.653,24,4,0,-1,0],[14.25,1.79,1.35,14.28,2.89,2.0,23,4,0,-1,0],[17.09,1.04,0.25,17.49,1.44,0.75,14,4,0,-1,0],[17.09,3.24,0.25,17.49,3.64,0.75,14,4,0,-1,0],[9.9,8.2,0,10.1,8.4,1.9,18,5,0,-1,0],[15.3,8.1,0,15.5,8.3,1.9,18,5,0,-1,0],[8.9,-5.6,0,9.1,-5.4,2.5,18,5,0,-1,0],[14.9,-5.6,0,15.1,-5.4,2.5,18,5,0,-1,0],[20.9,-5.6,0,21.1,-5.4,2.5,18,5,0,-1,0],[-2.5,4.9,0,-2.3,5.1,2.5,18,5,0,-1,0],[-2.5,10.9,0,-2.3,11.1,2.5,18,5,0,-1,0]],"cyl":[{"x":10.0,"y":8.3,"z":1.6,"r":1.8,"h":2.6,"m":19,"l":5},{"x":15.4,"y":8.2,"z":1.6,"r":1.8,"h":2.6,"m":19,"l":5},{"x":9.0,"y":-5.5,"z":2.2,"r":1.6,"h":3.2,"m":19,"l":5},{"x":15.0,"y":-5.5,"z":2.2,"r":1.6,"h":3.2,"m":19,"l":5},{"x":21.0,"y":-5.5,"z":2.2,"r":1.6,"h":3.2,"m":19,"l":5},{"x":-2.4,"y":5.0,"z":2.2,"r":1.6,"h":3.2,"m":19,"l":5},{"x":-2.4,"y":11.0,"z":2.2,"r":1.6,"h":3.2,"m":19,"l":5}],"polys":[{"pts":[[2.2,-3.85],[25.18,-3.85],[25.18,13.47],[-0.8,13.47],[-0.8,-0.85]],"z0":-0.02,"z1":0.0,"m":5,"l":0},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":0.25,"z1":0.35,"m":12,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":2.56,"z1":2.6,"m":12,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":0.75,"z1":0.77,"m":0,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":1.15,"z1":1.17,"m":0,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":1.55,"z1":1.57,"m":0,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":1.95,"z1":1.97,"m":0,"l":4},{"pts":[[3.77,3.31],[4.9399999999999995,3.31],[4.9399999999999995,3.91],[4.37,4.48],[3.77,4.48]],"z0":2.3,"z1":2.32,"m":0,"l":4}],"oboxes":[{"cx":0.7529999999999999,"cy":-2.2969999999999997,"z0":0.0,"z1":0.3,"len":4.180415290374869,"th":0.15,"a":-45,"m":7,"l":0},{"cx":0.7529999999999999,"cy":-2.2969999999999997,"z0":2.24,"z1":2.3,"len":4.180415290374869,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.6542893218813453,"cy":-0.8897106781186547,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.5694365081389595,"cy":-0.9745634918610404,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.48458369439657384,"cy":-1.059416305603426,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.39973088065418816,"cy":-1.1442691193458119,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.3148780669118025,"cy":-1.2291219330881975,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.23002525316941674,"cy":-1.3139747468305831,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.14517243942703106,"cy":-1.3988275605729688,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":-0.06031962568464533,"cy":-1.4836803743153546,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.024533188057740407,"cy":-1.5685331880577404,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.10938600180012625,"cy":-1.653386001800126,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.194238815542512,"cy":-1.738238815542512,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.2790916292848976,"cy":-1.8230916292848975,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.36394444302728346,"cy":-1.9079444430272834,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.4487972567696693,"cy":-1.9927972567696692,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.5336500705120552,"cy":-2.077650070512055,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.6185028842544408,"cy":-2.1625028842544407,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.7033556979968266,"cy":-2.2473556979968263,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.7882085117392125,"cy":-2.3322085117392124,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.8730613254815983,"cy":-2.4170613254815985,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":0.9579141392239839,"cy":-2.5019141392239836,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.0427669529663697,"cy":-2.5867669529663697,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.1276197667087557,"cy":-2.671619766708756,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.2124725804511414,"cy":-2.7564725804511414,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.297325394193527,"cy":-2.841325394193527,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.3821782079359126,"cy":-2.9261782079359127,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.4670310216782987,"cy":-3.0110310216782987,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.5518838354206843,"cy":-3.0958838354206843,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.6367366491630704,"cy":-3.1807366491630704,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.721589462905456,"cy":-3.265589462905456,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.8064422766478416,"cy":-3.3504422766478417,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.8912950903902277,"cy":-3.4352950903902277,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":1.9761479041326129,"cy":-3.520147904132613,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":2.061000717874999,"cy":-3.605000717874999,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":2.1458535316173846,"cy":-3.6898535316173846,"z0":0.3,"z1":2.3,"len":0.025,"th":0.025,"a":-45,"m":15,"l":0},{"cx":5.08142135623731,"cy":4.051421356237309,"z0":0.35,"z1":2.56,"len":0.4,"th":0.02,"a":45.0,"m":12,"l":4},{"cx":4.511421356237309,"cy":4.62142135623731,"z0":0.35,"z1":2.56,"len":0.4,"th":0.02,"a":45.0,"m":12,"l":4},{"cx":6.489044586018639,"cy":4.096011661139617,"z0":0.27,"z1":1.0899999999999999,"len":0.62,"th":0.02,"a":155,"m":12,"l":4}],"walls":["Comedor_N","Comedor_O","Comedor_E","Comedor_S","Cocina_O","Cocina_S","Cocina_E","Cocina_Toilette","Toilette_E","Pasillo_S","Pasillo_E","Hall_S","Hall_N","Hall_E_ext","Estar_O_ext","Estar_O_hall","Estar_S","Estar_N","Estar_E_bajo","Estar_E","Dorm_O_bajo","Dorm_O","Bano_S","Vestidor_N","Bano_Vestidor","Dorm_S","Dorm_E","Dorm_N"],"frusts":[{"cx":4.02,"cy":5.928,"z0":1.98,"z1":2.22,"wb":0.5,"db":0.75,"wt":0.185,"dt":0.28,"m":22,"l":4}],"dims":[{"a":[3.77,8.549999999999999,0.28],"b":[6.77,8.549999999999999,0.28],"t":"3,00"},{"a":[4.8,3.31,0.28],"b":[4.8,8.899999999999999,0.28],"t":"5,59"},{"a":[3.47,10.649999999999999,0.28],"b":[7.37,10.649999999999999,0.28],"t":"3,90"},{"a":[3.7,10.36,0.28],"b":[3.7,13.209999999999999,0.28],"t":"2,85"},{"a":[3.77,9.35,0.28],"b":[5.77,9.35,0.28],"t":"2,00"},{"a":[5.25,9.08,0.28],"b":[5.25,10.18,0.28],"t":"1,10"},{"a":[6.99,5.65,0.23],"b":[8.64,5.65,0.23],"t":"1,65"},{"a":[8.45,5.36,0.23],"b":[8.45,8.86,0.23],"t":"3,50"},{"a":[6.99,4.3500000000000005,0.28],"b":[8.27,4.3500000000000005,0.28],"t":"1,28"},{"a":[8.49,3.95,0.28],"b":[12.29,3.95,0.28],"t":"3,80"},{"a":[12.15,0.42000000000000004,0.28],"b":[12.15,4.26,0.28],"t":"3,84"},{"a":[12.47,3.1500000000000004,0.28],"b":[14.07,3.1500000000000004,0.28],"t":"1,60"},{"a":[13.25,0.98,0.28],"b":[13.25,3.22,0.28],"t":"2,24"},{"a":[12.47,3.75,0.28],"b":[14.07,3.75,0.28],"t":"1,60"},{"a":[12.6,3.4000000000000004,0.28],"b":[12.6,5.08,0.28],"t":"1,68"},{"a":[14.25,3.95,0.28],"b":[17.490000000000002,3.95,0.28],"t":"3,24"},{"a":[14.55,0.42000000000000004,0.28],"b":[14.55,4.26,0.28],"t":"3,84"},{"a":[5.05,4.02,1.17],"b":[4.48,4.59,1.17],"t":"0,80"},{"a":[4.55,4.48,1.17],"b":[4.55,5.13,1.17],"t":"0,65"},{"a":[4.55,5.13,1.17],"b":[4.55,5.553,1.17],"t":"0,42"},{"a":[4.55,5.553,1.17],"b":[4.55,6.303,1.17],"t":"0,75"},{"a":[4.55,6.303,1.17],"b":[4.55,6.727,1.17],"t":"0,42"},{"a":[4.55,6.727,1.17],"b":[4.55,7.477,1.17],"t":"0,75"},{"a":[4.55,7.477,1.17],"b":[4.55,7.9,1.17],"t":"0,42"},{"a":[4.55,7.9,1.17],"b":[4.55,8.899999999999999,1.17],"t":"1,00"},{"a":[3.85,6.402,2.33],"b":[3.85,7.8020000000000005,2.33],"t":"1,40"},{"a":[10.82,0.95,1.1],"b":[10.82,2.95,1.1],"t":"2,00"},{"p":[11.05,1.95,1.05],"t":"0,50"},{"a":[11.55,0.95,1.05],"b":[11.55,2.95,1.05],"t":"2,00"},{"p":[15.25,2.3400000000000003,0.95],"t":"1,60 \u00d7 2,00"},{"p":[14.48,2.3400000000000003,1.2],"t":"c\u00f3moda 1,20"},{"p":[9.25,1.3,0.75],"t":"puff 0,75"},{"p":[5.42,11.79,1.05],"t":"1,00 \u00d7 1,20"},{"p":[7.82,7.1000000000000005,1.0],"t":"0,80 \u00d7 1,60"},{"p":[5.65,6.3,1.2],"t":"0,60 \u00d7 2,00"},{"p":[8.57,4.88,2.95],"t":"0,60"},{"p":[7.67,9.629999999999999,2.95],"t":"1,10"},{"p":[13.27,5.38,2.95],"t":"1,60"},{"a":[-0.75,11.0,0.05],"b":[3.25,11.0,0.05],"t":"4,00 retiro"},{"a":[-0.75,6.0,0.05],"b":[3.55,6.0,0.05],"t":"4,30"},{"a":[10.25,-3.8,0.05],"b":[10.25,0.2,0.05],"t":"4,00"},{"a":[15.95,-3.8,0.05],"b":[15.95,0.2,0.05],"t":"4,00"}]}</script>
+<script>
+(function(){
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const el = document.getElementById('viewer');
+const LAYER_LABELS = ["Terreno y cerco","Estructura","Aberturas","Techos y cielorrasos","Muebles","Vegetación","Medidas","Huerta","Retiro","Personas"];
+// Vistas: ojo y objetivo en coordenadas del plano (x este, y fondo, z altura)
+const VIEWS = [
+  {id:"esquina", set:"ext", name:"Exterior desde la esquina", eye:[-11,-16,6.5], tgt:[6,4,1.5], fov:40},
+  {id:"adelvalle", set:"ext", name:"Fachada A. del Valle", eye:[8,-14,1.7], tgt:[7.5,2,2], fov:45},
+  {id:"jardin", set:"ext", name:"Desde el jardín", eye:[20,14,4.5], tgt:[5,5,1.5], fov:45},
+  {id:"aleros", set:"ext", name:"Aleros y mesita", eye:[10.6,8.2,2.3], tgt:[6.2,4.4,1.3], fov:60, hide:[5]},
+  {id:"huerta", set:"ext", name:"Huerta", eye:[21.2,4.9,3.4], tgt:[16.4,8.6,0.5], fov:55},
+  {id:"huerta-vertical", set:"ext", name:"Huerta vertical", eye:[10.0,9.6,1.7], tgt:[10.0,5.6,1.0], fov:55, hide:[5]},
+  {id:"retiro", set:"ext", name:"Retiro A. del Valle", eye:[20.75,-3.4,4.2], tgt:[7.0,-1.6,0.3], fov:55, hide:[5]},
+  {id:"retiro-zuviria", set:"ext", name:"Retiro Zuviría", eye:[-1.6,1.4,3.6], tgt:[-2.0,10.5,0.4], fov:60, hide:[5]},
+  {id:"patio", set:"ext", name:"Desde el patio, sin paredes", eye:[13.2,11.6,1.7], tgt:[5.0,4.6,1.2], fov:72, hide:[3,5], patio:true},
+  {id:"planta", set:"plan", name:"Planta completa", eye:[7,-6,22], tgt:[7,6.5,0], fov:45, hide:[3,5], show:[6]},
+  {id:"planta-cocina", set:"plan", name:"Cocina y comedor", eye:[2.2,1.5,12], tgt:[2.2,8.5,0], fov:50, hide:[3,5], show:[6]},
+  {id:"planta-estar", set:"plan", name:"Estar, baño y dormitorio", eye:[9.7,-3,11], tgt:[9.7,2.6,0], fov:50, hide:[3,5], show:[6]},
+  {id:"hall", set:"int", name:"Entrada y ventana fija", eye:[4.05,3.25,1.6], tgt:[4.15,7.0,1.35], fov:70},
+  {id:"cocina", set:"int", name:"Cocina", eye:[3.25,8.45,1.75], tgt:[0.9,4.6,1.1], fov:62},
+  {id:"esquinero", set:"int", name:"Esquinero, horno y lavadero", eye:[2.9,6.2,1.65], tgt:[1.6,3.4,1.2], fov:64},
+  {id:"isla", set:"int", name:"Isla y galería", eye:[1.6,4.35,1.7], tgt:[3.2,7.4,1.0], fov:62},
+  {id:"estar", set:"int", name:"Estar y oficina", eye:[8.85,3.85,1.75], tgt:[5.4,0.9,1.1], fov:64},
+  {id:"comedor", set:"int", name:"Comedor", eye:[3.95,10.35,1.7], tgt:[0.6,13.1,1.2], fov:64},
+  {id:"dormitorio", set:"int", name:"Dormitorio", eye:[13.7,3.9,1.75], tgt:[11.0,1.5,0.9], fov:66},
+  {id:"bano", set:"int", name:"Baño", eye:[10.0,2.95,1.7], tgt:[10.0,0.8,1.2], fov:68},
+];
+const DX=3.25, DY=0.20; VIEWS.forEach(v=>{ v.eye[0]+=DX; v.tgt[0]+=DX; v.eye[1]+=DY; v.tgt[1]+=DY; });
+const P = (x,y,z)=>new THREE.Vector3(x,z,-y);
+
+if(!window.THREE){document.getElementById('loading').textContent='No se pudo cargar el visor 3D.';return;}
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+el.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40,1,0.05,400);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
+
+scene.add(new THREE.HemisphereLight(0xfaf6ee, 0x8a8170, 0.55));
+scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+const sun = new THREE.DirectionalLight(0xfff3df, 0.78);
+sun.target.position.copy(P(8+3.25,6,0));
+sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+const sc = sun.shadow.camera; sc.left=-24; sc.right=24; sc.top=24; sc.bottom=-24; sc.near=1; sc.far=80;
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+scene.add(sun); scene.add(sun.target);
+
+// fondo y suelo lejano según tema
+const ground = new THREE.Mesh(new THREE.CircleGeometry(120,48), new THREE.MeshLambertMaterial({color:0xd9cfbf}));
+ground.rotation.x = -Math.PI/2; ground.position.set(10,-0.03,-5); ground.receiveShadow = true; scene.add(ground);
+function applyTheme(){
+  const cs = getComputedStyle(document.documentElement);
+  scene.background = new THREE.Color(cs.getPropertyValue('--sky-3d').trim()||'#dfe6ea');
+  ground.material.color.set(cs.getPropertyValue('--ground-3d').trim()||'#d9cfbf');
+}
+applyTheme();
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);}catch(e){}
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// materiales
+const mats = DATA.mats.map(m=>{
+  const c = new THREE.Color(m.c); c.convertSRGBToLinear();
+  const mt = new THREE.MeshLambertMaterial({color:c});
+  if(m.o<1){mt.transparent=true; mt.opacity=m.o; mt.depthWrite=false;}
+  return mt;
+});
+// geometría agrupada por capa y material
+const FACES = { // dir: [normal(plan), 4 corners as [ix,iy,iz] picks 0=min 1=max]
+  E:[[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],
+  W:[[-1,0,0],[[0,1,0],[0,0,0],[0,0,1],[0,1,1]]],
+  N:[[0,1,0],[[1,1,0],[0,1,0],[0,1,1],[1,1,1]]],
+  S:[[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],
+  T:[[0,0,1],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]],
+  B:[[0,0,-1],[[0,1,0],[1,1,0],[1,0,0],[0,0,0]]]
+};
+// Partes: cada pared (con sus aberturas) es un grupo propio, para poder ocultarla o cortarla
+const PATIO_WALLS = new Set(["Comedor_E","Cocina_E","Estar_N","Dorm_N","Hall_N"]);
+// paredes cuya cara exterior da al patio (se ocultan en "vista desde el patio")
+const PATIO_SIDE = new Set(["Comedor_E","Cocina_E","Pasillo_S","Pasillo_E","Hall_N","Hall_E_ext","Estar_N","Vestidor_N","Dorm_N"]);
+const parts = {}; // key layer|wall|patio -> {layer, wall, patio, buckets:{mat:{pos,nor}}, edges:[]}
+function part(layer, wall, variant){
+  const patio = layer===2 && wall>=0 && PATIO_WALLS.has(DATA.walls[wall]);
+  const v = variant||0;
+  const key = layer+'|'+wall+'|'+(patio?1:0)+'|'+v;
+  return parts[key] || (parts[key]={layer, wall, patio, variant:v, buckets:{}, edges:[]});
+}
+function push(pt, mat, b, dir){
+  const bk = pt.buckets[mat] || (pt.buckets[mat]={pos:[],nor:[]});
+  const f = FACES[dir]; const n = P(f[0][0],f[0][1],f[0][2]);
+  const pts = f[1].map(k=>P(k[0]?b[3]:b[0], k[1]?b[4]:b[1], k[2]?b[5]:b[2]));
+  for(const i of [0,1,2, 0,2,3]){ bk.pos.push(pts[i].x,pts[i].y,pts[i].z); bk.nor.push(n.x,n.y,n.z); }
+}
+for(const b of DATA.boxes){
+  const layer=b[7]; if(layer===5) continue; const base=b[6], over=b[8]||{}, pt=part(layer, b[9], b[10]);
+  for(const d of ['E','W','N','S','T','B']) push(pt, (over[d]!==undefined?over[d]:base), b, d);
+  if(DATA.mats[base].o>=1 && layer!==5){
+    const xs=[b[0],b[3]], ys=[b[1],b[4]], zs=[b[2],b[5]], E=pt.edges;
+    for(const y of ys)for(const z of zs){const a=P(xs[0],y,z),c=P(xs[1],y,z);E.push(a.x,a.y,a.z,c.x,c.y,c.z);}
+    for(const x of xs)for(const z of zs){const a=P(x,ys[0],z),c=P(x,ys[1],z);E.push(a.x,a.y,a.z,c.x,c.y,c.z);}
+    for(const x of xs)for(const y of ys){const a=P(x,y,zs[0]),c=P(x,y,zs[1]);E.push(a.x,a.y,a.z,c.x,c.y,c.z);}
+  }
+}
+const layerObjs = DATA.layers.concat(["Huerta","Retiro","Personas"]).map(()=>new THREE.Group());
+layerObjs.forEach(g=>scene.add(g));
+const lineMat = new THREE.LineBasicMaterial({color:0x2a241d, transparent:true, opacity:0.28});
+// materiales "de pared" aparte, para aplicarles el corte a 1,20 m
+const cutPlanes = [];
+const wallMats = mats.map(m=>{ const c=m.clone(); c.clippingPlanes=cutPlanes; return c; });
+const wallLineMat = lineMat.clone(); wallLineMat.clippingPlanes=cutPlanes;
+const wallParts = {}; const patioParts = []; const variantParts = []; let hojas = 2; const pickables = [];
+for(const k in parts){
+  const pt=parts[k]; const grp=new THREE.Group(); layerObjs[pt.layer].add(grp);
+  const isWall = pt.wall>=0;
+  for(const mi in pt.buckets){
+    const bk=pt.buckets[mi]; const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(bk.pos,3));
+    g.setAttribute('normal',new THREE.Float32BufferAttribute(bk.nor,3));
+    const m=new THREE.Mesh(g,(isWall?wallMats:mats)[mi]);
+    const glass = DATA.mats[mi].o<1;
+    m.castShadow=!glass; m.receiveShadow=!glass; if(glass) m.renderOrder=2;
+    if(isWall){ m.userData.wall=pt.wall; pickables.push(m); }
+    grp.add(m);
+  }
+  if(pt.edges.length){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pt.edges,3)); grp.add(new THREE.LineSegments(g,isWall?wallLineMat:lineMat)); }
+  if(isWall){ (wallParts[pt.wall]=wallParts[pt.wall]||[]).push(grp); }
+  if(pt.patio) patioParts.push(grp);
+  if(pt.variant) variantParts.push({g:grp, v:pt.variant});
+}
+renderer.localClippingEnabled = true;
+// copas de árboles y lote
+const trees=[]; const TRUNK=DATA.mats.findIndex(m=>m.n==='Tronco'); const treeMeshes=[];
+let nAl=0, nVe=0;
+DATA.cyl.forEach((c,i)=>{
+  const grp=new THREE.Group(); grp.position.copy(P(c.x,c.y,0));
+  const fol=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mats[c.m]); fol.scale.set(c.r,c.h/2,c.r); fol.position.set(0,c.z+c.h/2,0);
+  const tr=new THREE.Mesh(new THREE.BoxGeometry(0.2,c.z+0.3,0.2),mats[TRUNK]); tr.position.set(0,(c.z+0.3)/2,0);
+  [fol,tr].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; m.userData.tree=i; treeMeshes.push(m); grp.add(m); });
+  layerObjs[c.l].add(grp);
+  const inLot = c.x>-0.7 && c.y>-3.8;
+  trees.push({grp, home:[c.x,c.y], name: inLot ? 'Almendro '+(++nAl) : 'Árbol de vereda '+(++nVe)});
+});
+// --- huertas (2026-12-02): bancales, huerta vertical e higuera, movibles como los árboles
+(function(){
+  const MC={}; const M=c=>MC[c]||(MC[c]=(()=>{ const col=new THREE.Color(c); col.convertSRGBToLinear(); return new THREE.MeshLambertMaterial({color:col}); })());
+  const C={wood:'#7a6450',woodL:'#a88462',leg:'#222225',soil:'#4a3a2c',leaf:'#5f8a3e',leafD:'#3f6b2f',leafL:'#86ad55',red:'#c8372d',orange:'#e98a1f',yellow:'#e9b824',purple:'#7d5ca8',white:'#f0ece2',pot:'#b8693f',green:'#4f8a2f',stake:'#3b2f25'};
+  function bx(g,x0,y0,z0,x1,y1,z1,c){ const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),M(c)); m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2); g.add(m); return m; }
+  function ball(g,x,y,z,r,c,sy){ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(c)); m.position.set(x,z,-y); if(sy) m.scale.set(1,sy,1); g.add(m); return m; }
+  const rnd=(()=>{ let s=7; return ()=>((s=(s*16807)%2147483647)/2147483647); })();
+  // bancal elevado como la foto: cajón de tablas con patas negras. W ancho (x), L largo (y), H altura total
+  function bancal(g,W,L,H,depth){
+    const z0=H-depth, w=W/2, l=L/2, t=0.03;
+    bx(g,-w,-l,z0,w,-l+t,H,C.wood); bx(g,-w,l-t,z0,w,l,H,C.wood); bx(g,-w,-l,z0,-w+t,l,H,C.wood); bx(g,w-t,-l,z0,w,l,H,C.wood);
+    bx(g,-w,-l,z0,w,l,z0+0.03,C.wood); bx(g,-w+t,-l+t,z0,w-t,l-t,H-0.05,C.soil);
+    for(let k=1;k<Math.round(depth/0.12);k++) bx(g,-w-0.002,-l-0.002,z0+k*0.12,w+0.002,l+0.002,z0+k*0.12+0.006,C.woodL);
+    if(z0>0.05){ for(const sx of [-1,1]) for(const sy of [-1,1]) bx(g,sx*w-(sx>0?0.05:0),sy*l-(sy>0?0.05:0),0,sx*w+(sx<0?0.05:0),sy*l+(sy<0?0.05:0),z0,C.leg);
+      bx(g,-w,-l,0.12,-w+0.03,l,0.15,C.leg); bx(g,w-0.03,-l,0.12,w,l,0.15,C.leg); }
+    return H-0.05;
+  }
+  const items=[];
+  function add(name,x,y,build,info){ const g=new THREE.Group(); build(g); g.position.copy(P(x,y,0));
+    g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); layerObjs[7].add(g); const idx=trees.length; g.traverse(o=>{ if(o.isMesh){ o.userData.tree=idx; treeMeshes.push(o); } }); trees.push({grp:g,home:[x,y],name}); items.push(g); }
+  // 1. tomates, lechuga y albahaca, con copetes y caléndulas (tomates al sur: su sombra no tapa nada)
+  add('Bancal 1 · tomates, lechuga y albahaca',20.2,7.5,g=>{ const s=bancal(g,0.60,1.80,0.85,0.35);
+    for(const y of [-0.55,0,0.55]){ bx(g,-0.01,y-0.01,s,0.01,y+0.01,s+1.45,C.stake); ball(g,0,y,s+0.75,0.17,C.leafD,2.6);
+      for(let i=0;i<4;i++) ball(g,(rnd()-0.5)*0.2,y+(rnd()-0.5)*0.2,s+0.4+rnd()*0.8,0.035,C.red); }
+    for(const y of [-0.78,0.78]) ball(g,0,y,s+0.07,0.09,C.leafL,0.7);
+    for(const x of [-0.18,0.18]) for(const y of [-0.3,0.3]) ball(g,x,y,s+0.12,0.08,C.green,1.3);
+    for(const [x,y,c] of [[-0.2,-0.8,C.orange],[0.2,-0.8,C.yellow],[-0.2,0.8,C.orange],[0.2,0.8,C.yellow]]) ball(g,x,y,s+0.12,0.05,c);
+  });
+  // 2. papas y zanahorias: bancal bajo en el pasto, más profundo
+  add('Bancal 2 · papas y zanahorias',21.6,10.2,g=>{ const s=bancal(g,0.80,1.60,0.40,0.40);
+    for(const y of [-0.5,0,0.5]) for(const x of [-0.18,0.18]) ball(g,x,y-0.1,s+0.15,0.13,C.leaf,0.9);
+    for(let i=0;i<8;i++) bx(g,-0.3+ (i%4)*0.2-0.01,0.55+Math.floor(i/4)*0.15,s,-0.3+(i%4)*0.2+0.01,0.57+Math.floor(i/4)*0.15,s+0.22,C.leafL);
+  });
+  // 3. cebollas y ajos
+  add('Bancal 3 · cebollas y ajos',19.9,10.2,g=>{ const s=bancal(g,0.60,1.80,0.85,0.35);
+    for(let r=0;r<11;r++) for(const x of [-0.16,0,0.16]){ const y=-0.78+r*0.156; bx(g,x-0.006,y-0.006,s,x+0.006,y+0.006,s+0.28,C.leafL); ball(g,x,y,s+0.02,0.03,C.white); }
+  });
+  // 4. morrones y ajíes
+  add('Bancal 4 · morrones y ajíes',18.6,10.2,g=>{ const s=bancal(g,0.60,1.80,0.85,0.35);
+    for(const [y,c] of [[-0.6,C.red],[-0.2,C.green],[0.2,C.orange],[0.6,C.red]]){ ball(g,0,y,s+0.3,0.2,C.leaf,1.4);
+      for(let i=0;i<3;i++) ball(g,(rnd()-0.5)*0.25,y+(rnd()-0.5)*0.25,s+0.15+rnd()*0.3,0.04,c,1.5); }
+  });
+  // 5. huerta vertical: marco de madera con malla y cajones
+  add('Huerta vertical · aromáticas y flores',13.27,5.95,g=>{
+    const w=0.6, d=0.10; bx(g,-w,-0.02,0,-w+0.05,0.03,1.85,C.wood); bx(g,w-0.05,-0.02,0,w,0.03,1.85,C.wood); bx(g,-w,-0.02,1.80,w,0.03,1.85,C.wood);
+    bx(g,-0.025,-0.02,0,0.025,0.03,1.85,C.wood);
+    for(let z=0.1;z<1.8;z+=0.1) bx(g,-w,0.0,z,w,0.005,z+0.004,C.leg);
+    const fl=[C.purple,C.yellow,C.white,C.orange,C.red];
+    for(const z of [0.15,0.6,1.05,1.5]) for(const x0 of [-0.55,0.05]){ bx(g,x0,0.03,z,x0+0.5,0.03+d+0.08,z+0.14,C.woodL);
+      for(let i=0;i<4;i++) ball(g,x0+0.08+i*0.115,0.09+d/2,z+0.2,0.065,i%2?C.leafL:C.leaf,1.3);
+      ball(g,x0+0.25,0.12,z+0.28,0.035,fl[Math.floor(rnd()*fl.length)]); }
+  });
+  // 6. higuera en maceta
+  add('Higuera en maceta',18.3,5.6,g=>{
+    const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.33,0.25,0.55,16),M(C.pot)); pot.position.set(0,0.275,0); g.add(pot);
+    bx(g,-0.3,-0.3,0.5,0.3,0.3,0.53,C.soil);
+    bx(g,-0.05,-0.05,0.5,0.05,0.05,1.3,'#6e5a48'); for(const [x,y] of [[0.35,0.1],[-0.3,0.2],[0.05,-0.35]]) ball(g,x,y,1.65,0.55,C.leafD,0.75);
+    ball(g,0,0,2.0,0.6,C.leaf,0.7);
+  });
+  window.__huertas=items;
+})();
+
+// --- retiro (2026-12-02): jardín de los retiros sobre A. del Valle y Zuviría, capa propia
+(function(){
+  const MC={}; const M=c=>MC[c]||(MC[c]=(()=>{ const col=new THREE.Color(c); col.convertSRGBToLinear(); return new THREE.MeshLambertMaterial({color:col}); })());
+  const g=new THREE.Group(); layerObjs[8].add(g);
+  function bx(x0,y0,z0,x1,y1,z1,c){ const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),M(c)); m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2); g.add(m); return m; }
+  function ball(x,y,z,r,c,sy){ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(c)); m.position.set(x,z,-y); if(sy) m.scale.set(1,sy,1); g.add(m); return m; }
+  const rnd=(()=>{ let s=11; return ()=>((s=(s*16807)%2147483647)/2147483647); })();
+  const SOIL='#4a3a2c', BORDE='#c9c2b4', L1='#5f8a3e', L2='#3f6b2f', L3='#86ad55', LAV='#8b7ab8', SAL='#3c4fa3', ORA='#e5731f', AGA='#6f86c9', WH='#f0ece2', LEM='#e9c724', TR='#6e5a48', GRA='#b8322a';
+  function cantero(x0,y0,x1,y1){ bx(x0,y0,0,x1,y1,0.06,SOIL); bx(x0-0.04,y0-0.04,0,x1+0.04,y0,0.10,BORDE); bx(x0-0.04,y1,0,x1+0.04,y1+0.04,0.10,BORDE); bx(x0-0.04,y0,0,x0,y1,0.10,BORDE); bx(x1,y0,0,x1+0.04,y1,0.10,BORDE); }
+  // A. del Valle: cantero al pie de la reja (salvias y mburucuyá en la reja)
+  cantero(8.40,-3.68,17.60,-3.08);
+  for(let x=8.7;x<17.5;x+=0.6){ ball(x,-3.38,0.35,0.22,L1,1.3); ball(x+(rnd()-0.5)*0.2,-3.38,0.62,0.05,SAL,2); }
+  for(let x=8.5;x<17.6;x+=1.5){ for(let z=0.4;z<2.2;z+=0.32) ball(x+(rnd()-0.5)*0.5,-3.74,z,0.16,L2,0.9); }
+  // A. del Valle: cantero de sombra junto a la fachada (clivias y agapantos)
+  cantero(8.40,-1.05,17.60,-0.45);
+  for(let x=8.65;x<17.5;x+=0.5){ const ag=Math.round(x*2)%2===0; ball(x,-0.75,0.22,0.2,ag?L3:L2,0.8); if(ag){ bx(x-0.005,-0.755,0.2,x+0.005,-0.745,0.75,L3); ball(x,-0.75,0.8,0.08,AGA); } else ball(x,-0.75,0.42,0.06,ORA); }
+  // esquina soleada del frente: limonero y un círculo de lavandas
+  bx(23.35,-1.65,0,23.45,-1.55,1.0,TR); ball(23.4,-1.6,1.55,0.85,L2,0.85); for(let i=0;i<10;i++) ball(23.4+(rnd()-0.5)*1.2,-1.6+(rnd()-0.5)*1.2,1.2+rnd()*0.7,0.06,LEM);
+  for(let i=0;i<10;i++){ const a=i/10*Math.PI*2; ball(23.4+Math.cos(a)*1.2,-1.6+Math.sin(a)*1.2,0.25,0.2,L3,1.0); ball(23.4+Math.cos(a)*1.2,-1.6+Math.sin(a)*1.2,0.5,0.1,LAV,1.6); }
+  // Zuviría: cerco vivo de guayabo del país contra la reja
+  for(let y=3.6;y<13.0;y+=0.75){ bx(-0.36,y-0.04,0,-0.28,y+0.04,0.5,TR); ball(-0.32,y,1.15,0.55,L2,1.3); ball(-0.32,y+0.2,1.5,0.06,'#c8483e'); }
+  // Zuviría: cantero de aromáticas frente a la cocina (cedrón, burrito, romero, lavanda)
+  cantero(1.55,4.6,2.45,8.6);
+  for(const [y,h,r,c] of [[5.0,1.2,0.35,L1],[5.8,0.5,0.22,L3],[6.5,0.6,0.25,L2],[7.2,0.5,0.22,L3],[8.1,1.2,0.35,L1]]){ ball(2.0,y,h/2+0.06,r,c,h/(2*r)); }
+  for(const y of [5.8,7.2]) ball(2.0,y,0.6,0.08,LAV,1.6);
+  // Zuviría: granado
+  bx(0.95,9.15,0,1.05,9.25,0.9,TR); ball(1.0,9.2,1.6,0.8,L1,0.9); for(let i=0;i<7;i++) ball(1.0+(rnd()-0.5)*1.1,9.2+(rnd()-0.5)*1.1,1.3+rnd()*0.6,0.06,GRA);
+  // camino de lajas desde la puerta del comedor
+  for(let i=0;i<5;i++) bx(2.45-i*0.55,11.6,0,2.85-i*0.55,12.2,0.03,BORDE);
+  g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
+})();
+
+// --- personas para escala (2026-12-02): Camil 1,60 y Bra 1,75; se mueven como los árboles y se puede "ver como" ellas
+const PEOPLE=[];
+(function(){
+  const MC={}; const M=c=>MC[c]||(MC[c]=(()=>{ const col=new THREE.Color(c); col.convertSRGBToLinear(); return new THREE.MeshLambertMaterial({color:col}); })());
+  function person(name,h,top,pants,hair,x,y){
+    const g=new THREE.Group(); const body=new THREE.Group(); g.add(body);
+    const b=(x0,y0,z0,x1,y1,z1,c)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),M(c)); m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2); body.add(m); };
+    const sh=0.25*h/2, hr=0.065*h, SK='#d9b48f';
+    b(-0.12*h/1.6,-0.06,0,-0.015,0.07,0.47*h,pants); b(0.015,-0.06,0,0.12*h/1.6,0.07,0.47*h,pants);
+    b(-0.13,-0.10,0.45*h,0.13,0.10,0.83*h,top);
+    b(-sh-0.07,-0.05,0.47*h,-sh+0.005,0.05,0.82*h,top); b(sh-0.005,-0.05,0.47*h,sh+0.07,0.05,0.82*h,top);
+    b(-0.035,-0.035,0.82*h,0.035,0.035,h-2*hr+0.01,SK);
+    const head=new THREE.Mesh(new THREE.IcosahedronGeometry(hr,2),M(SK)); head.position.set(0,h-hr,0); body.add(head);
+    const hairM=new THREE.Mesh(new THREE.SphereGeometry(hr*1.12,16,8,0,Math.PI*2,0,Math.PI*0.5),M(hair)); hairM.position.set(0,h-hr+0.005,0.012); body.add(hairM);
+    // cartel con nombre y altura
+    const cv=document.createElement('canvas'); cv.width=256; cv.height=72; const cx=cv.getContext('2d');
+    cx.fillStyle='rgba(243,236,225,0.92)'; cx.beginPath(); cx.roundRect?cx.roundRect(4,4,248,64,32):cx.rect(4,4,248,64); cx.fill();
+    cx.fillStyle='#221A13'; cx.font='600 30px system-ui,sans-serif'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(name+' · '+h.toFixed(2).replace('.',','),128,38);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false})); sp.scale.set(0.75,0.21,1); sp.position.set(0,h+0.22,0); sp.renderOrder=5; g.add(sp);
+    body.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
+    g.position.copy(P(x,y,0)); layerObjs[9].add(g);
+    const idx=trees.length; body.traverse(o=>{ if(o.isMesh){ o.userData.tree=idx; treeMeshes.push(o); } });
+    trees.push({grp:g,home:[x,y],name}); PEOPLE.push({name,h,grp:g,sprite:sp});
+  }
+  person('Camil',1.60,'#4B5670','#33363d','#3a2a20',11.3,6.9);
+  person('Bra',1.75,'#b06a48','#2f3a4a','#2a211b',12.3,7.0);
+})();
+
+for(const p of DATA.polys){
+  const s=new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0],q[1])));
+  const h=p.z1-p.z0; let g, m;
+  if(h>0.005){ g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false}); m=new THREE.Mesh(g,mats[p.m]);
+    m.rotation.x=-Math.PI/2; m.position.y=p.z0; m.castShadow=true;
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),lineMat); e.rotation.x=-Math.PI/2; e.position.y=p.z0; layerObjs[p.l].add(e); }
+  else { g=new THREE.ShapeGeometry(s); m=new THREE.Mesh(g,mats[p.m]); m.rotation.x=-Math.PI/2; m.position.y=p.z1-0.001; }
+  m.receiveShadow=true; layerObjs[p.l].add(m);
+}
+for(const f of (DATA.frusts||[])){
+  const g=new THREE.CylinderGeometry(f.wt/f.wb, 1, f.z1-f.z0, 4, 1); g.rotateY(Math.PI/4);
+  const m=new THREE.Mesh(g,mats[f.m]); m.scale.set(f.wb/Math.SQRT2,1,f.db/Math.SQRT2);
+  m.position.copy(P(f.cx,f.cy,(f.z0+f.z1)/2)); m.castShadow=true; layerObjs[f.l].add(m);
+}
+// acotaciones: línea con remates + etiqueta siempre visible
+(function(){
+  const grp=layerObjs[6]; const pos=[];
+  const dimMat=new THREE.LineBasicMaterial({color:0xb4532a, depthTest:false, transparent:true});
+  function label(text, at){
+    const c=document.createElement('canvas'); const fs=56; const ctx=c.getContext('2d');
+    const FONT='600 '+fs+'px "Instrument Sans", system-ui, sans-serif'; ctx.font=FONT; const w=Math.ceil(ctx.measureText(text).width)+40;
+    c.width=w; c.height=fs+28; const x=c.getContext('2d');
+    x.fillStyle='rgba(243,236,225,0.94)'; x.strokeStyle='#b4532a'; x.lineWidth=4;
+    const r=18; x.beginPath(); x.moveTo(r,2); x.lineTo(w-r,2); x.quadraticCurveTo(w-2,2,w-2,r); x.lineTo(w-2,c.height-r); x.quadraticCurveTo(w-2,c.height-2,w-r,c.height-2); x.lineTo(r,c.height-2); x.quadraticCurveTo(2,c.height-2,2,c.height-r); x.lineTo(2,r); x.quadraticCurveTo(2,2,r,2); x.fill(); x.stroke();
+    x.fillStyle='#221A13'; x.font=FONT; x.textBaseline='middle'; x.textAlign='center'; x.fillText(text,w/2,c.height/2+2);
+    const tex=new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=4;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true}));
+    const h=0.24; sp.scale.set(h*c.width/c.height, h, 1); sp.position.copy(at); sp.renderOrder=10; grp.add(sp);
+  }
+  for(const d of (DATA.dims||[])){
+    if(d.p){ label(d.t, P(...d.p)); continue; }
+    const a=P(...d.a), b=P(...d.b); pos.push(a.x,a.y,a.z,b.x,b.y,b.z);
+    const dir=new THREE.Vector3().subVectors(b,a).normalize(); const up=new THREE.Vector3(0,1,0);
+    let n=new THREE.Vector3().crossVectors(dir,up); if(n.lengthSq()<1e-6) n.set(1,0,0); n.normalize().multiplyScalar(0.07);
+    for(const e of [a,b]){ pos.push(e.x-n.x,e.y-n.y,e.z-n.z, e.x+n.x,e.y+n.y,e.z+n.z); }
+    label(d.t, new THREE.Vector3().addVectors(a,b).multiplyScalar(0.5));
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const ls=new THREE.LineSegments(g,dimMat); ls.renderOrder=9; grp.add(ls);
+})();
+for(const o of (DATA.oboxes||[])){
+  const g=new THREE.BoxGeometry(o.len,o.z1-o.z0,o.th); const m=new THREE.Mesh(g,mats[o.m]);
+  m.position.copy(P(o.cx,o.cy,(o.z0+o.z1)/2)); m.rotation.y=o.a*Math.PI/180; m.castShadow=true; m.receiveShadow=true;
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),lineMat); e.position.copy(m.position); e.rotation.copy(m.rotation);
+  layerObjs[o.l].add(m); layerObjs[o.l].add(e);
+}
+
+// capas (checkboxes)
+const layersEl=document.getElementById('layers');
+const userHidden = new Set([6]);
+const autoHidden = new Set();
+LAYER_LABELS.forEach((lab,i)=>{
+  const id='layer-'+i; const w=document.createElement('label'); w.className='toggle';
+  w.innerHTML='<input type="checkbox" id="'+id+'" checked><span>'+lab+'</span>';
+  layersEl.appendChild(w);
+  w.querySelector('input').addEventListener('change',e=>{ if(e.target.checked){userHidden.delete(i);autoHidden.delete(i);} else userHidden.add(i); syncLayers(); });
+});
+const hiddenWalls = new Set(); let cutMode=false, patioHidden=false, tapMode=false, patioView=false;
+function syncLayers(){
+  for(const w in wallParts) wallParts[w].forEach(g=>{ g.visible=!(hiddenWalls.has(+w) || (patioView && PATIO_SIDE.has(DATA.walls[+w]))); });
+  const pv=document.getElementById('patio-view'); if(pv) pv.checked=patioView;
+  patioParts.forEach(g=>{ if(patioHidden) g.visible=false; });
+  variantParts.forEach(o=>{ if(o.v!==hojas) o.g.visible=false; });
+  layerObjs.forEach((g,i)=>{ const hid = userHidden.has(i)||autoHidden.has(i)||(cutMode&&(i===3)); g.visible=!hid; const cb=document.getElementById('layer-'+i); if(cb) cb.checked=!hid; }); needs=true; }
+
+// vistas
+let anim=null, needs=true, current=null;
+const nameEl=document.getElementById('viewName');
+const chips={};
+VIEWS.forEach(v=>{
+  const b=document.createElement('button'); b.type='button'; b.className='chip'; b.id='view-'+v.id; b.textContent=v.name; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>goTo(v,true));
+  document.querySelector('.chips[data-set="'+v.set+'"]').appendChild(b); chips[v.id]=b;
+});
+function goTo(v, animate){
+  current=v; Object.values(chips).forEach(c=>c.setAttribute('aria-pressed','false')); chips[v.id].setAttribute('aria-pressed','true');
+  nameEl.textContent=v.name;
+  autoHidden.clear(); patioView=!!v.patio; (v.hide||[]).forEach(i=>autoHidden.add(i)); (v.show||[]).forEach(i=>userHidden.delete(i)); syncLayers();
+  const eye=P(...v.eye), tgt=P(...v.tgt);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.minDistance = v.set==='int'?0.2:1;
+  if(!animate||reduce){ camera.position.copy(eye); controls.target.copy(tgt); camera.fov=v.fov; camera.updateProjectionMatrix(); controls.update(); needs=true; return; }
+  anim={t0:performance.now(),dur:900,fe:camera.position.clone(),ft:controls.target.clone(),ff:camera.fov,te:eye,tt:tgt,tf:v.fov};
+  try{ history.replaceState(null,'','#'+v.id);}catch(e){}
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+function resize(){ const w=el.clientWidth,h=el.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); needs=true; }
+new ResizeObserver(resize).observe(el); resize();
+controls.addEventListener('change',()=>{needs=true;});
+// --- controles de paredes ---
+const btnFull=document.getElementById('walls-full'), btnCut=document.getElementById('walls-cut'), btnReset=document.getElementById('walls-reset');
+function setCut(on){ cutMode=on; cutPlanes.length=0; if(on) cutPlanes.push(new THREE.Plane(new THREE.Vector3(0,-1,0), 0.25+1.20));
+  wallMats.concat([wallLineMat]).forEach(m=>m.needsUpdate=true);
+  btnFull.setAttribute('aria-pressed',String(!on)); btnCut.setAttribute('aria-pressed',String(on)); syncLayers(); }
+btnFull.addEventListener('click',()=>setCut(false)); btnCut.addEventListener('click',()=>setCut(true));
+document.getElementById('patio-doors').addEventListener('change',e=>{ patioHidden=!e.target.checked; syncLayers(); });
+document.getElementById('patio-view').addEventListener('change',e=>{ patioView=e.target.checked; autoHidden.clear(); ((current&&current.hide)||[]).forEach(i=>autoHidden.add(i)); if(patioView){ autoHidden.add(3); autoHidden.add(5);} syncLayers(); });
+document.getElementById('tap-hide').addEventListener('change',e=>{ tapMode=e.target.checked; document.getElementById('hint').textContent = tapMode ? 'Tocá una pared para ocultarla' : 'Arrastrá para girar · rueda o pellizco para zoom'; });
+btnReset.addEventListener('click',()=>{ hiddenWalls.clear(); btnReset.disabled=true; syncLayers(); });
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{ down={x:e.clientX,y:e.clientY}; });
+window.addEventListener('pointerup',e=>{
+  if(!tapMode||!down) return; const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y); down=null; if(moved>6) return;
+  const r=renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const vis=pickables.filter(m=>{ let o=m; while(o){ if(!o.visible) return false; o=o.parent; } return true; });
+  for(const h of ray.intersectObjects(vis,false)){
+    if(cutMode && h.point.y>0.25+1.20) continue;
+    hiddenWalls.add(h.object.userData.wall); btnReset.disabled=false; syncLayers(); break;
+  }
+});
+function loop(now){
+  requestAnimationFrame(loop);
+  if(anim){ const t=Math.min(1,(now-anim.t0)/anim.dur), k=ease(t);
+    camera.position.lerpVectors(anim.fe,anim.te,k); controls.target.lerpVectors(anim.ft,anim.tt,k);
+    camera.fov=anim.ff+(anim.tf-anim.ff)*k; camera.updateProjectionMatrix(); if(t>=1) anim=null; needs=true; }
+  if(controls.update()) needs=true;
+  if(needs){ renderer.render(scene,camera); needs=false; }
+}
+
+// --- puertas-ventana: 2 o 3 hojas
+function setHojas(n){ hojas=n; document.getElementById('hojas-2').setAttribute('aria-pressed',String(n===2)); document.getElementById('hojas-3').setAttribute('aria-pressed',String(n===3)); syncLayers(); try{localStorage.setItem('casa-hojas',String(n));}catch(e){} }
+document.getElementById('hojas-2').addEventListener('click',()=>setHojas(2));
+document.getElementById('hojas-3').addEventListener('click',()=>setHojas(3));
+try{ if(localStorage.getItem('casa-hojas')==='3') setHojas(3); else setHojas(2); }catch(e){ setHojas(2); }
+// --- recorrido del sol: Muñiz (lat -34,55, lon -58,70, UTC-3). Norte del plano según la flecha: entre +x y +y
+const LAT=-34.55*Math.PI/180, LON=-58.70, TZ=-3;
+const NORTH=[Math.SQRT1_2,Math.SQRT1_2], EAST=[Math.SQRT1_2,-Math.SQRT1_2];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DOY=[21,52,80,111,141,172,202,233,264,294,325,355];
+const sunM=document.getElementById('sun-month'), sunH=document.getElementById('sun-hour');
+const hemi=scene.children.find(o=>o.isHemisphereLight);
+const fmtH=h=>{ const hh=Math.floor(h), mm=Math.round((h-hh)*60); return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'); };
+function solar(doy,hr){
+  const g=2*Math.PI/365*(doy-1+(hr-12)/24);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const tst=hr*60+eq+4*LON-60*TZ, ha=(tst/4-180)*Math.PI/180;
+  const sinAlt=Math.sin(LAT)*Math.sin(de)+Math.cos(LAT)*Math.cos(de)*Math.cos(ha);
+  const alt=Math.asin(sinAlt);
+  const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(LAT)-Math.tan(de)*Math.cos(LAT))+Math.PI;
+  return {alt,az};
+}
+function updateSun(){
+  const m=+sunM.value, h=+sunH.value, s=solar(DOY[m],h);
+  const ch=Math.cos(s.alt), hx=Math.sin(s.az)*EAST[0]+Math.cos(s.az)*NORTH[0], hy=Math.sin(s.az)*EAST[1]+Math.cos(s.az)*NORTH[1];
+  const t=sun.target.position, d=P(hx*ch,hy*ch,Math.sin(s.alt));
+  sun.position.set(t.x+d.x*45,t.y+d.y*45,t.z+d.z*45);
+  const up=Math.max(0,Math.sin(s.alt)); sun.intensity=s.alt>0?0.25+0.6*Math.min(1,up*2.2):0;
+  const warm=Math.min(1,up*3); sun.color.setRGB(1,0.78+0.17*warm,0.58+0.31*warm);
+  if(hemi) hemi.intensity=0.32+0.25*Math.min(1,up*3);
+  document.getElementById('sun-month-out').textContent=MESES[m][0].toUpperCase()+MESES[m].slice(1);
+  document.getElementById('sun-hour-out').textContent=fmtH(h);
+  document.getElementById('sun-read').textContent='21 de '+MESES[m]+' · '+fmtH(h);
+  const deg=Math.round(s.alt*180/Math.PI);
+  document.getElementById('sun-alt').textContent= deg>0 ? 'Altura del sol '+deg+'°' : 'El sol está bajo el horizonte';
+  document.querySelectorAll('#sun-group [data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));
+  needs=true;
+}
+sunM.addEventListener('input',updateSun); sunH.addEventListener('input',e=>{ stopPlay(); updateSun(); });
+document.querySelectorAll('#sun-group [data-m]').forEach(b=>b.addEventListener('click',()=>{ sunM.value=b.dataset.m; updateSun(); }));
+let play=null; const playBtn=document.getElementById('sun-play');
+function stopPlay(){ if(play){ clearInterval(play); play=null; playBtn.textContent='▶ Ver el día'; playBtn.setAttribute('aria-pressed','false'); } }
+playBtn.addEventListener('click',()=>{
+  if(play){ stopPlay(); return; }
+  if(+sunH.value>=20.75) sunH.value=5.5;
+  playBtn.textContent='❚❚ Pausa'; playBtn.setAttribute('aria-pressed','true');
+  play=setInterval(()=>{ let h=+sunH.value+0.125; if(h>21){ h=21; stopPlay(); } sunH.value=h; updateSun(); },60);
+});
+updateSun();
+// --- mover árboles
+let treeMode=false, drag=null; const ground0=new THREE.Plane(new THREE.Vector3(0,1,0),0), hitP=new THREE.Vector3();
+const treeReset=document.getElementById('tree-reset'), hintEl=document.getElementById('hint');
+const KEY='casa-arboles-v3';
+function moved(){ return trees.some(t=>Math.hypot(t.grp.position.x-t.home[0], -t.grp.position.z-t.home[1])>0.01); }
+function saveTrees(){ treeReset.disabled=!moved(); try{ localStorage.setItem(KEY, JSON.stringify(trees.map(t=>[t.grp.position.x,-t.grp.position.z]))); }catch(e){} }
+try{ const sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv&&sv.length===trees.length) sv.forEach((q,i)=>trees[i].grp.position.copy(P(q[0],q[1],0))); }catch(e){}
+treeReset.disabled=!moved();
+const fmt=v=>v.toFixed(2).replace('.',',');
+function treeMsg(t){ return t.name+' · a '+fmt(t.grp.position.x+0.75)+' m de la reja de Zuviría y '+fmt(-t.grp.position.z+3.80)+' m de la de A. del Valle'; }
+document.getElementById('tree-mode').addEventListener('change',e=>{
+  treeMode=e.target.checked; renderer.domElement.style.cursor=treeMode?'grab':'';
+  if(treeMode){ userHidden.delete(5); autoHidden.delete(5); userHidden.delete(7); autoHidden.delete(7); userHidden.delete(9); autoHidden.delete(9); syncLayers(); hintEl.textContent='Arrastrá un árbol, una huerta o una persona para moverlo'; }
+  else hintEl.textContent='Arrastrá para girar · rueda o pellizco para zoom';
+});
+treeReset.addEventListener('click',()=>{ trees.forEach(t=>t.grp.position.copy(P(t.home[0],t.home[1],0))); saveTrees(); needs=true; });
+renderer.domElement.addEventListener('pointerdown',e=>{
+  if(!treeMode) return;
+  const r=renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const vis=treeMeshes.filter(m=>{ let o=m; while(o){ if(!o.visible) return false; o=o.parent; } return true; });
+  const h=ray.intersectObjects(vis,false)[0]; if(!h) return;
+  const t=trees[h.object.userData.tree]; if(!ray.ray.intersectPlane(ground0,hitP)) return;
+  drag={t, ox:t.grp.position.x-hitP.x, oz:t.grp.position.z-hitP.z, id:e.pointerId};
+  controls.enabled=false; down=null; renderer.domElement.style.cursor='grabbing'; hintEl.textContent=treeMsg(t);
+  try{ renderer.domElement.setPointerCapture(e.pointerId); }catch(err){}
+  e.preventDefault(); e.stopImmediatePropagation();
+},true);
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const r=renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera); if(!ray.ray.intersectPlane(ground0,hitP)) return;
+  drag.t.grp.position.x=hitP.x+drag.ox; drag.t.grp.position.z=hitP.z+drag.oz; hintEl.textContent=treeMsg(drag.t); needs=true;
+});
+function endDrag(){ if(!drag) return; drag=null; controls.enabled=true; renderer.domElement.style.cursor=treeMode?'grab':''; saveTrees(); }
+renderer.domElement.addEventListener('pointerup',endDrag); renderer.domElement.addEventListener('pointercancel',endDrag);
+// --- ver como una persona (tipo Street View): mirar arrastrando, caminar con flechas/WASD o los botones, tocar el piso para ir ahí
+(function(){
+  const pad=document.getElementById('walkpad'), out=document.getElementById('walk-exit');
+  let who=null, keys={}, saved=null; const down0=new THREE.Raycaster(); const v=new THREE.Vector3();
+  const floorObjs=()=>[layerObjs[0],layerObjs[1],ground];
+  function floorAt(x,z){ down0.set(new THREE.Vector3(x,1.0,z),new THREE.Vector3(0,-1,0)); const h=down0.intersectObjects(floorObjs(),true).find(i=>i.point.y<=1.0); return h?Math.max(0,h.point.y):0; }
+  function place(x,z,keepDir){
+    const f=floorAt(x,z); who.grp.position.set(x,f,z);
+    const eye=new THREE.Vector3(x,f+who.h-0.10,z);
+    const dir=keepDir?controls.target.clone().sub(camera.position).setY(0):new THREE.Vector3(0,0,-1);
+    if(dir.lengthSq()<1e-6) dir.set(0,0,-1); dir.normalize();
+    const pitch=keepDir?(controls.target.y-camera.position.y)/Math.max(1e-6,controls.target.distanceTo(camera.position)):0;
+    camera.position.copy(eye); controls.target.copy(eye).add(dir.multiplyScalar(0.05)).add(new THREE.Vector3(0,pitch*0.05,0));
+    hintEl.textContent=who.name+' · '+fmt(who.h)+' m · ojos a '+fmt(who.h-0.10)+' m del piso'; needs=true; saveTrees();
+  }
+  function start(p){
+    if(!who) saved={rs:controls.rotateSpeed,ez:controls.enableZoom,ep:controls.enablePan,min:controls.minDistance,max:controls.maxDistance,fov:camera.fov};
+    if(who) who.grp.visible=true;
+    who=p; anim=null; PEOPLE.forEach(q=>{ q.grp.visible=q!==p; q.sprite.visible=false; }); userHidden.delete(9); autoHidden.delete(9); syncLayers();
+    controls.enableZoom=false; controls.enablePan=false; controls.rotateSpeed=-0.35; controls.minDistance=0.01; controls.maxDistance=0.1;
+    camera.fov=70; camera.updateProjectionMatrix();
+    const dir=controls.target.clone().sub(camera.position).setY(0);
+    place(p.grp.position.x,p.grp.position.z,false);
+    if(dir.lengthSq()>1e-6){ dir.normalize(); controls.target.copy(camera.position).add(dir.multiplyScalar(0.05)); }
+    pad.hidden=false; nameEl.textContent='Viendo como '+p.name;
+    document.querySelectorAll('[data-walk]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.walk===p.name)));
+  }
+  function stop(){
+    if(!who) return; PEOPLE.forEach(q=>{ q.grp.visible=true; q.sprite.visible=true; }); who=null; pad.hidden=true;
+    controls.rotateSpeed=saved.rs; controls.enableZoom=saved.ez; controls.enablePan=saved.ep; controls.maxDistance=saved.max;
+    document.querySelectorAll('[data-walk]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    hintEl.textContent='Arrastrá para girar · rueda o pellizco para zoom'; goTo(current,true);
+  }
+  document.querySelectorAll('[data-walk]').forEach(b=>b.addEventListener('click',()=>start(PEOPLE.find(p=>p.name===b.dataset.walk))));
+  out.addEventListener('click',stop);
+  Object.values(chips).forEach(c=>c.addEventListener('click',()=>{ if(who){ PEOPLE.forEach(q=>{ q.grp.visible=true; q.sprite.visible=true; }); who=null; pad.hidden=true; controls.rotateSpeed=saved.rs; controls.enableZoom=saved.ez; controls.enablePan=saved.ep; controls.maxDistance=saved.max; document.querySelectorAll('[data-walk]').forEach(b=>b.setAttribute('aria-pressed','false')); } },true));
+  const K={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+  addEventListener('keydown',e=>{ if(!who||!K[e.code]) return; if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='checkbox') return; keys[K[e.code]]=true; e.preventDefault(); });
+  addEventListener('keyup',e=>{ if(K[e.code]) keys[K[e.code]]=false; });
+  pad.querySelectorAll('[data-k]').forEach(b=>{ const k=b.dataset.k;
+    b.addEventListener('pointerdown',e=>{ keys[k]=true; e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(_){} });
+    ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{ keys[k]=false; })); });
+  (function tick(){ requestAnimationFrame(tick); if(!who) return;
+    const f=(keys.f?1:0)-(keys.b?1:0), s=(keys.r?1:0)-(keys.l?1:0); if(!f&&!s) return;
+    const fw=controls.target.clone().sub(camera.position).setY(0).normalize(), rt=new THREE.Vector3(-fw.z,0,fw.x);
+    const st=0.035, nx=camera.position.x+(fw.x*f+rt.x*s)*st, nz=camera.position.z+(fw.z*f+rt.z*s)*st;
+    place(nx,nz,true); })();
+  // tocar el piso para ir ahí
+  let pd=null; renderer.domElement.addEventListener('pointerdown',e=>{ pd={x:e.clientX,y:e.clientY}; });
+  renderer.domElement.addEventListener('pointerup',e=>{ if(!who||!pd) return; const mv=Math.hypot(e.clientX-pd.x,e.clientY-pd.y); pd=null; if(mv>6) return;
+    const r=renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera);
+    const h=ray.intersectObjects(floorObjs(),true).find(i=>i.face&&i.object.visible&&i.point.y<1.0&&Math.abs(i.face.normal.y)>0.9);
+    if(h&&h.point.distanceTo(camera.position)<40) place(h.point.x,h.point.z,true); });
+  window.__walk={start:n=>start(PEOPLE.find(p=>p.name===n)),stop};
+})();
+
+const start = VIEWS.find(v=>'#'+v.id===location.hash) || VIEWS[0];
+goTo(start,false);
+document.getElementById('loading').remove();
+requestAnimationFrame(loop);
+window.addEventListener('hashchange',()=>{ const v=VIEWS.find(v=>'#'+v.id===location.hash); if(v&&v!==current) goTo(v,true); });
+
+// paleta
+const SW=[["Revestimiento arena","Volúmenes altos"],["Revestimiento gris calido","Volúmenes bajos"],["Azul pizarra","Muebles de acento · #4B5670"],["Madera roble claro","Madera de la casa (provisoria)"],["Encimera blanca","Encimeras y bachas"],["Cemento alisado claro","Pisos con cemento blanco"],["Blanco mate","Paredes, cielorrasos y armarios"],["PVC negro","Carpinterías y metal"]];
+const labels={"Revestimiento gris calido":"Revestimiento gris cálido"};
+const ul=document.getElementById('swatches');
+SW.forEach(([n,d])=>{ const m=DATA.mats.find(x=>x.n===n); const li=document.createElement('li'); li.className='swatch';
+  li.innerHTML='<i style="background:'+m.c+'"></i><b>'+(labels[n]||n)+'</b><span>'+d+'</span>'; ul.appendChild(li); });
+})();
+</script>
+
+</body>
+</html>
