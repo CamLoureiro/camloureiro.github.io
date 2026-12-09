@@ -983,6 +983,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .stage__text { display: grid; gap: 0.5rem; max-width: 62ch; }
 .stage h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; margin: 0; }
 .stage p { margin: 0; }
+.stage__what { display: grid; gap: 0.5rem; }
+.stage__what ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
 .stage__why { color: var(--muted); }
 .stage__why strong { color: var(--ink); }
 /* Desde desktop: "qué pasa" y "por qué" en dos columnas */
