@@ -960,3 +960,66 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 }
 .chip-btn:hover { border-color: var(--accent); }
 .chip-btn.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+
+/* ---------------------------------------------------------
+   11. Caso 05: programa de ciclo de vida (de lead a préstamo)
+   Etapas numeradas (qué pasa + por qué) y el diagrama completo en SVG.
+--------------------------------------------------------- */
+.stages__title { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.stage {
+  display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem;
+  padding: 1.25rem 0; border-top: 1px solid var(--line);
+}
+.stage:last-child { border-bottom: 1px solid var(--line); }
+/* Número de la etapa: círculo con borde borravino */
+.stage__num {
+  display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent);
+  font-family: var(--font-display); font-weight: 600;
+}
+.stage__text { display: grid; gap: 0.5rem; max-width: 62ch; }
+.stage h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; margin: 0; }
+.stage p { margin: 0; }
+.stage__why { color: var(--muted); }
+.stage__why strong { color: var(--ink); }
+/* Desde desktop: "qué pasa" y "por qué" en dos columnas */
+@media (min-width: 64rem) {
+  .stage__text { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .stage h4 { grid-column: 1 / -1; }
+}
+
+/* Diagrama: en celular se recorre de costado; en pantallas grandes, centrado.
+   min-width: 0 evita que el desplegable estire la página en celular. */
+.case > details { min-width: 0; }
+.lf-wrap { overflow-x: auto; padding-bottom: var(--space-m); }
+.lf { display: block; width: 100%; max-width: 840px; min-width: 640px; height: auto; margin-inline: auto; }
+.lf text { font-family: var(--font-body); fill: var(--ink); }
+.lf-band { fill: transparent; }
+.lf-band--alt { fill: var(--surface); }
+.lf-stage { font-family: var(--font-display) !important; font-weight: 600; font-size: 22px; fill: var(--accent) !important; }
+.lf-stagename { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--muted) !important; }
+.lf-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-anchor: middle; fill: var(--accent) !important; }
+.lf-title { font-size: 14px; font-weight: 600; text-anchor: middle; }
+.lf-sub { font-size: 12px; text-anchor: middle; fill: var(--muted) !important; }
+.lf-label { font-size: 12px; fill: var(--muted) !important; }
+.lf-legend { font-size: 12px; }
+.lf-note { font-size: 13px; fill: var(--muted) !important; }
+.lf-notehead { font-size: 13px; font-weight: 600; }
+.lf-arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lf-headshape { fill: var(--muted); }
+/* Formas de cada tipo de paso */
+.lf-node rect, .lf-node polygon { stroke-width: 1.5; }
+.lf-start rect { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.lf-goal rect { fill: var(--accent); stroke: var(--accent); }
+.lf-goal text { fill: var(--on-accent) !important; }
+.lf-email rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1; }
+.lf-sms rect { fill: color-mix(in srgb, var(--accent) 14%, var(--bg)); stroke: var(--accent); }
+.lf-wait rect { fill: transparent; stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1; }
+.lf-wait text { fill: var(--muted) !important; font-weight: 500; }
+.lf-decision polygon { fill: var(--bg); stroke: var(--accent); }
+.lf-handoff rect { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.lf-exit rect { fill: var(--surface); stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1; }
+.lf-goalnote { fill: transparent; stroke: var(--accent); stroke-dasharray: 4 3; stroke-width: 1; }
