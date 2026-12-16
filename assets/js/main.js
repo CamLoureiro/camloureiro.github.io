@@ -13,7 +13,18 @@
    Sin señales de Google ni personalización de anuncios. */
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-if (location.hostname === 'camloureiro.github.io') {
+
+/* "Modo yo" (SCRUM-119): entrar con ?yo=1 marca este navegador y Analytics
+   deja de cargarse acá, así mis visitas no cuentan. ?yo=0 saca la marca. */
+let soyYo = false;
+try {
+  const yo = new URLSearchParams(location.search).get('yo');
+  if (yo === '1') localStorage.setItem('modo-yo', '1');
+  if (yo === '0') localStorage.removeItem('modo-yo');
+  soyYo = localStorage.getItem('modo-yo') === '1';
+} catch (e) { /* modo privado: se mide normal */ }
+
+if (location.hostname === 'camloureiro.github.io' && !soyYo) {
   const ga = document.createElement('script');
   ga.async = true;
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-ST2WRX3TPW';
