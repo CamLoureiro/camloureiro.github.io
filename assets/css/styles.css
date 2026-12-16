@@ -56,7 +56,7 @@
 
   /* Tipografías (Google Fonts, gratuitas) */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Escala tipográfica fluida: clamp(mínimo, ideal, máximo) */
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
