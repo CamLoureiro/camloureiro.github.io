@@ -22,6 +22,20 @@ if (location.hostname === 'camloureiro.github.io') {
   gtag('config', 'G-ST2WRX3TPW', { allow_google_signals: false, allow_ad_personalization_signals: false });
 }
 
+/* Links a CotaLab (data-cotalab-link): UTMs solo en la web publicada,
+   así las pruebas y borradores no se mezclan, y evento de clic para esta propiedad. */
+document.querySelectorAll('[data-cotalab-link]').forEach((link) => {
+  const ubicacion = location.pathname.startsWith('/po/') ? 'portfolio-po' : 'portfolio';
+  if (location.hostname === 'camloureiro.github.io') {
+    const url = new URL(link.href);
+    url.searchParams.set('utm_source', ubicacion);
+    url.searchParams.set('utm_medium', 'caso');
+    url.searchParams.set('utm_campaign', 'cotalab');
+    link.href = url.toString();
+  }
+  link.addEventListener('click', () => gtag('event', 'click_cotalab', { ubicacion }));
+});
+
 const root = document.documentElement;
 
 
