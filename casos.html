@@ -91,6 +91,7 @@
         <li><a href="#this-site"><strong><span data-lang="en">This website</span><span data-lang="es">Esta web</span></strong><span data-lang="en">Product · In progress</span><span data-lang="es">Producto · En desarrollo</span></a></li>
         <li><a href="#docs"><strong><span data-lang="en">Process documentation &amp; tickets</span><span data-lang="es">Documentación y tickets</span></strong><span data-lang="en">Processes · Product</span><span data-lang="es">Procesos · Producto</span></a></li>
         <li><a href="#lead-to-loan"><strong><span data-lang="en">From lead to customer</span><span data-lang="es">De lead a cliente</span></strong><span data-lang="en">Fintech · Lifecycle program</span><span data-lang="es">Fintech · Ciclo de vida</span></a></li>
+        <li><a href="#cotalab"><strong>CotaLab</strong><span data-lang="en">Product · Web tool</span><span data-lang="es">Producto · Herramienta web</span></a></li>
       </ul>
     </section>
 
@@ -441,6 +442,49 @@
             <div class="case__block">
               <h3 data-lang="en">Result</h3><h3 data-lang="es">Resultado</h3>
               <p data-lang="en">No more delays in sending communications.</p><p data-lang="es">Se terminaron los atrasos en los envíos de las comunicaciones.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===================== CASO 6: COTALAB ===================== -->
+        <!-- El botón lleva data-cotalab-link: main.js le suma las UTMs (solo en la web publicada) y el evento click_cotalab. -->
+        <article class="case" id="cotalab">
+          <div class="case__head reveal">
+            <span class="eyebrow" data-lang="en">Case 06</span><span class="eyebrow" data-lang="es">Caso 06</span>
+            <h2>CotaLab</h2>
+          </div>
+          <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En desarrollo</span>
+
+          <dl class="case__meta reveal">
+            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Product owner, design and development</span><span data-lang="es">Product owner, diseño y desarrollo</span></dd></div>
+            <div><dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt><dd><span data-lang="en">Personal product · Web tool</span><span data-lang="es">Producto personal · Herramienta web</span></dd></div>
+            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>HTML · CSS · JavaScript · Three.js · Claude (IA) · GitHub · Jira</dd></div>
+          </dl>
+
+          <div class="case__body case__body--split reveal">
+            <div class="case__block">
+              <h3 data-lang="en">How it started</h3><h3 data-lang="es">Cómo nació</h3>
+              <p data-lang="en">As a hobby, I'm learning carpentry, metalwork and welding. Every time I want to build a piece of furniture (yes, it still happens), I start with two measurements or a vague idea, and lots of questions: how big should the rest be? Is this material strong enough? How much do I need to buy?</p><p data-lang="es">Como hobby, estoy aprendiendo carpintería, herrería y soldadura. Cada vez que quiero hacer un mueble (sí, me sigue pasando), arranco con dos medidas o una idea vaga y un montón de dudas: ¿cuánto tiene que medir el resto?, ¿aguanta este material?, ¿cuánto compro?</p>
+              <p data-lang="en">My best example is a folding table. I looked at several options and, talking with my metalwork teacher, we chose a really beautiful (and complex) design. I didn't know how to build it, what measurements to use, or even if it would be stable or open properly (spoiler: folding tables are coming to CotaLab too). Something similar happened with a shelf.</p><p data-lang="es">Mi gran ejemplo es una mesa plegable. Busqué varias opciones y, hablando con mi profe de herrería, elegimos una idea súper hermosa (y compleja). No sabía cómo ejecutarla, ni las medidas, ni siquiera si iba a ser estable o si podría abrirla (spoiler: las mesas plegables también van a llegar a CotaLab). Con un estante me pasó algo parecido.</p>
+              <p data-lang="en">CotaLab was born to answer those questions, and to take a product all the way, from idea to launch.</p><p data-lang="es">CotaLab nació para responder esas dudas, y para hacer el camino completo de un producto, de la idea al lanzamiento.</p>
+            </div>
+            <div class="case__block">
+              <h3 data-lang="en">The problem</h3><h3 data-lang="es">El problema</h3>
+              <p data-lang="en">People who build their own furniture start with a few loose measurements. They don't know how big the rest should be, which material works best or how much to buy.</p><p data-lang="es">Quien hace sus propios muebles arranca con un par de medidas sueltas. No sabe cuánto deberían medir las demás, qué material conviene ni cuánto comprar.</p>
+              <h3 data-lang="en">The idea</h3><h3 data-lang="es">La idea</h3>
+              <p data-lang="en">You enter two measurements, choose the piece and the materials, and CotaLab works out the rest: it warns you if something won't work, shows a 3D render and builds the materials list.</p><p data-lang="es">Cargás dos medidas, elegís el mueble y los materiales, y CotaLab calcula el resto: avisa si algo no conviene, muestra un render 3D y arma la lista de materiales.</p>
+            </div>
+            <div class="case__block">
+              <h3 data-lang="en">How I approached it</h3><h3 data-lang="es">Cómo lo encaré</h3>
+              <ul><li data-lang="en">A brief and a discovery document before writing any code.</li><li data-lang="es">Un brief y un discovery antes de escribir código.</li><li data-lang="en">Phase 1 kept small: a table, a simple chair and a shelf.</li><li data-lang="es">Una fase 1 acotada: mesa, silla simple y estante.</li><li data-lang="en">Three layers: form, rules engine and 3D render.</li><li data-lang="es">Tres capas: formulario, motor de reglas y render 3D.</li><li data-lang="en">A sprint in Jira with one goal: publish phase 1 and get the first feedback from my classmates.</li><li data-lang="es">Un sprint en Jira con un objetivo: publicar la fase 1 y recibir el primer feedback de mis compañeros del curso.</li></ul>
+            </div>
+            <div class="case__block">
+              <h3 data-lang="en">Where it is today</h3><h3 data-lang="es">Dónde está hoy</h3>
+              <p data-lang="en">Phase 1 is in progress. I measure visits, completed calculations, renders viewed and feedback clicks to decide what comes next.</p><p data-lang="es">La fase 1 está en desarrollo. Mido visitas, cálculos completados, renders vistos y clics en feedback para decidir qué sigue.</p>
+              <div class="btn-row">
+                <a class="btn btn--solid" href="https://camloureiro.github.io/cotalab/" target="_blank" rel="noopener" data-cotalab-link><span data-lang="en">Try CotaLab ↗</span><span data-lang="es">Probar CotaLab ↗</span></a>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeo3RANWX6LpPB-HMrFo8tN8Nq86Fv1-qN1KzXuvIWqabShiQ/viewform" target="_blank" rel="noopener"><span data-lang="en">Leave feedback ↗</span><span data-lang="es">Dejar feedback ↗</span></a>
+              </div>
             </div>
           </div>
         </article>
