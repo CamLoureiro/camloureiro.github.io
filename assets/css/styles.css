@@ -640,7 +640,9 @@ html[lang="en"] [data-lang="es"] { display: none !important; }
 @media (min-width: 48rem) { .case__meta { grid-template-columns: repeat(3, 1fr); } }
 
 .case__body { display: grid; gap: var(--space-m); }
-.case__block { display: grid; gap: 0.6rem; max-width: 62ch; }
+.case__block { display: grid; gap: 0.6rem; max-width: 62ch; align-content: start; }
+/* Segundo título dentro de un mismo bloque (p. ej. "La idea" en CotaLab) */
+.case__block p ~ h3 { margin-top: 1rem; }
 .case__block h3 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .case__block ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
 
