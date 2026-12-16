@@ -804,6 +804,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   font-size: 0.85rem;
   color: var(--muted);
 }
+.footer-privacy { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--muted); }
+.footer-privacy a { color: inherit; }
 @media (min-width: 48rem) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
 
 

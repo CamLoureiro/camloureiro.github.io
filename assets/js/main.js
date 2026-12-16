@@ -5,7 +5,22 @@
    3. Animaciones al hacer scroll
    4. Formulario de contacto
    5. Año automático en el footer
+   0. Estadísticas (arriba de todo)
    ========================================================= */
+
+/* ---------- 0. ESTADÍSTICAS (Google Analytics) ----------
+   Solo en la web publicada: los borradores y las pruebas locales no cuentan.
+   Sin señales de Google ni personalización de anuncios. */
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+if (location.hostname === 'camloureiro.github.io') {
+  const ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-ST2WRX3TPW';
+  document.head.append(ga);
+  gtag('js', new Date());
+  gtag('config', 'G-ST2WRX3TPW', { allow_google_signals: false, allow_ad_personalization_signals: false });
+}
 
 const root = document.documentElement;
 
