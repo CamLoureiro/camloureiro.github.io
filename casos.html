@@ -1,535 +1,1671 @@
 <!doctype html>
 <!-- lang="en" es el valor por defecto; el script de abajo lo ajusta según el navegador -->
 <html lang="en" data-title-en="Case studies · Camila Loureiro" data-title-es="Casos · Camila Loureiro">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Case studies · Camila Loureiro</title>
-  <meta name="description" content="Selected projects: email journeys, reusable modules and process documentation.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Case studies · Camila Loureiro</title>
+    <meta name="description" content="Selected projects: email journeys, reusable modules and process documentation." />
 
-  <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Camila Loureiro">
-  <meta property="og:title" content="Case studies · Camila Loureiro">
-  <meta property="og:description" content="Selected projects: email journeys, reusable modules and process documentation.">
-  <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Camila Loureiro: Thinking about what to build, and why.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Camila Loureiro" />
+    <meta property="og:title" content="Case studies · Camila Loureiro" />
+    <meta
+      property="og:description"
+      content="Selected projects: email journeys, reusable modules and process documentation."
+    />
+    <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Camila Loureiro: Thinking about what to build, and why." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
 
-  <!-- Elige el idioma ANTES de mostrar la página (evita que parpadee).
+    <!-- Elige el idioma ANTES de mostrar la página (evita que parpadee).
        1º lo que la persona eligió antes · 2º el idioma de su navegador. -->
-  <script>
-    (function () {
-      var lang;
-      try { lang = localStorage.getItem('lang'); } catch (e) {}
-      if (lang !== 'es' && lang !== 'en') {
-        lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-      }
-      document.documentElement.lang = lang;
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+    <script>
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'es' && lang !== 'en') {
+          lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
 
-  <!-- Tipografías de Google Fonts (gratuitas) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+    <!-- Tipografías de Google Fonts (gratuitas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261216a">
-  <script src="assets/js/main.js?v=20261216a" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="es">Ir al contenido</span></a>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216a" />
+    <script src="assets/js/main.js?v=20261216a" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"
+      ><span data-lang="en">Skip to content</span><span data-lang="es">Ir al contenido</span></a
+    >
 
-  <!-- ===== HEADER (igual en todas las páginas) ===== -->
-  <header class="site-header">
-    <div class="wrap">
-      <!-- Logo: marca CA·LO (CAmila LOureiro), sin nombre al costado -->
-      <a class="logo" href="index.html" data-aria-en="Camila Loureiro, home" data-aria-es="Camila Loureiro, inicio">
-        <span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span>
-      </a>
-
-      <!-- Menú: en desktop, links en fila dentro de la barra; en celular, pantalla completa que se abre con la hamburguesa -->
-      <nav class="menu" id="menu" data-aria-en="Main menu" data-aria-es="Menú principal">
-        <ul class="menu__list">
-            <li><a href="index.html"><small>01</small><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a></li>
-            <li><a href="casos.html" aria-current="page"><small>02</small><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a></li>
-            <li><a href="about.html"><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
-            <li><a class="menu__cta" href="contacto.html"><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
-        </ul>
-        <div class="menu__footer">
-          <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span>Buenos Aires, Argentina · <span data-lang="en">Working remotely</span><span data-lang="es">Trabajo remoto</span></span>
-        </div>
-      </nav>
-
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
-          <button type="button" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
-        </div>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-          <span class="menu-btn__label"><span data-lang="en">Menu</span><span data-lang="es">Menú</span></span>
-          <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="wrap page-hero">
-      <h1 data-lang="en">Case studies</h1>
-      <h1 data-lang="es">Casos</h1>
-      <ul class="case-index">
-        <li><a href="#journeys"><strong><span data-lang="en">Course journeys &amp; A/B testing</span><span data-lang="es">Journeys de cursos y tests A/B</span></strong><span data-lang="en">Online education · Email automation</span><span data-lang="es">Educación online · Automatización</span></a></li>
-        <li><a href="#modules"><strong><span data-lang="en">Reusable email &amp; landing modules</span><span data-lang="es">Módulos reutilizables</span></strong><span data-lang="en">SaaS · Implementation</span><span data-lang="es">SaaS · Implementación</span></a></li>
-        <li><a href="#this-site"><strong><span data-lang="en">This website</span><span data-lang="es">Esta web</span></strong><span data-lang="en">Product · In progress</span><span data-lang="es">Producto · En desarrollo</span></a></li>
-        <li><a href="#docs"><strong><span data-lang="en">Process documentation &amp; tickets</span><span data-lang="es">Documentación y tickets</span></strong><span data-lang="en">Processes · Product</span><span data-lang="es">Procesos · Producto</span></a></li>
-        <li><a href="#lead-to-loan"><strong><span data-lang="en">From lead to customer</span><span data-lang="es">De lead a cliente</span></strong><span data-lang="en">Fintech · Lifecycle program</span><span data-lang="es">Fintech · Ciclo de vida</span></a></li>
-        <li><a href="#cotalab"><strong>CotaLab</strong><span data-lang="en">Product · Web tool</span><span data-lang="es">Producto · Herramienta web</span></a></li>
-      </ul>
-    </section>
-
-    <section class="section">
+    <!-- ===== HEADER (igual en todas las páginas) ===== -->
+    <header class="site-header">
       <div class="wrap">
+        <!-- Logo: marca CA·LO (CAmila LOureiro), sin nombre al costado -->
+        <a class="logo" href="index.html" data-aria-en="Camila Loureiro, home" data-aria-es="Camila Loureiro, inicio">
+          <span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span>
+        </a>
 
-        <!-- ===================== CASO 1 ===================== -->
-        <article class="case" id="journeys">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 01</span><span class="eyebrow" data-lang="es">Caso 01</span>
-            <h2 data-lang="en">Welcome and course-progress journeys</h2><h2 data-lang="es">Journeys de bienvenida y progreso de cursos</h2>
+        <!-- Menú: en desktop, links en fila dentro de la barra; en celular, pantalla completa que se abre con la hamburguesa -->
+        <nav class="menu" id="menu" data-aria-en="Main menu" data-aria-es="Menú principal">
+          <ul class="menu__list">
+            <li>
+              <a href="index.html"
+                ><small>01</small><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a
+              >
+            </li>
+            <li>
+              <a href="casos.html" aria-current="page"
+                ><small>02</small><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a
+              >
+            </li>
+            <li>
+              <a href="about.html"
+                ><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
+              >
+            </li>
+            <li>
+              <a class="menu__cta" href="contacto.html"
+                ><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
+              >
+            </li>
+          </ul>
+          <div class="menu__footer">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <span
+              >Buenos Aires, Argentina · <span data-lang="en">Working remotely</span
+              ><span data-lang="es">Trabajo remoto</span></span
+            >
           </div>
+        </nav>
 
-          <dl class="case__meta reveal">
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd>Email Marketing Project Manager</dd></div>
-            <div><dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt><dd><span data-lang="en">Online education</span><span data-lang="es">Educación online</span></dd></div>
-            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>Sendinblue · emBlue · Icomm · Message Central · Trello</dd></div>
-          </dl>
-
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Context</h3><h3 data-lang="es">Contexto</h3>
-              <p data-lang="en">Students bought online courses but often lost momentum. The goal: welcome them, keep them engaged and invite them to a next course.</p><p data-lang="es">Los estudiantes compraban cursos online, pero muchos perdían el ritmo. El objetivo: darles la bienvenida, acompañarlos y ofrecerles un próximo curso.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">What I did</h3><h3 data-lang="es">Qué hice</h3>
-              <ul><li data-lang="en">Designed an automated journey triggered by each student's progress.</li><li data-lang="es">Diseñé un journey automatizado que se activa según el progreso de cada estudiante.</li><li data-lang="en">Built segments from newsletter audiences.</li><li data-lang="es">Armé segmentos a partir de las audiencias de newsletters.</li><li data-lang="en">Ran A/B tests on send time, subject lines and content.</li><li data-lang="es">Hice tests A/B de horario de envío, asunto y contenido.</li></ul>
-            </div>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+            <button type="button" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
+            <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
           </div>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+            <span class="menu-btn__label"><span data-lang="en">Menu</span><span data-lang="es">Menú</span></span>
+            <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-          <div class="reveal">
-            <h3 style="margin-bottom:1.25rem" data-lang="en">Automated journeys</h3><h3 style="margin-bottom:1.25rem" data-lang="es">Journeys automatizados</h3>
-            <div class="flow-wrap">
-              <ol class="flow">
-              <li><strong><span data-lang="en">Purchase</span><span data-lang="es">Compra</span></strong><span data-lang="en">Student buys a course</span><span data-lang="es">Compra un curso</span></li>
-              <li><strong><span data-lang="en">Welcome</span><span data-lang="es">Bienvenida</span></strong><span data-lang="en">Access + first steps</span><span data-lang="es">Acceso y primeros pasos</span></li>
-              <li><strong><span data-lang="en">25%</span><span data-lang="es">25%</span></strong><span data-lang="en">Keep the momentum</span><span data-lang="es">Mantener el ritmo</span></li>
-              <li><strong><span data-lang="en">50%</span><span data-lang="es">50%</span></strong><span data-lang="en">Halfway reminder</span><span data-lang="es">Mitad del camino</span></li>
-              <li><strong><span data-lang="en">75%</span><span data-lang="es">75%</span></strong><span data-lang="en">Almost there</span><span data-lang="es">Casi terminando</span></li>
-              <li><strong><span data-lang="en">Completed</span><span data-lang="es">Finalizado</span></strong><span data-lang="en">Congrats + certificate</span><span data-lang="es">Felicitación</span></li>
-              <li><strong><span data-lang="en">Next course</span><span data-lang="es">Próximo curso</span></strong><span data-lang="en">Discount offer</span><span data-lang="es">Oferta con descuento</span></li>
-              </ol>
+    <main id="main">
+      <section class="wrap page-hero">
+        <h1 data-lang="en">Case studies</h1>
+        <h1 data-lang="es">Casos</h1>
+        <ul class="case-index">
+          <li>
+            <a href="#journeys"
+              ><strong
+                ><span data-lang="en">Course journeys &amp; A/B testing</span
+                ><span data-lang="es">Journeys de cursos y tests A/B</span></strong
+              ><span data-lang="en">Online education · Email automation</span
+              ><span data-lang="es">Educación online · Automatización</span></a
+            >
+          </li>
+          <li>
+            <a href="#modules"
+              ><strong
+                ><span data-lang="en">Reusable email &amp; landing modules</span
+                ><span data-lang="es">Módulos reutilizables</span></strong
+              ><span data-lang="en">SaaS · Implementation</span><span data-lang="es">SaaS · Implementación</span></a
+            >
+          </li>
+          <li>
+            <a href="#this-site"
+              ><strong><span data-lang="en">This website</span><span data-lang="es">Esta web</span></strong
+              ><span data-lang="en">Product · In progress</span><span data-lang="es">Producto · En desarrollo</span></a
+            >
+          </li>
+          <li>
+            <a href="#docs"
+              ><strong
+                ><span data-lang="en">Process documentation &amp; tickets</span
+                ><span data-lang="es">Documentación y tickets</span></strong
+              ><span data-lang="en">Processes · Product</span><span data-lang="es">Procesos · Producto</span></a
+            >
+          </li>
+          <li>
+            <a href="#lead-to-loan"
+              ><strong
+                ><span data-lang="en">From lead to customer</span><span data-lang="es">De lead a cliente</span></strong
+              ><span data-lang="en">Fintech · Lifecycle program</span
+              ><span data-lang="es">Fintech · Ciclo de vida</span></a
+            >
+          </li>
+          <li>
+            <a href="#cotalab"
+              ><strong>CotaLab</strong><span data-lang="en">Product · Web tool</span
+              ><span data-lang="es">Producto · Herramienta web</span></a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <!-- ===================== CASO 1 ===================== -->
+          <article class="case" id="journeys">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 01</span><span class="eyebrow" data-lang="es">Caso 01</span>
+              <h2 data-lang="en">Welcome and course-progress journeys</h2>
+              <h2 data-lang="es">Journeys de bienvenida y progreso de cursos</h2>
             </div>
-          </div>
 
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Results</h3><h3 data-lang="es">Resultados</h3>
-              <p data-lang="en">I designed welcome and course-progress journeys to improve completion and repeat purchases.</p><p data-lang="es">Diseñé journeys de bienvenida y progreso de cursos para mejorar la finalización y la recompra.</p>
-              <!-- Sin números: no hay datos medidos para respaldarlos. Se destaca la palabra que indica el cambio. -->
-              <ul class="results results--words"><li data-lang="en"><strong>More</strong> students finished the courses they started, thanks to the progress journeys.</li><li data-lang="es"><strong>Más</strong> estudiantes terminaban el curso que habían empezado, gracias a los journeys de progreso.</li><li data-lang="en"><strong>More</strong> people bought another course after the welcome journey.</li><li data-lang="es"><strong>Más</strong> personas compraban otro curso después del journey de bienvenida.</li><li data-lang="en"><strong>Higher</strong> open rate after testing subject lines and send times.</li><li data-lang="es"><strong>Mejor</strong> tasa de apertura al testear asuntos y horarios de envío.</li><li data-lang="en"><strong>Fewer</strong> emails in spam after moving from image-only emails to text with separate images.</li><li data-lang="es"><strong>Menos</strong> emails en spam al pasar de emails de una sola imagen a texto con imágenes sueltas.</li></ul>
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>Email Marketing Project Manager</dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt>
+                <dd><span data-lang="en">Online education</span><span data-lang="es">Educación online</span></dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>Sendinblue · emBlue · Icomm · Message Central · Trello</dd>
+              </div>
+            </dl>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Context</h3>
+                <h3 data-lang="es">Contexto</h3>
+                <p data-lang="en">
+                  Students bought online courses but often lost momentum. The goal: welcome them, keep them engaged and
+                  invite them to a next course.
+                </p>
+                <p data-lang="es">
+                  Los estudiantes compraban cursos online, pero muchos perdían el ritmo. El objetivo: darles la
+                  bienvenida, acompañarlos y ofrecerles un próximo curso.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">What I did</h3>
+                <h3 data-lang="es">Qué hice</h3>
+                <ul>
+                  <li data-lang="en">Designed an automated journey triggered by each student's progress.</li>
+                  <li data-lang="es">
+                    Diseñé un journey automatizado que se activa según el progreso de cada estudiante.
+                  </li>
+                  <li data-lang="en">Built segments from newsletter audiences.</li>
+                  <li data-lang="es">Armé segmentos a partir de las audiencias de newsletters.</li>
+                  <li data-lang="en">Ran A/B tests on send time, subject lines and content.</li>
+                  <li data-lang="es">Hice tests A/B de horario de envío, asunto y contenido.</li>
+                </ul>
+              </div>
             </div>
-          </div>
 
-          <!-- Más ejemplos (desplegable): piezas hechas a mano para Braze y email.
+            <div class="reveal">
+              <h3 style="margin-bottom: 1.25rem" data-lang="en">Automated journeys</h3>
+              <h3 style="margin-bottom: 1.25rem" data-lang="es">Journeys automatizados</h3>
+              <div class="flow-wrap">
+                <ol class="flow">
+                  <li>
+                    <strong><span data-lang="en">Purchase</span><span data-lang="es">Compra</span></strong
+                    ><span data-lang="en">Student buys a course</span><span data-lang="es">Compra un curso</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">Welcome</span><span data-lang="es">Bienvenida</span></strong
+                    ><span data-lang="en">Access + first steps</span><span data-lang="es">Acceso y primeros pasos</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">25%</span><span data-lang="es">25%</span></strong
+                    ><span data-lang="en">Keep the momentum</span><span data-lang="es">Mantener el ritmo</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">50%</span><span data-lang="es">50%</span></strong
+                    ><span data-lang="en">Halfway reminder</span><span data-lang="es">Mitad del camino</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">75%</span><span data-lang="es">75%</span></strong
+                    ><span data-lang="en">Almost there</span><span data-lang="es">Casi terminando</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">Completed</span><span data-lang="es">Finalizado</span></strong
+                    ><span data-lang="en">Congrats + certificate</span><span data-lang="es">Felicitación</span>
+                  </li>
+                  <li>
+                    <strong><span data-lang="en">Next course</span><span data-lang="es">Próximo curso</span></strong
+                    ><span data-lang="en">Discount offer</span><span data-lang="es">Oferta con descuento</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Results</h3>
+                <h3 data-lang="es">Resultados</h3>
+                <p data-lang="en">
+                  I designed welcome and course-progress journeys to improve completion and repeat purchases.
+                </p>
+                <p data-lang="es">
+                  Diseñé journeys de bienvenida y progreso de cursos para mejorar la finalización y la recompra.
+                </p>
+                <!-- Sin números: no hay datos medidos para respaldarlos. Se destaca la palabra que indica el cambio. -->
+                <ul class="results results--words">
+                  <li data-lang="en">
+                    <strong>More</strong> students finished the courses they started, thanks to the progress journeys.
+                  </li>
+                  <li data-lang="es">
+                    <strong>Más</strong> estudiantes terminaban el curso que habían empezado, gracias a los journeys de
+                    progreso.
+                  </li>
+                  <li data-lang="en"><strong>More</strong> people bought another course after the welcome journey.</li>
+                  <li data-lang="es">
+                    <strong>Más</strong> personas compraban otro curso después del journey de bienvenida.
+                  </li>
+                  <li data-lang="en"><strong>Higher</strong> open rate after testing subject lines and send times.</li>
+                  <li data-lang="es">
+                    <strong>Mejor</strong> tasa de apertura al testear asuntos y horarios de envío.
+                  </li>
+                  <li data-lang="en">
+                    <strong>Fewer</strong> emails in spam after moving from image-only emails to text with separate
+                    images.
+                  </li>
+                  <li data-lang="es">
+                    <strong>Menos</strong> emails en spam al pasar de emails de una sola imagen a texto con imágenes
+                    sueltas.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Más ejemplos (desplegable): piezas hechas a mano para Braze y email.
                Los emails van como captura (con datos de ejemplo); el juego va en vivo dentro de un iframe. -->
-          <details class="examples reveal">
-            <summary class="examples__toggle"><span data-lang="en">View past work templates</span><span data-lang="es">Ver plantilla de trabajos realizados</span></summary>
+            <details class="examples reveal">
+              <summary class="examples__toggle">
+                <span data-lang="en">View past work templates</span
+                ><span data-lang="es">Ver plantilla de trabajos realizados</span>
+              </summary>
 
-            <div class="examples__grid">
+              <div class="examples__grid">
+                <!-- Ejemplo 1: email personalizado con Liquid -->
+                <figure class="example">
+                  <a
+                    class="example__frame"
+                    href="assets/img/ejemplos/email-braze-liquid.jpg"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <img
+                      src="assets/img/ejemplos/email-braze-liquid.jpg"
+                      width="800"
+                      height="1697"
+                      loading="lazy"
+                      alt=""
+                      data-alt-en="Personalised email: hero, title and products for a customer whose favourite category is Technology, with an extra line for VIP customers"
+                      data-alt-es="Email personalizado: hero, título y productos para una persona cuya categoría favorita es Tecnología, con una línea extra para clientes VIP"
+                    />
+                  </a>
+                  <figcaption>
+                    <strong data-lang="en">Personalised email with Liquid</strong
+                    ><strong data-lang="es">Email personalizado con Liquid</strong>
+                    <p data-lang="en">
+                      The hero, title and link change with each person's favourite category, and VIP customers see an
+                      extra line. Ready for dark mode and Outlook.
+                    </p>
+                    <p data-lang="es">
+                      El hero, el título y el link cambian según la categoría favorita de cada persona, y los clientes
+                      VIP ven una línea extra. Preparado para modo oscuro y Outlook.
+                    </p>
+                    <ul class="tags">
+                      <li>Braze</li>
+                      <li>Liquid</li>
+                      <li>HTML</li>
+                      <li>Dark mode</li>
+                    </ul>
+                  </figcaption>
+                </figure>
 
-              <!-- Ejemplo 1: email personalizado con Liquid -->
-              <figure class="example">
-                <a class="example__frame" href="assets/img/ejemplos/email-braze-liquid.jpg" target="_blank" rel="noopener">
-                  <img src="assets/img/ejemplos/email-braze-liquid.jpg" width="800" height="1697" loading="lazy" alt="" data-alt-en="Personalised email: hero, title and products for a customer whose favourite category is Technology, with an extra line for VIP customers" data-alt-es="Email personalizado: hero, título y productos para una persona cuya categoría favorita es Tecnología, con una línea extra para clientes VIP">
-                </a>
-                <figcaption>
-                  <strong data-lang="en">Personalised email with Liquid</strong><strong data-lang="es">Email personalizado con Liquid</strong>
-                  <p data-lang="en">The hero, title and link change with each person's favourite category, and VIP customers see an extra line. Ready for dark mode and Outlook.</p><p data-lang="es">El hero, el título y el link cambian según la categoría favorita de cada persona, y los clientes VIP ven una línea extra. Preparado para modo oscuro y Outlook.</p>
-                  <ul class="tags"><li>Braze</li><li>Liquid</li><li>HTML</li><li>Dark mode</li></ul>
-                </figcaption>
-              </figure>
+                <!-- Ejemplo 2: juego in-app en vivo -->
+                <figure class="example">
+                  <div class="example__frame example__frame--live">
+                    <iframe
+                      id="gameFrame"
+                      src="ejemplos/cyber-globo.html?segmento=regular"
+                      loading="lazy"
+                      data-title-en="In-app game: pop the balloon"
+                      data-title-es="Juego in-app: explota el globo"
+                      title="Juego in-app: explota el globo"
+                    ></iframe>
+                  </div>
+                  <div
+                    class="example__controls"
+                    role="group"
+                    data-aria-en="Try the game"
+                    data-aria-es="Probar el juego"
+                  >
+                    <button type="button" class="chip-btn is-active" data-segment="regular">
+                      <span data-lang="en">Regular customer</span><span data-lang="es">Cliente regular</span>
+                    </button>
+                    <button type="button" class="chip-btn" data-segment="vip">
+                      <span data-lang="en">VIP customer</span><span data-lang="es">Cliente VIP</span>
+                    </button>
+                    <button type="button" class="chip-btn" data-segment="replay">
+                      <span data-lang="en">Play again</span><span data-lang="es">Jugar de nuevo</span>
+                    </button>
+                  </div>
+                  <figcaption>
+                    <strong data-lang="en">In-app game: pop the balloon</strong
+                    ><strong data-lang="es">Juego in-app: explota el globo</strong>
+                    <p data-lang="en">
+                      An in-app message for a Cyber sale: tap the balloon and win a random prize. VIP customers always
+                      win. The result is saved in Braze as a custom event.
+                    </p>
+                    <p data-lang="es">
+                      Un mensaje in-app para el Cyber: tocás el globo y ganás un premio al azar. Los clientes VIP
+                      siempre ganan. El resultado se guarda en Braze como evento.
+                    </p>
+                    <ul class="tags">
+                      <li>Braze in-app</li>
+                      <li>JavaScript</li>
+                      <li>Liquid</li>
+                    </ul>
+                  </figcaption>
+                </figure>
 
-              <!-- Ejemplo 2: juego in-app en vivo -->
-              <figure class="example">
-                <div class="example__frame example__frame--live">
-                  <iframe id="gameFrame" src="ejemplos/cyber-globo.html?segmento=regular" loading="lazy" data-title-en="In-app game: pop the balloon" data-title-es="Juego in-app: explota el globo" title="Juego in-app: explota el globo"></iframe>
-                </div>
-                <div class="example__controls" role="group" data-aria-en="Try the game" data-aria-es="Probar el juego">
-                  <button type="button" class="chip-btn is-active" data-segment="regular"><span data-lang="en">Regular customer</span><span data-lang="es">Cliente regular</span></button>
-                  <button type="button" class="chip-btn" data-segment="vip"><span data-lang="en">VIP customer</span><span data-lang="es">Cliente VIP</span></button>
-                  <button type="button" class="chip-btn" data-segment="replay"><span data-lang="en">Play again</span><span data-lang="es">Jugar de nuevo</span></button>
-                </div>
-                <figcaption>
-                  <strong data-lang="en">In-app game: pop the balloon</strong><strong data-lang="es">Juego in-app: explota el globo</strong>
-                  <p data-lang="en">An in-app message for a Cyber sale: tap the balloon and win a random prize. VIP customers always win. The result is saved in Braze as a custom event.</p><p data-lang="es">Un mensaje in-app para el Cyber: tocás el globo y ganás un premio al azar. Los clientes VIP siempre ganan. El resultado se guarda en Braze como evento.</p>
-                  <ul class="tags"><li>Braze in-app</li><li>JavaScript</li><li>Liquid</li></ul>
-                </figcaption>
-              </figure>
+                <!-- Ejemplo 3: email responsive compatible con Outlook -->
+                <figure class="example">
+                  <a
+                    class="example__frame"
+                    href="assets/img/ejemplos/email-responsive.jpg"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <img
+                      src="assets/img/ejemplos/email-responsive.jpg"
+                      width="800"
+                      height="1742"
+                      loading="lazy"
+                      alt=""
+                      data-alt-en="Responsive email template: header with button, hero image, two columns, background image section and footer"
+                      data-alt-es="Plantilla de email responsive: encabezado con botón, imagen principal, dos columnas, bloque con imagen de fondo y footer"
+                    />
+                  </a>
+                  <figcaption>
+                    <strong data-lang="en">Responsive email, Outlook-ready</strong
+                    ><strong data-lang="es">Email responsive, compatible con Outlook</strong>
+                    <p data-lang="en">
+                      A template built from a design: columns that stack on mobile, a bulletproof button and a
+                      background image that also works in Outlook (VML).
+                    </p>
+                    <p data-lang="es">
+                      Una plantilla maquetada a partir de un diseño: columnas que se apilan en celular, botón a prueba
+                      de Outlook e imagen de fondo que también funciona en Outlook (VML).
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>VML</li>
+                      <li>Outlook</li>
+                    </ul>
+                  </figcaption>
+                </figure>
 
-              <!-- Ejemplo 3: email responsive compatible con Outlook -->
-              <figure class="example">
-                <a class="example__frame" href="assets/img/ejemplos/email-responsive.jpg" target="_blank" rel="noopener">
-                  <img src="assets/img/ejemplos/email-responsive.jpg" width="800" height="1742" loading="lazy" alt="" data-alt-en="Responsive email template: header with button, hero image, two columns, background image section and footer" data-alt-es="Plantilla de email responsive: encabezado con botón, imagen principal, dos columnas, bloque con imagen de fondo y footer">
-                </a>
-                <figcaption>
-                  <strong data-lang="en">Responsive email, Outlook-ready</strong><strong data-lang="es">Email responsive, compatible con Outlook</strong>
-                  <p data-lang="en">A template built from a design: columns that stack on mobile, a bulletproof button and a background image that also works in Outlook (VML).</p><p data-lang="es">Una plantilla maquetada a partir de un diseño: columnas que se apilan en celular, botón a prueba de Outlook e imagen de fondo que también funciona en Outlook (VML).</p>
-                  <ul class="tags"><li>HTML</li><li>CSS</li><li>VML</li><li>Outlook</li></ul>
-                </figcaption>
-              </figure>
+                <!-- Ejemplo 4: email de evento con personalización -->
+                <figure class="example">
+                  <a class="example__frame" href="assets/img/ejemplos/email-evento.jpg" target="_blank" rel="noopener">
+                    <img
+                      src="assets/img/ejemplos/email-evento.jpg"
+                      width="800"
+                      height="1810"
+                      loading="lazy"
+                      alt=""
+                      data-alt-en="Event email: personalised greeting, one, two and three column blocks, a table with the event name and date, and footer"
+                      data-alt-es="Email de evento: saludo personalizado, bloques de una, dos y tres columnas, tabla con nombre y fecha del evento, y footer"
+                    />
+                  </a>
+                  <figcaption>
+                    <strong data-lang="en">Event email with personalisation</strong
+                    ><strong data-lang="es">Email de evento con personalización</strong>
+                    <p data-lang="en">
+                      The greeting, event name and date come from variables. One, two and three column blocks that stack
+                      on mobile.
+                    </p>
+                    <p data-lang="es">
+                      El saludo, el nombre del evento y la fecha salen de variables. Bloques de una, dos y tres columnas
+                      que se apilan en celular.
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li data-lang="en">Personalisation</li>
+                      <li data-lang="es">Personalización</li>
+                    </ul>
+                  </figcaption>
+                </figure>
 
-
-              <!-- Ejemplo 4: email de evento con personalización -->
-              <figure class="example">
-                <a class="example__frame" href="assets/img/ejemplos/email-evento.jpg" target="_blank" rel="noopener">
-                  <img src="assets/img/ejemplos/email-evento.jpg" width="800" height="1810" loading="lazy" alt="" data-alt-en="Event email: personalised greeting, one, two and three column blocks, a table with the event name and date, and footer" data-alt-es="Email de evento: saludo personalizado, bloques de una, dos y tres columnas, tabla con nombre y fecha del evento, y footer">
-                </a>
-                <figcaption>
-                  <strong data-lang="en">Event email with personalisation</strong><strong data-lang="es">Email de evento con personalización</strong>
-                  <p data-lang="en">The greeting, event name and date come from variables. One, two and three column blocks that stack on mobile.</p><p data-lang="es">El saludo, el nombre del evento y la fecha salen de variables. Bloques de una, dos y tres columnas que se apilan en celular.</p>
-                  <ul class="tags"><li>HTML</li><li>CSS</li><li data-lang="en">Personalisation</li><li data-lang="es">Personalización</li></ul>
-                </figcaption>
-              </figure>
-
-              <!-- Ejemplo 5: newsletter compatible con Outlook -->
-              <figure class="example">
-                <a class="example__frame" href="assets/img/ejemplos/email-newsletter.jpg" target="_blank" rel="noopener">
-                  <img src="assets/img/ejemplos/email-newsletter.jpg" width="800" height="1545" loading="lazy" alt="" data-alt-en="Newsletter template: hero image, text, image and text in two columns, background image section and footer with social icons" data-alt-es="Plantilla de newsletter: imagen principal, texto, imagen y texto en dos columnas, bloque con imagen de fondo y footer con redes">
-                </a>
-                <figcaption>
-                  <strong data-lang="en">Newsletter, Outlook-ready</strong><strong data-lang="es">Newsletter, compatible con Outlook</strong>
-                  <p data-lang="en">Image and text in two columns, a background image that also works in Outlook (VML) and a footer with social links.</p><p data-lang="es">Imagen y texto en dos columnas, imagen de fondo que también funciona en Outlook (VML) y footer con redes.</p>
-                  <ul class="tags"><li>HTML</li><li>CSS</li><li>VML</li><li>Outlook</li></ul>
-                </figcaption>
-              </figure>
-
-            </div>
-          </details>
-        </article>
-
-        <!-- ===================== CASO 2 ===================== -->
-        <article class="case" id="modules">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 02</span><span class="eyebrow" data-lang="es">Caso 02</span>
-            <h2 data-lang="en">Reusable modules for emails and landing pages</h2><h2 data-lang="es">Módulos reutilizables para emails y landing pages</h2>
-          </div>
-
-          <dl class="case__meta reveal">
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd>Senior Implementation Developer</dd></div>
-            <div><dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt><dd>SaaS</dd></div>
-            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>HTML · CSS · Jira · Confluence</dd></div>
-          </dl>
-
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Context</h3><h3 data-lang="es">Contexto</h3>
-              <p data-lang="en">Clients of an email platform needed their brand turned into building blocks, so marketing could build emails and landings without code.</p><p data-lang="es">Los clientes de una plataforma de emails necesitaban su marca convertida en bloques, para que marketing armara emails y landings sin código.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">How the process worked</h3><h3 data-lang="es">Cómo era el proceso</h3>
-              <ul><li data-lang="en">Analysis of the client's designs and brand guidelines.</li><li data-lang="es">Análisis de los diseños y la guía de marca del cliente.</li><li data-lang="en">Definition of the modules and their options.</li><li data-lang="es">Definición de los módulos y sus variantes.</li><li data-lang="en">HTML and CSS development, responsive by default.</li><li data-lang="es">Desarrollo en HTML y CSS, responsive desde el inicio.</li><li data-lang="en">QA across email clients and devices.</li><li data-lang="es">QA en clientes de correo y dispositivos.</li><li data-lang="en">Handoff and follow-up with support and product teams.</li><li data-lang="es">Entrega y seguimiento con soporte y producto.</li></ul>
-            </div>
-          </div>
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Result</h3><h3 data-lang="es">Resultado</h3>
-              <p data-lang="en">Clients no longer needed a dedicated email person: marketing built emails on their own, and faster.</p><p data-lang="es">Los clientes ya no necesitaban una persona dedicada a email: marketing armaba los emails solo y más rápido.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- ===================== CASO 3: ESTA WEB ===================== -->
-        <article class="case" id="this-site">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 03</span><span class="eyebrow" data-lang="es">Caso 03</span>
-            <h2 data-lang="en">This website, as a product</h2><h2 data-lang="es">Esta web, como producto</h2>
-          </div>
-          <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En desarrollo</span>
-
-          <dl class="case__meta reveal">
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Product owner, design and development</span><span data-lang="es">Product owner, diseño y desarrollo</span></dd></div>
-            <div><dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt><dd><span data-lang="en">Personal portfolio</span><span data-lang="es">Portfolio personal</span></dd></div>
-            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>HTML · CSS · JavaScript · Claude (IA) · GitHub</dd></div>
-          </dl>
-
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Discovery</h3><h3 data-lang="es">Discovery</h3>
-              <p data-lang="en">One place for what I do and what interests me, for job applications and freelance clients.</p><p data-lang="es">Un lugar que reúna lo que hago y lo que me interesa, para postularme y para clientes freelance.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">Key decisions</h3><h3 data-lang="es">Decisiones clave</h3>
-              <ul><li data-lang="en">Built from scratch, without Wix or Google Sites, to get back into HTML and CSS.</li><li data-lang="es">Desde cero, sin Wix ni Google Sites, para retomar HTML y CSS.</li><li data-lang="en">AI as a tool to move faster; the decisions are mine.</li><li data-lang="es">IA como herramienta para avanzar más rápido; las decisiones son mías.</li><li data-lang="en">Colors that feel like me and keep the focus on the text.</li><li data-lang="es">Colores que me identifican y dejan el foco en el texto.</li><li data-lang="en">Bilingual and in my own voice.</li><li data-lang="es">Bilingüe y con mi propia voz.</li></ul>
-            </div>
-          </div>
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">MVP and next steps</h3><h3 data-lang="es">MVP y próximos pasos</h3>
-              <p data-lang="en">First version live. It grows in stages, guided by a backlog of user stories: <a href="#docs">see some of its user stories in case 04</a>.</p><p data-lang="es">Primera versión publicada. Crece por etapas, guiada por un backlog de historias de usuario: <a href="#docs">mirá algunas de sus historias en el caso 04</a>.</p>
-            </div>
-          </div>
-
-        </article>
-
-        <!-- ===================== CASO 4 ===================== -->
-        <article class="case" id="docs">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 04</span><span class="eyebrow" data-lang="es">Caso 04</span>
-            <h2 data-lang="en">Process documentation and product tickets</h2><h2 data-lang="es">Documentación de procesos y tickets de producto</h2>
-          </div>
-          <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En construcción</span>
-          <!-- Historias de ejemplo, copiadas de Jira (SCRUM-54). Son ejemplos: no muestran el estado actual del tablero. -->
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">How I write user stories</h3><h3 data-lang="es">Cómo escribo historias de usuario</h3>
-              <p data-lang="en">I manage this website like a product, with user stories in Jira organised in sprints. Here are three real stories from its backlog. More about the website in <a href="#this-site">case 03</a>.</p><p data-lang="es">Gestiono esta web como un producto, con historias de usuario en Jira organizadas en sprints. Estas son tres historias reales de su backlog. Más sobre la web en el <a href="#this-site">caso 03</a>.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">How I prioritise</h3><h3 data-lang="es">Cómo priorizo</h3>
-              <p data-lang="en">First, a website that works and a clear profile. Then, evidence of real work. Last, what improves the experience but does not change the message.</p><p data-lang="es">Primero, un sitio que funcione y un perfil claro. Luego, evidencia de trabajo real. Al final, lo que mejora la experiencia pero no cambia el mensaje.</p>
-            </div>
-          </div>
-
-          <div class="backlog reveal">
-            <div class="bl-list">
-              <details class="bl-item" open>
-                <summary><span class="bl-key">SCRUM-31</span><span class="bl-title"><span data-lang="en">New home page copy</span><span data-lang="es">Textos nuevos del inicio</span></span><span class="bl-tags"><span class="bl-pr"><span aria-hidden="true">↑</span> <span data-lang="en">High</span><span data-lang="es">Alta</span></span></span></summary>
-                <div class="bl-body">
-                  <p class="bl-small"><span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span></p>
-                  <p><span data-lang="en">As a visitor, I want to understand from the home page what this portfolio offers and how it can help me, so I can decide whether to keep reading.</span><span data-lang="es">Como visitante, quiero entender desde el inicio qué ofrece este portfolio y en qué me puede ayudar, para decidir si sigo leyendo.</span></p>
-                  <p class="bl-small"><span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span></p>
-                  <ul data-lang="en"><li>Hero, intro, services, contact and footer have the new copy.</li><li>All texts are in English and Spanish.</li></ul><ul data-lang="es"><li>Hero, intro, servicios, contacto y footer con los textos nuevos.</li><li>Todos los textos en español e inglés.</li></ul>
-                  <p class="bl-why"><strong><span data-lang="en">Why this priority:</span><span data-lang="es">Por qué esta prioridad:</span></strong> <span data-lang="en">The home page is the first thing people see, and having it in two languages makes the website visible to more people.</span><span data-lang="es">El inicio es lo primero que se ve, y tenerlo en dos idiomas hace que la página llegue a más gente.</span></p>
-                </div>
-              </details>
-              <details class="bl-item">
-                <summary><span class="bl-key">SCRUM-28</span><span class="bl-title"><span data-lang="en">Colour palette with its own identity</span><span data-lang="es">Paleta de colores con identidad propia</span></span><span class="bl-tags"><span class="bl-pr"><span aria-hidden="true">=</span> <span data-lang="en">Medium</span><span data-lang="es">Media</span></span></span></summary>
-                <div class="bl-body">
-                  <p class="bl-small"><span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span></p>
-                  <p><span data-lang="en">As a visitor, I want to see a website with a well-crafted visual identity, so I can remember this portfolio among other profiles.</span><span data-lang="es">Como visitante, quiero ver un sitio con una identidad visual cuidada, para recordar este portfolio entre otros perfiles.</span></p>
-                  <p class="bl-small"><span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span></p>
-                  <ul data-lang="en"><li>Light mode with a white background and neutral greys, no beige or browns.</li><li>Burgundy as the accent colour on buttons, tags and highlights.</li><li>Neutral dark mode, set automatically by the device.</li></ul><ul data-lang="es"><li>Modo claro con fondo blanco y grises neutros, sin beige ni marrones.</li><li>Borravino como color de acento en botones, etiquetas y destacados.</li><li>Modo oscuro neutro, automático según el dispositivo.</li></ul>
-                  <p class="bl-why"><strong><span data-lang="en">Why this priority:</span><span data-lang="es">Por qué esta prioridad:</span></strong> <span data-lang="en">It was needed before sharing the website, but it did not block the content.</span><span data-lang="es">Hacía falta antes de difundir el sitio, pero no bloqueaba el contenido.</span></p>
-                </div>
-              </details>
-              <details class="bl-item">
-                <summary><span class="bl-key">SCRUM-30</span><span class="bl-title"><span data-lang="en">New navigation and style</span><span data-lang="es">Navegación y estilo nuevos</span></span><span class="bl-tags"><span class="bl-pr"><span aria-hidden="true">=</span> <span data-lang="en">Medium</span><span data-lang="es">Media</span></span></span></summary>
-                <div class="bl-body">
-                  <p class="bl-small"><span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span></p>
-                  <p><span data-lang="en">As a visitor, I want to move around the website without looking for the menu, so I can quickly find what I need.</span><span data-lang="es">Como visitante, quiero moverme por el sitio sin buscar el menú, para encontrar rápido lo que necesito.</span></p>
-                  <p class="bl-small"><span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span></p>
-                  <ul data-lang="en"><li>On desktop, the menu is horizontal and stays at the top when scrolling.</li><li>On mobile, the menu is a hamburger that opens full screen.</li><li>Contact looks like a button in the menu.</li></ul><ul data-lang="es"><li>En desktop, el menú es horizontal y queda fijo arriba al hacer scroll.</li><li>En celular, el menú es hamburguesa y se abre a pantalla completa.</li><li>Contacto se ve como botón en el menú.</li></ul>
-                  <p class="bl-why"><strong><span data-lang="en">Why this priority:</span><span data-lang="es">Por qué esta prioridad:</span></strong> <span data-lang="en">It improves reading and navigation across the website.</span><span data-lang="es">Mejora la lectura y la navegación en todo el sitio.</span></p>
-                </div>
-              </details>
-            </div>
-
-            <details class="bl-item bl-dod">
-              <summary><span class="bl-title"><span data-lang="en">Definition of Done</span><span data-lang="es">Definición de Hecho</span></span></summary>
-              <div class="bl-body">
-                <ul data-lang="en"><li>Meets all its acceptance criteria.</li><li>Texts in English and Spanish, reviewed by me.</li><li>Tested on mobile and desktop, in light and dark mode.</li><li>Published and looking good on camloureiro.github.io.</li><li>The Jira ticket is Done and linked to its pull request.</li></ul>
-                <ul data-lang="es"><li>Cumple todos sus criterios de aceptación.</li><li>Textos en español e inglés, revisados por mí.</li><li>Probada en celular y desktop, en modo claro y oscuro.</li><li>Publicada y se ve bien en camloureiro.github.io.</li><li>El ticket de Jira está en Finalizada y vinculado a su pull request.</li></ul>
+                <!-- Ejemplo 5: newsletter compatible con Outlook -->
+                <figure class="example">
+                  <a
+                    class="example__frame"
+                    href="assets/img/ejemplos/email-newsletter.jpg"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <img
+                      src="assets/img/ejemplos/email-newsletter.jpg"
+                      width="800"
+                      height="1545"
+                      loading="lazy"
+                      alt=""
+                      data-alt-en="Newsletter template: hero image, text, image and text in two columns, background image section and footer with social icons"
+                      data-alt-es="Plantilla de newsletter: imagen principal, texto, imagen y texto en dos columnas, bloque con imagen de fondo y footer con redes"
+                    />
+                  </a>
+                  <figcaption>
+                    <strong data-lang="en">Newsletter, Outlook-ready</strong
+                    ><strong data-lang="es">Newsletter, compatible con Outlook</strong>
+                    <p data-lang="en">
+                      Image and text in two columns, a background image that also works in Outlook (VML) and a footer
+                      with social links.
+                    </p>
+                    <p data-lang="es">
+                      Imagen y texto en dos columnas, imagen de fondo que también funciona en Outlook (VML) y footer con
+                      redes.
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>VML</li>
+                      <li>Outlook</li>
+                    </ul>
+                  </figcaption>
+                </figure>
               </div>
             </details>
-          </div>
+          </article>
 
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Coming next</h3><h3 data-lang="es">Lo que viene</h3>
-              <ul><li data-lang="en">Process maps and step-by-step guides.</li><li data-lang="es">Mapas de procesos y guías paso a paso.</li><li data-lang="en">QA checklists and onboarding material.</li><li data-lang="es">Checklists de QA y material de onboarding.</li></ul>
+          <!-- ===================== CASO 2 ===================== -->
+          <article class="case" id="modules">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 02</span><span class="eyebrow" data-lang="es">Caso 02</span>
+              <h2 data-lang="en">Reusable modules for emails and landing pages</h2>
+              <h2 data-lang="es">Módulos reutilizables para emails y landing pages</h2>
             </div>
-          </div>
-        </article>
 
-        <!-- ===================== CASO 5: DE LEAD A CLIENTE ===================== -->
-        <!-- Ejemplo real para una fintech (SCRUM-57). No se muestra el nombre de la empresa.
-             El flujo se cuenta por etapas y el diagrama completo va en un desplegable. -->
-        <article class="case" id="lead-to-loan">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 05</span><span class="eyebrow" data-lang="es">Caso 05</span>
-            <h2 data-lang="en">From lead to customer: a lifecycle program</h2><h2 data-lang="es">De lead a cliente: un programa de ciclo de vida</h2>
-          </div>
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>Senior Implementation Developer</dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt>
+                <dd>SaaS</dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>HTML · CSS · Jira · Confluence</dd>
+              </div>
+            </dl>
 
-          <dl class="case__meta reveal">
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd>Email Developer / Marketing Analyst</dd></div>
-            <div><dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt><dd><span data-lang="en">Fintech · Online loans</span><span data-lang="es">Fintech · Préstamos online</span></dd></div>
-            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>Salesforce Marketing Cloud · Journey Builder</dd></div>
-          </dl>
-
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Context</h3><h3 data-lang="es">Contexto</h3>
-              <p data-lang="en">Real example for an online lending fintech (2021–2022). Communications were sent by hand and were often delayed because of database issues, so the company decided to move to Salesforce Marketing Cloud. From the marketing team, I coordinated the migration and designed this program in Journey Builder.</p><p data-lang="es">Ejemplo real para una fintech de préstamos online (2021–2022). Las comunicaciones se mandaban a mano y se atrasaban por problemas con las bases de datos, así que se decidió migrar a Salesforce Marketing Cloud. Desde el equipo de marketing coordiné la migración y diseñé este programa en Journey Builder.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">My role</h3><h3 data-lang="es">Mi rol</h3>
-              <p data-lang="en">I defined the communications, frequency and segments, and coordinated the work with BI, design, communications, legal, compliance, collections and sales.</p><p data-lang="es">Definí las comunicaciones, la frecuencia y los segmentos, y coordiné el trabajo con BI, diseño, comunicación, legales, compliance, cobranzas y ventas.</p>
-            </div>
-          </div>
-
-          <div class="reveal">
-            <h3 class="stages__title" data-lang="en">The program, step by step</h3><h3 class="stages__title" data-lang="es">El programa, paso a paso</h3>
-            <ol class="stages">
-              <li class="stage">
-                <span class="stage__num" aria-hidden="true">1</span>
-                <div class="stage__text">
-                  <h4 data-lang="en">Entry and confirmation</h4><h4 data-lang="es">Entrada y confirmación</h4>
-                  <div class="stage__what" data-lang="en"><p>A new lead arrives from social media, ads or the website. Existing customers (checked by ID number) don't enter. Everyone else gets an email to confirm their details and choose how we contact them: email, email and SMS, or only a call from the sales team. If they don't confirm, they get a reminder after 24 hours.</p></div><div class="stage__what" data-lang="es"><p>Llega un lead nuevo desde redes, anuncios o la web. Si ya era cliente (lo verificábamos con el DNI), no entra. Al resto le llega un email para confirmar sus datos y elegir cómo quiere que lo contactemos: por email, por email y SMS, o solo por llamada del equipo de ventas. Si no confirma, a las 24 h recibe un recordatorio.</p></div>
-                  <p class="stage__why" data-lang="en"><strong>Why:</strong> without confirmation we couldn't contact them, and letting them choose the channel meant we reached them where they wanted.</p><p class="stage__why" data-lang="es"><strong>Por qué:</strong> sin confirmación no podíamos contactarlo, y que eligiera el canal nos aseguraba hablarle por donde quería.</p>
-                </div>
-              </li>
-              <li class="stage">
-                <span class="stage__num" aria-hidden="true">2</span>
-                <div class="stage__text">
-                  <h4 data-lang="en">Welcome</h4><h4 data-lang="es">Bienvenida</h4>
-                  <div class="stage__what" data-lang="en"><p>After confirming, they get a welcome email. We wait 2 days before sending the offer.</p></div><div class="stage__what" data-lang="es"><p>Después de confirmar, recibe un email de bienvenida. Esperamos 2 días antes de mandar la oferta.</p></div>
-                  <p class="stage__why" data-lang="en"><strong>Why:</strong> to avoid overwhelming people and to have time to build an offer based on their credit history.</p><p class="stage__why" data-lang="es"><strong>Por qué:</strong> para no saturar a la persona y tener tiempo de armar una oferta según su historial crediticio.</p>
-                </div>
-              </li>
-              <li class="stage">
-                <span class="stage__num" aria-hidden="true">3</span>
-                <div class="stage__text">
-                  <h4 data-lang="en">Offer based on engagement</h4><h4 data-lang="es">Oferta según cómo responde</h4>
-                  <div class="stage__what" data-lang="en"><p>A personalized loan offer arrives, valid for 7 days. After 3 days:</p><ul><li>if they applied, they leave the journey;</li><li>if they opened the email but didn't apply, they get a better offer;</li><li>if they didn't open it, we resend the same email with a new subject line.</li></ul></div><div class="stage__what" data-lang="es"><p>Llega una oferta de préstamo personalizada, válida por 7 días. A los 3 días:</p><ul><li>si pidió el préstamo, sale del journey;</li><li>si abrió el email pero no lo pidió, recibe una oferta mejor;</li><li>si no lo abrió, le reenviamos el mismo email con otro asunto.</li></ul></div>
-                  <p class="stage__why" data-lang="en"><strong>Why:</strong> opening without applying meant the offer needed to improve. Not opening meant the subject line didn't work, so they never saw the offer.</p><p class="stage__why" data-lang="es"><strong>Por qué:</strong> si abrió y no pidió, había que mejorar la oferta. Si no abrió, el asunto no alcanzó y la persona ni siquiera conocía la oferta.</p>
-                </div>
-              </li>
-              <li class="stage">
-                <span class="stage__num" aria-hidden="true">4</span>
-                <div class="stage__text">
-                  <h4 data-lang="en">Last reminder and re-engagement</h4><h4 data-lang="es">Último aviso y re-engagement</h4>
-                  <div class="stage__what" data-lang="en"><p>All offers expired on the same day. On day 6, one day before the expiry date, we send one single “offer ends soon” reminder. People who still don't apply move to general communications, and after 2 months we check whether they can re-enter.</p></div><div class="stage__what" data-lang="es"><p>Todas las ofertas vencían el mismo día. El día 6, uno antes del vencimiento, se manda un único recordatorio de que la oferta está por terminar. Quien sigue sin pedir el préstamo pasa a las comunicaciones generales, y a los 2 meses evaluamos si vuelve a entrar.</p></div>
-                  <p class="stage__why" data-lang="en"><strong>Why:</strong> the legal team decided on one reminder only, for regulatory reasons and to protect the brand's reputation.</p><p class="stage__why" data-lang="es"><strong>Por qué:</strong> legales decidió un solo recordatorio, por regulación y para cuidar la reputación de la marca.</p>
-                </div>
-              </li>
-              <li class="stage">
-                <span class="stage__num" aria-hidden="true">5</span>
-                <div class="stage__text">
-                  <h4 data-lang="en">Payment reminders</h4><h4 data-lang="es">Recordatorios de pago</h4>
-                  <div class="stage__what" data-lang="en"><p>With an active loan, every month they get an email 10 days before the due date. If they still haven't paid, they get an SMS 2 days before. From the day after the due date, the collections team calls them.</p></div><div class="stage__what" data-lang="es"><p>Con el préstamo activo, todos los meses llega un email 10 días antes del vencimiento. Si todavía no pagó, recibe un SMS 2 días antes. Desde el día siguiente al vencimiento, llama el equipo de cobranzas.</p></div>
-                  <p class="stage__why" data-lang="en"><strong>Why:</strong> SMS was more expensive, so we only used it to back up payments that were about to be missed.</p><p class="stage__why" data-lang="es"><strong>Por qué:</strong> el SMS era más caro, así que lo usábamos solo para reforzar los pagos que estaban por no cumplirse.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Diagrama completo: SVG con los colores del sitio (claro y oscuro) y textos en los dos idiomas.
-               En celular se recorre con scroll horizontal. Se genera con un script; si cambia el flujo, regenerarlo. -->
-          <details class="examples reveal">
-            <summary class="examples__toggle"><span data-lang="en">View the full flow</span><span data-lang="es">Ver el flujo completo</span></summary>
-            <div class="lf-wrap">
-              <svg class="lf" viewBox="0 0 840 2106" width="840" height="2106" role="img" aria-label="Lead-to-customer lifecycle program" data-aria-en="Lead-to-customer lifecycle program in five stages: entry and confirmation, welcome, offer based on engagement, last reminder and re-engagement, payment reminders" data-aria-es="Programa de ciclo de vida de lead a cliente en cinco etapas: entrada y confirmación, bienvenida, oferta según cómo responde, último aviso y re-engagement, recordatorios de pago"><defs><marker id="lf-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="lf-headshape"/></marker></defs><rect class="lf-band lf-band--alt" x="0" y="0" width="840" height="448"/><text x="20" y="30" class="lf-stage">1</text><text x="44" y="30" class="lf-stagename" text-anchor="start" data-lang="es">Entrada y confirmación</text><text x="44" y="30" class="lf-stagename" text-anchor="start" data-lang="en">Entry and confirmation</text><rect class="lf-band" x="0" y="448" width="840" height="172"/><text x="20" y="478" class="lf-stage">2</text><text x="44" y="478" class="lf-stagename" text-anchor="start" data-lang="es">Bienvenida</text><text x="44" y="478" class="lf-stagename" text-anchor="start" data-lang="en">Welcome</text><rect class="lf-band lf-band--alt" x="0" y="620" width="840" height="432"/><text x="20" y="650" class="lf-stage">3</text><text x="44" y="650" class="lf-stagename" text-anchor="start" data-lang="es">Oferta según cómo responde</text><text x="44" y="650" class="lf-stagename" text-anchor="start" data-lang="en">Offer based on engagement</text><rect class="lf-band" x="0" y="1052" width="840" height="254"/><text x="20" y="1082" class="lf-stage">4</text><text x="44" y="1082" class="lf-stagename" text-anchor="start" data-lang="es">Último aviso y re-engagement</text><text x="44" y="1082" class="lf-stagename" text-anchor="start" data-lang="en">Reminder &amp; re-engagement</text><rect class="lf-band lf-band--alt" x="0" y="1306" width="840" height="680"/><text x="20" y="1336" class="lf-stage">5</text><text x="44" y="1336" class="lf-stagename" text-anchor="start" data-lang="es">Recordatorios de pago</text><text x="44" y="1336" class="lf-stagename" text-anchor="start" data-lang="en">Payment reminders</text><g class="lf-node lf-start"><rect x="285.0" y="24" width="230" height="52" rx="26.0"/><text x="400" y="47.0" class="lf-title" data-lang="es">Lead nuevo</text><text x="400" y="47.0" class="lf-title" data-lang="en">New lead</text><text x="400" y="62.0" class="lf-sub" data-lang="es">Redes, anuncios o web</text><text x="400" y="62.0" class="lf-sub" data-lang="en">Social, ads or website</text></g><g class="lf-node lf-decision"><polygon points="301.0,106 499.0,106 515.0,134.0 499.0,162 301.0,162 285.0,134.0"/><text x="400" y="131.0" class="lf-title" data-lang="es">¿Ya es cliente?</text><text x="400" y="131.0" class="lf-title" data-lang="en">Already a customer?</text><text x="400" y="146.0" class="lf-sub" data-lang="es">Se verifica con el DNI</text><text x="400" y="146.0" class="lf-sub" data-lang="en">Checked by ID number</text></g><g class="lf-node lf-exit"><rect x="590.0" y="108.0" width="230" height="52" rx="26.0"/><text x="705" y="131.0" class="lf-title" data-lang="es">No entra</text><text x="705" y="131.0" class="lf-title" data-lang="en">Doesn&#x27;t enter</text><text x="705" y="146.0" class="lf-sub" data-lang="es">al journey</text><text x="705" y="146.0" class="lf-sub" data-lang="en">the journey</text></g><g class="lf-node lf-email"><rect x="285.0" y="192" width="230" height="62" rx="6"/><text x="400" y="209.5" class="lf-tag">EMAIL</text><text x="400" y="226.5" class="lf-title" data-lang="es">Confirmar datos y canal</text><text x="400" y="226.5" class="lf-title" data-lang="en">Confirm details and channel</text><text x="400" y="241.5" class="lf-sub" data-lang="es">Recordatorio a las 24 h</text><text x="400" y="241.5" class="lf-sub" data-lang="en">Reminder after 24 h</text></g><g class="lf-node lf-decision"><polygon points="301.0,284 499.0,284 515.0,312.0 499.0,340 301.0,340 285.0,312.0"/><text x="400" y="316.5" class="lf-title" data-lang="es">¿Confirmó?</text><text x="400" y="316.5" class="lf-title" data-lang="en">Confirmed?</text></g><g class="lf-node lf-exit"><rect x="590.0" y="286.0" width="230" height="52" rx="26.0"/><text x="705" y="309.0" class="lf-title" data-lang="es">Sale</text><text x="705" y="309.0" class="lf-title" data-lang="en">Leaves</text><text x="705" y="324.0" class="lf-sub" data-lang="es">No se lo puede contactar</text><text x="705" y="324.0" class="lf-sub" data-lang="en">Can&#x27;t be contacted</text></g><g class="lf-node lf-decision"><polygon points="301.0,370 499.0,370 515.0,398.0 499.0,426 301.0,426 285.0,398.0"/><text x="400" y="402.5" class="lf-title" data-lang="es">¿Qué canal eligió?</text><text x="400" y="402.5" class="lf-title" data-lang="en">Which channel?</text></g><g class="lf-node lf-handoff"><rect x="590.0" y="367.0" width="230" height="62" rx="6"/><text x="705" y="384.5" class="lf-tag" data-lang="es">EQUIPO</text><text x="705" y="384.5" class="lf-tag" data-lang="en">TEAM</text><text x="705" y="401.5" class="lf-title" data-lang="es">Pasa a ventas</text><text x="705" y="401.5" class="lf-title" data-lang="en">Goes to sales</text><text x="705" y="416.5" class="lf-sub" data-lang="es">Contacto por llamada</text><text x="705" y="416.5" class="lf-sub" data-lang="en">Contact by phone call</text></g><path class="lf-arrow" d="M400,76 V104" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M515.0,134.0 H588.0" marker-end="url(#lf-head)"/><text x="523.0" y="127.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text><text x="523.0" y="127.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text><path class="lf-arrow" d="M400,162 V190" marker-end="url(#lf-head)"/><text x="408" y="181" class="lf-label" text-anchor="start">No</text><path class="lf-arrow" d="M400,254 V282" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M515.0,312.0 H588.0" marker-end="url(#lf-head)"/><text x="523.0" y="305.0" class="lf-label" text-anchor="start">No</text><path class="lf-arrow" d="M400,340 V368" marker-end="url(#lf-head)"/><text x="408" y="359" class="lf-label" text-anchor="start" data-lang="es">Sí</text><text x="408" y="359" class="lf-label" text-anchor="start" data-lang="en">Yes</text><path class="lf-arrow" d="M515.0,398.0 H588.0" marker-end="url(#lf-head)"/><text x="523.0" y="391.0" class="lf-label" text-anchor="start" data-lang="es">Llamada</text><text x="523.0" y="391.0" class="lf-label" text-anchor="start" data-lang="en">Phone call</text><g class="lf-node lf-email"><rect x="285.0" y="466" width="230" height="62" rx="6"/><text x="400" y="491.0" class="lf-tag">EMAIL</text><text x="400" y="508.0" class="lf-title" data-lang="es">Bienvenida</text><text x="400" y="508.0" class="lf-title" data-lang="en">Welcome</text></g><g class="lf-node lf-wait"><rect x="285.0" y="558" width="230" height="40" rx="6"/><text x="400" y="582.5" class="lf-title" data-lang="es">Espera 2 días</text><text x="400" y="582.5" class="lf-title" data-lang="en">Wait 2 days</text></g><path class="lf-arrow" d="M400,426 V464" marker-end="url(#lf-head)"/><text x="408" y="445" class="lf-label" text-anchor="start" data-lang="es">Email o email + SMS</text><text x="408" y="445" class="lf-label" text-anchor="start" data-lang="en">Email or email + SMS</text><path class="lf-arrow" d="M400,528 V556" marker-end="url(#lf-head)"/><g class="lf-node lf-email"><rect x="285.0" y="638" width="230" height="62" rx="6"/><text x="400" y="655.5" class="lf-tag">EMAIL</text><text x="400" y="672.5" class="lf-title" data-lang="es">Oferta de préstamo</text><text x="400" y="672.5" class="lf-title" data-lang="en">Loan offer</text><text x="400" y="687.5" class="lf-sub" data-lang="es">Válida por 7 días</text><text x="400" y="687.5" class="lf-sub" data-lang="en">Valid for 7 days</text></g><g class="lf-node lf-wait"><rect x="285.0" y="730" width="230" height="40" rx="6"/><text x="400" y="754.5" class="lf-title" data-lang="es">Espera 3 días</text><text x="400" y="754.5" class="lf-title" data-lang="en">Wait 3 days</text></g><g class="lf-node lf-decision"><polygon points="301.0,800 499.0,800 515.0,828.0 499.0,856 301.0,856 285.0,828.0"/><text x="400" y="832.5" class="lf-title" data-lang="es">¿Qué hizo?</text><text x="400" y="832.5" class="lf-title" data-lang="en">What did they do?</text></g><g class="lf-node lf-goal"><rect x="590.0" y="802.0" width="230" height="52" rx="26.0"/><text x="705" y="825.0" class="lf-title" data-lang="es">Pidió el préstamo</text><text x="705" y="825.0" class="lf-title" data-lang="en">Applied for the loan</text><text x="705" y="840.0" class="lf-sub" data-lang="es">Sale y pasa al paso 5</text><text x="705" y="840.0" class="lf-sub" data-lang="en">Leaves, goes to step 5</text></g><g class="lf-node lf-email"><rect x="285.0" y="898" width="230" height="62" rx="6"/><text x="400" y="923.0" class="lf-tag">EMAIL</text><text x="400" y="940.0" class="lf-title" data-lang="es">Oferta mejor</text><text x="400" y="940.0" class="lf-title" data-lang="en">Better offer</text></g><g class="lf-node lf-email"><rect x="70.0" y="898" width="180" height="62" rx="6"/><text x="160" y="915.5" class="lf-tag">EMAIL</text><text x="160" y="932.5" class="lf-title" data-lang="es">Misma oferta</text><text x="160" y="932.5" class="lf-title" data-lang="en">Same offer</text><text x="160" y="947.5" class="lf-sub" data-lang="es">Otro asunto</text><text x="160" y="947.5" class="lf-sub" data-lang="en">New subject line</text></g><g class="lf-node lf-wait"><rect x="285.0" y="990" width="230" height="40" rx="6"/><text x="400" y="1014.5" class="lf-title" data-lang="es">Espera 3 días</text><text x="400" y="1014.5" class="lf-title" data-lang="en">Wait 3 days</text></g><path class="lf-arrow" d="M400,598 V636" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,700 V728" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,770 V798" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M515.0,828.0 H588.0" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,856 V896" marker-end="url(#lf-head)"/><text x="408" y="875" class="lf-label" text-anchor="start" data-lang="es">Abrió y no pidió</text><text x="408" y="875" class="lf-label" text-anchor="start" data-lang="en">Opened, didn&#x27;t apply</text><path class="lf-arrow" d="M285.0,828.0 H160 V896" marker-end="url(#lf-head)"/><text x="277.0" y="821.0" class="lf-label" text-anchor="end" data-lang="es">No abrió</text><text x="277.0" y="821.0" class="lf-label" text-anchor="end" data-lang="en">Didn&#x27;t open</text><path class="lf-arrow" d="M400,960 V988" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M160,960 V1010.0 H283.0" marker-end="url(#lf-head)"/><rect class="lf-goalnote" x="590.0" y="892" width="230" height="118" rx="6"/><text x="604.0" y="916" class="lf-notehead" data-lang="es">Objetivo del journey:</text><text x="604.0" y="916" class="lf-notehead" data-lang="en">Journey goal:</text><text x="604.0" y="935" class="lf-note" data-lang="es">si pide el préstamo en</text><text x="604.0" y="935" class="lf-note" data-lang="en">if they apply for the loan</text><text x="604.0" y="954" class="lf-note" data-lang="es">cualquier momento, sale</text><text x="604.0" y="954" class="lf-note" data-lang="en">at any point, they leave</text><text x="604.0" y="973" class="lf-note" data-lang="es">y pasa a los recordatorios</text><text x="604.0" y="973" class="lf-note" data-lang="en">and move to the payment</text><text x="604.0" y="992" class="lf-note" data-lang="es">de pago (paso 5).</text><text x="604.0" y="992" class="lf-note" data-lang="en">reminders (step 5).</text><g class="lf-node lf-email"><rect x="285.0" y="1070" width="230" height="62" rx="6"/><text x="400" y="1087.5" class="lf-tag">EMAIL</text><text x="400" y="1104.5" class="lf-title" data-lang="es">La oferta termina pronto</text><text x="400" y="1104.5" class="lf-title" data-lang="en">Offer ends soon</text><text x="400" y="1119.5" class="lf-sub" data-lang="es">Una sola vez, el día 6</text><text x="400" y="1119.5" class="lf-sub" data-lang="en">Only once, on day 6</text></g><g class="lf-node lf-wait"><rect x="285.0" y="1162" width="230" height="40" rx="6"/><text x="400" y="1186.5" class="lf-title" data-lang="es">Espera 3 días</text><text x="400" y="1186.5" class="lf-title" data-lang="en">Wait 3 days</text></g><g class="lf-node lf-exit"><rect x="285.0" y="1232" width="230" height="52" rx="26.0"/><text x="400" y="1255.0" class="lf-title" data-lang="es">Comunicaciones generales</text><text x="400" y="1255.0" class="lf-title" data-lang="en">General communications</text><text x="400" y="1270.0" class="lf-sub" data-lang="es">Se reevalúa a los 2 meses</text><text x="400" y="1270.0" class="lf-sub" data-lang="en">Reviewed again after 2 months</text></g><path class="lf-arrow" d="M400,1030 V1068" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,1132 V1160" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,1202 V1230" marker-end="url(#lf-head)"/><text x="408" y="1221" class="lf-label" text-anchor="start" data-lang="es">No pidió</text><text x="408" y="1221" class="lf-label" text-anchor="start" data-lang="en">Didn&#x27;t apply</text><g class="lf-node lf-start"><rect x="285.0" y="1324" width="230" height="52" rx="26.0"/><text x="400" y="1347.0" class="lf-title" data-lang="es">Préstamo activo</text><text x="400" y="1347.0" class="lf-title" data-lang="en">Active loan</text><text x="400" y="1362.0" class="lf-sub" data-lang="es">Todos los meses</text><text x="400" y="1362.0" class="lf-sub" data-lang="en">Every month</text></g><g class="lf-node lf-email"><rect x="285.0" y="1406" width="230" height="62" rx="6"/><text x="400" y="1423.5" class="lf-tag">EMAIL</text><text x="400" y="1440.5" class="lf-title" data-lang="es">Recordatorio de pago</text><text x="400" y="1440.5" class="lf-title" data-lang="en">Payment reminder</text><text x="400" y="1455.5" class="lf-sub" data-lang="es">10 días antes del vencimiento</text><text x="400" y="1455.5" class="lf-sub" data-lang="en">10 days before the due date</text></g><g class="lf-node lf-wait"><rect x="285.0" y="1498" width="230" height="40" rx="6"/><text x="400" y="1522.5" class="lf-title" data-lang="es">Espera hasta 2 días antes</text><text x="400" y="1522.5" class="lf-title" data-lang="en">Wait until 2 days before</text></g><g class="lf-node lf-decision"><polygon points="301.0,1568 499.0,1568 515.0,1596.0 499.0,1624 301.0,1624 285.0,1596.0"/><text x="400" y="1600.5" class="lf-title" data-lang="es">¿Pagó?</text><text x="400" y="1600.5" class="lf-title" data-lang="en">Paid?</text></g><g class="lf-node lf-goal"><rect x="590.0" y="1570.0" width="230" height="52" rx="26.0"/><text x="705" y="1593.0" class="lf-title" data-lang="es">Listo</text><text x="705" y="1593.0" class="lf-title" data-lang="en">Done</text><text x="705" y="1608.0" class="lf-sub" data-lang="es">Hasta el mes siguiente</text><text x="705" y="1608.0" class="lf-sub" data-lang="en">Until next month</text></g><g class="lf-node lf-sms"><rect x="285.0" y="1654" width="230" height="62" rx="6"/><text x="400" y="1671.5" class="lf-tag">SMS</text><text x="400" y="1688.5" class="lf-title" data-lang="es">Recordatorio de pago</text><text x="400" y="1688.5" class="lf-title" data-lang="en">Payment reminder</text><text x="400" y="1703.5" class="lf-sub" data-lang="es">2 días antes del vencimiento</text><text x="400" y="1703.5" class="lf-sub" data-lang="en">2 days before the due date</text></g><g class="lf-node lf-wait"><rect x="285.0" y="1746" width="230" height="40" rx="6"/><text x="400" y="1770.5" class="lf-title" data-lang="es">Espera hasta el vencimiento</text><text x="400" y="1770.5" class="lf-title" data-lang="en">Wait until the due date</text></g><g class="lf-node lf-decision"><polygon points="301.0,1816 499.0,1816 515.0,1844.0 499.0,1872 301.0,1872 285.0,1844.0"/><text x="400" y="1848.5" class="lf-title" data-lang="es">¿Pagó?</text><text x="400" y="1848.5" class="lf-title" data-lang="en">Paid?</text></g><g class="lf-node lf-goal"><rect x="590.0" y="1818.0" width="230" height="52" rx="26.0"/><text x="705" y="1841.0" class="lf-title" data-lang="es">Listo</text><text x="705" y="1841.0" class="lf-title" data-lang="en">Done</text><text x="705" y="1856.0" class="lf-sub" data-lang="es">Hasta el mes siguiente</text><text x="705" y="1856.0" class="lf-sub" data-lang="en">Until next month</text></g><g class="lf-node lf-handoff"><rect x="285.0" y="1902" width="230" height="62" rx="6"/><text x="400" y="1919.5" class="lf-tag" data-lang="es">EQUIPO</text><text x="400" y="1919.5" class="lf-tag" data-lang="en">TEAM</text><text x="400" y="1936.5" class="lf-title" data-lang="es">Llama cobranzas</text><text x="400" y="1936.5" class="lf-title" data-lang="en">Collections calls</text><text x="400" y="1951.5" class="lf-sub" data-lang="es">Desde el día siguiente al vencimiento</text><text x="400" y="1951.5" class="lf-sub" data-lang="en">From the day after the due date</text></g><path class="lf-arrow" d="M400,1376 V1404" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,1468 V1496" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,1538 V1566" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M515.0,1596.0 H588.0" marker-end="url(#lf-head)"/><text x="523.0" y="1589.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text><text x="523.0" y="1589.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text><path class="lf-arrow" d="M400,1624 V1652" marker-end="url(#lf-head)"/><text x="408" y="1643" class="lf-label" text-anchor="start">No</text><path class="lf-arrow" d="M400,1716 V1744" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M400,1786 V1814" marker-end="url(#lf-head)"/><path class="lf-arrow" d="M515.0,1844.0 H588.0" marker-end="url(#lf-head)"/><text x="523.0" y="1837.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text><text x="523.0" y="1837.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text><path class="lf-arrow" d="M400,1872 V1900" marker-end="url(#lf-head)"/><text x="408" y="1891" class="lf-label" text-anchor="start">No</text><text x="24" y="2020" class="lf-notehead" data-lang="es">Referencias</text><text x="24" y="2020" class="lf-notehead" data-lang="en">Legend</text><g class="lf-node lf-start"><rect x="24" y="2042" width="30" height="18" rx="9"/></g><text x="62" y="2055" class="lf-legend" data-lang="es">Entrada / objetivo</text><text x="62" y="2055" class="lf-legend" data-lang="en">Entry / goal</text><g class="lf-node lf-email"><rect x="217" y="2042" width="30" height="18" rx="4"/></g><text x="255" y="2055" class="lf-legend" data-lang="es">Email</text><text x="255" y="2055" class="lf-legend" data-lang="en">Email</text><g class="lf-node lf-sms"><rect x="317" y="2042" width="30" height="18" rx="4"/></g><text x="355" y="2055" class="lf-legend" data-lang="es">SMS</text><text x="355" y="2055" class="lf-legend" data-lang="en">SMS</text><g class="lf-node lf-wait"><rect x="402" y="2042" width="30" height="18" rx="4"/></g><text x="440" y="2055" class="lf-legend" data-lang="es">Espera</text><text x="440" y="2055" class="lf-legend" data-lang="en">Wait</text><g class="lf-node lf-decision"><polygon points="515,2042 533,2042 539,2051 533,2060 515,2060 509,2051"/></g><text x="547" y="2055" class="lf-legend" data-lang="es">Decisión</text><text x="547" y="2055" class="lf-legend" data-lang="en">Decision</text><g class="lf-node lf-handoff"><rect x="630" y="2042" width="30" height="18" rx="4"/></g><text x="668" y="2055" class="lf-legend" data-lang="es">Pasa a otro equipo</text><text x="668" y="2055" class="lf-legend" data-lang="en">Handoff to a team</text><g class="lf-node lf-exit"><rect x="24" y="2072" width="30" height="18" rx="9"/></g><text x="62" y="2085" class="lf-legend" data-lang="es">Salida</text><text x="62" y="2085" class="lf-legend" data-lang="en">Exit</text></svg>
-            </div>
-          </details>
-
-          <div class="case__body reveal">
-            <div class="case__block">
-              <h3 data-lang="en">Result</h3><h3 data-lang="es">Resultado</h3>
-              <p data-lang="en">No more delays in sending communications.</p><p data-lang="es">Se terminaron los atrasos en los envíos de las comunicaciones.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- ===================== CASO 6: COTALAB ===================== -->
-        <!-- El botón lleva data-cotalab-link: main.js le suma las UTMs (solo en la web publicada) y el evento click_cotalab. -->
-        <article class="case" id="cotalab">
-          <div class="case__head reveal">
-            <span class="eyebrow" data-lang="en">Case 06</span><span class="eyebrow" data-lang="es">Caso 06</span>
-            <h2>CotaLab</h2>
-          </div>
-          <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En desarrollo</span>
-
-          <dl class="case__meta reveal">
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Product owner, design and development</span><span data-lang="es">Product owner, diseño y desarrollo</span></dd></div>
-            <div><dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt><dd><span data-lang="en">Personal product · Web tool</span><span data-lang="es">Producto personal · Herramienta web</span></dd></div>
-            <div><dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt><dd>HTML · CSS · JavaScript · Three.js · Claude (IA) · GitHub · Jira</dd></div>
-          </dl>
-
-          <div class="case__body case__body--split reveal">
-            <div class="case__block">
-              <h3 data-lang="en">How it started</h3><h3 data-lang="es">Cómo nació</h3>
-              <p data-lang="en">As a hobby, I'm learning carpentry, metalwork and welding. Every time I want to build a piece of furniture (yes, it still happens), I start with two measurements or a vague idea, and lots of questions: how big should the rest be? Is this material strong enough? How much do I need to buy?</p><p data-lang="es">Como hobby, estoy aprendiendo carpintería, herrería y soldadura. Cada vez que quiero hacer un mueble (sí, me sigue pasando), arranco con dos medidas o una idea vaga y un montón de dudas: ¿cuánto tiene que medir el resto?, ¿aguanta este material?, ¿cuánto compro?</p>
-              <p data-lang="en">My best example is a folding table. I looked at several options and, talking with my metalwork teacher, we chose a really beautiful (and complex) design. I didn't know how to build it, what measurements to use, or even if it would be stable or open properly (spoiler: folding tables are coming to CotaLab too). Something similar happened with a shelf.</p><p data-lang="es">Mi gran ejemplo es una mesa plegable. Busqué varias opciones y, hablando con mi profe de herrería, elegimos una idea súper hermosa (y compleja). No sabía cómo ejecutarla, ni las medidas, ni siquiera si iba a ser estable o si podría abrirla (spoiler: las mesas plegables también van a llegar a CotaLab). Con un estante me pasó algo parecido.</p>
-              <p data-lang="en">CotaLab was born to answer those questions, and to take a product all the way, from idea to launch.</p><p data-lang="es">CotaLab nació para responder esas dudas, y para hacer el camino completo de un producto, de la idea al lanzamiento.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">The problem</h3><h3 data-lang="es">El problema</h3>
-              <p data-lang="en">People who build their own furniture start with a few loose measurements. They don't know how big the rest should be, which material works best or how much to buy.</p><p data-lang="es">Quien hace sus propios muebles arranca con un par de medidas sueltas. No sabe cuánto deberían medir las demás, qué material conviene ni cuánto comprar.</p>
-              <h3 data-lang="en">The idea</h3><h3 data-lang="es">La idea</h3>
-              <p data-lang="en">You enter two measurements, choose the piece and the materials, and CotaLab works out the rest: it warns you if something won't work, shows a 3D render and builds the materials list.</p><p data-lang="es">Cargás dos medidas, elegís el mueble y los materiales, y CotaLab calcula el resto: avisa si algo no conviene, muestra un render 3D y arma la lista de materiales.</p>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">How I approached it</h3><h3 data-lang="es">Cómo lo encaré</h3>
-              <ul><li data-lang="en">A brief and a discovery document before writing any code.</li><li data-lang="es">Un brief y un discovery antes de escribir código.</li><li data-lang="en">Phase 1 kept small: a table, a simple chair and a shelf.</li><li data-lang="es">Una fase 1 acotada: mesa, silla simple y estante.</li><li data-lang="en">Three layers: form, rules engine and 3D render.</li><li data-lang="es">Tres capas: formulario, motor de reglas y render 3D.</li><li data-lang="en">A sprint in Jira with one goal: publish phase 1 and get the first feedback from my classmates.</li><li data-lang="es">Un sprint en Jira con un objetivo: publicar la fase 1 y recibir el primer feedback de mis compañeros del curso.</li></ul>
-            </div>
-            <div class="case__block">
-              <h3 data-lang="en">Where it is today</h3><h3 data-lang="es">Dónde está hoy</h3>
-              <p data-lang="en">Phase 1 is in progress. I measure visits, completed calculations, renders viewed and feedback clicks to decide what comes next.</p><p data-lang="es">La fase 1 está en desarrollo. Mido visitas, cálculos completados, renders vistos y clics en feedback para decidir qué sigue.</p>
-              <div class="btn-row">
-                <a class="btn btn--solid" href="https://camloureiro.github.io/cotalab/" target="_blank" rel="noopener" data-cotalab-link><span data-lang="en">Try CotaLab ↗</span><span data-lang="es">Probar CotaLab ↗</span></a>
-                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeo3RANWX6LpPB-HMrFo8tN8Nq86Fv1-qN1KzXuvIWqabShiQ/viewform" target="_blank" rel="noopener"><span data-lang="en">Leave feedback ↗</span><span data-lang="es">Dejar feedback ↗</span></a>
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Context</h3>
+                <h3 data-lang="es">Contexto</h3>
+                <p data-lang="en">
+                  Clients of an email platform needed their brand turned into building blocks, so marketing could build
+                  emails and landings without code.
+                </p>
+                <p data-lang="es">
+                  Los clientes de una plataforma de emails necesitaban su marca convertida en bloques, para que
+                  marketing armara emails y landings sin código.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">How the process worked</h3>
+                <h3 data-lang="es">Cómo era el proceso</h3>
+                <ul>
+                  <li data-lang="en">Analysis of the client's designs and brand guidelines.</li>
+                  <li data-lang="es">Análisis de los diseños y la guía de marca del cliente.</li>
+                  <li data-lang="en">Definition of the modules and their options.</li>
+                  <li data-lang="es">Definición de los módulos y sus variantes.</li>
+                  <li data-lang="en">HTML and CSS development, responsive by default.</li>
+                  <li data-lang="es">Desarrollo en HTML y CSS, responsive desde el inicio.</li>
+                  <li data-lang="en">QA across email clients and devices.</li>
+                  <li data-lang="es">QA en clientes de correo y dispositivos.</li>
+                  <li data-lang="en">Handoff and follow-up with support and product teams.</li>
+                  <li data-lang="es">Entrega y seguimiento con soporte y producto.</li>
+                </ul>
               </div>
             </div>
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Result</h3>
+                <h3 data-lang="es">Resultado</h3>
+                <p data-lang="en">
+                  Clients no longer needed a dedicated email person: marketing built emails on their own, and faster.
+                </p>
+                <p data-lang="es">
+                  Los clientes ya no necesitaban una persona dedicada a email: marketing armaba los emails solo y más
+                  rápido.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===================== CASO 3: ESTA WEB ===================== -->
+          <article class="case" id="this-site">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 03</span><span class="eyebrow" data-lang="es">Caso 03</span>
+              <h2 data-lang="en">This website, as a product</h2>
+              <h2 data-lang="es">Esta web, como producto</h2>
+            </div>
+            <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En desarrollo</span>
+
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>
+                  <span data-lang="en">Product owner, design and development</span
+                  ><span data-lang="es">Product owner, diseño y desarrollo</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt>
+                <dd><span data-lang="en">Personal portfolio</span><span data-lang="es">Portfolio personal</span></dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>HTML · CSS · JavaScript · Claude (IA) · GitHub</dd>
+              </div>
+            </dl>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Discovery</h3>
+                <h3 data-lang="es">Discovery</h3>
+                <p data-lang="en">
+                  One place for what I do and what interests me, for job applications and freelance clients.
+                </p>
+                <p data-lang="es">
+                  Un lugar que reúna lo que hago y lo que me interesa, para postularme y para clientes freelance.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Key decisions</h3>
+                <h3 data-lang="es">Decisiones clave</h3>
+                <ul>
+                  <li data-lang="en">
+                    Built from scratch, without Wix or Google Sites, to get back into HTML and CSS.
+                  </li>
+                  <li data-lang="es">Desde cero, sin Wix ni Google Sites, para retomar HTML y CSS.</li>
+                  <li data-lang="en">AI as a tool to move faster; the decisions are mine.</li>
+                  <li data-lang="es">IA como herramienta para avanzar más rápido; las decisiones son mías.</li>
+                  <li data-lang="en">Colors that feel like me and keep the focus on the text.</li>
+                  <li data-lang="es">Colores que me identifican y dejan el foco en el texto.</li>
+                  <li data-lang="en">Bilingual and in my own voice.</li>
+                  <li data-lang="es">Bilingüe y con mi propia voz.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">MVP and next steps</h3>
+                <h3 data-lang="es">MVP y próximos pasos</h3>
+                <p data-lang="en">
+                  First version live. It grows in stages, guided by a backlog of user stories:
+                  <a href="#docs">see some of its user stories in case 04</a>.
+                </p>
+                <p data-lang="es">
+                  Primera versión publicada. Crece por etapas, guiada por un backlog de historias de usuario:
+                  <a href="#docs">mirá algunas de sus historias en el caso 04</a>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===================== CASO 4 ===================== -->
+          <article class="case" id="docs">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 04</span><span class="eyebrow" data-lang="es">Caso 04</span>
+              <h2 data-lang="en">Process documentation and product tickets</h2>
+              <h2 data-lang="es">Documentación de procesos y tickets de producto</h2>
+            </div>
+            <span class="badge" data-lang="en">In progress</span
+            ><span class="badge" data-lang="es">En construcción</span>
+            <!-- Historias de ejemplo, copiadas de Jira (SCRUM-54). Son ejemplos: no muestran el estado actual del tablero. -->
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">How I write user stories</h3>
+                <h3 data-lang="es">Cómo escribo historias de usuario</h3>
+                <p data-lang="en">
+                  I manage this website like a product, with user stories in Jira organised in sprints. Here are three
+                  real stories from its backlog. More about the website in <a href="#this-site">case 03</a>.
+                </p>
+                <p data-lang="es">
+                  Gestiono esta web como un producto, con historias de usuario en Jira organizadas en sprints. Estas son
+                  tres historias reales de su backlog. Más sobre la web en el <a href="#this-site">caso 03</a>.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">How I prioritise</h3>
+                <h3 data-lang="es">Cómo priorizo</h3>
+                <p data-lang="en">
+                  First, a website that works and a clear profile. Then, evidence of real work. Last, what improves the
+                  experience but does not change the message.
+                </p>
+                <p data-lang="es">
+                  Primero, un sitio que funcione y un perfil claro. Luego, evidencia de trabajo real. Al final, lo que
+                  mejora la experiencia pero no cambia el mensaje.
+                </p>
+              </div>
+            </div>
+
+            <div class="backlog reveal">
+              <div class="bl-list">
+                <details class="bl-item" open>
+                  <summary>
+                    <span class="bl-key">SCRUM-31</span
+                    ><span class="bl-title"
+                      ><span data-lang="en">New home page copy</span
+                      ><span data-lang="es">Textos nuevos del inicio</span></span
+                    ><span class="bl-tags"
+                      ><span class="bl-pr"
+                        ><span aria-hidden="true">↑</span> <span data-lang="en">High</span
+                        ><span data-lang="es">Alta</span></span
+                      ></span
+                    >
+                  </summary>
+                  <div class="bl-body">
+                    <p class="bl-small">
+                      <span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span>
+                    </p>
+                    <p>
+                      <span data-lang="en"
+                        >As a visitor, I want to understand from the home page what this portfolio offers and how it can
+                        help me, so I can decide whether to keep reading.</span
+                      ><span data-lang="es"
+                        >Como visitante, quiero entender desde el inicio qué ofrece este portfolio y en qué me puede
+                        ayudar, para decidir si sigo leyendo.</span
+                      >
+                    </p>
+                    <p class="bl-small">
+                      <span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span>
+                    </p>
+                    <ul data-lang="en">
+                      <li>Hero, intro, services, contact and footer have the new copy.</li>
+                      <li>All texts are in English and Spanish.</li>
+                    </ul>
+                    <ul data-lang="es">
+                      <li>Hero, intro, servicios, contacto y footer con los textos nuevos.</li>
+                      <li>Todos los textos en español e inglés.</li>
+                    </ul>
+                    <p class="bl-why">
+                      <strong
+                        ><span data-lang="en">Why this priority:</span
+                        ><span data-lang="es">Por qué esta prioridad:</span></strong
+                      >
+                      <span data-lang="en"
+                        >The home page is the first thing people see, and having it in two languages makes the website
+                        visible to more people.</span
+                      ><span data-lang="es"
+                        >El inicio es lo primero que se ve, y tenerlo en dos idiomas hace que la página llegue a más
+                        gente.</span
+                      >
+                    </p>
+                  </div>
+                </details>
+                <details class="bl-item">
+                  <summary>
+                    <span class="bl-key">SCRUM-28</span
+                    ><span class="bl-title"
+                      ><span data-lang="en">Colour palette with its own identity</span
+                      ><span data-lang="es">Paleta de colores con identidad propia</span></span
+                    ><span class="bl-tags"
+                      ><span class="bl-pr"
+                        ><span aria-hidden="true">=</span> <span data-lang="en">Medium</span
+                        ><span data-lang="es">Media</span></span
+                      ></span
+                    >
+                  </summary>
+                  <div class="bl-body">
+                    <p class="bl-small">
+                      <span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span>
+                    </p>
+                    <p>
+                      <span data-lang="en"
+                        >As a visitor, I want to see a website with a well-crafted visual identity, so I can remember
+                        this portfolio among other profiles.</span
+                      ><span data-lang="es"
+                        >Como visitante, quiero ver un sitio con una identidad visual cuidada, para recordar este
+                        portfolio entre otros perfiles.</span
+                      >
+                    </p>
+                    <p class="bl-small">
+                      <span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span>
+                    </p>
+                    <ul data-lang="en">
+                      <li>Light mode with a white background and neutral greys, no beige or browns.</li>
+                      <li>Burgundy as the accent colour on buttons, tags and highlights.</li>
+                      <li>Neutral dark mode, set automatically by the device.</li>
+                    </ul>
+                    <ul data-lang="es">
+                      <li>Modo claro con fondo blanco y grises neutros, sin beige ni marrones.</li>
+                      <li>Borravino como color de acento en botones, etiquetas y destacados.</li>
+                      <li>Modo oscuro neutro, automático según el dispositivo.</li>
+                    </ul>
+                    <p class="bl-why">
+                      <strong
+                        ><span data-lang="en">Why this priority:</span
+                        ><span data-lang="es">Por qué esta prioridad:</span></strong
+                      >
+                      <span data-lang="en"
+                        >It was needed before sharing the website, but it did not block the content.</span
+                      ><span data-lang="es"
+                        >Hacía falta antes de difundir el sitio, pero no bloqueaba el contenido.</span
+                      >
+                    </p>
+                  </div>
+                </details>
+                <details class="bl-item">
+                  <summary>
+                    <span class="bl-key">SCRUM-30</span
+                    ><span class="bl-title"
+                      ><span data-lang="en">New navigation and style</span
+                      ><span data-lang="es">Navegación y estilo nuevos</span></span
+                    ><span class="bl-tags"
+                      ><span class="bl-pr"
+                        ><span aria-hidden="true">=</span> <span data-lang="en">Medium</span
+                        ><span data-lang="es">Media</span></span
+                      ></span
+                    >
+                  </summary>
+                  <div class="bl-body">
+                    <p class="bl-small">
+                      <span data-lang="en">User story</span><span data-lang="es">Historia de usuario</span>
+                    </p>
+                    <p>
+                      <span data-lang="en"
+                        >As a visitor, I want to move around the website without looking for the menu, so I can quickly
+                        find what I need.</span
+                      ><span data-lang="es"
+                        >Como visitante, quiero moverme por el sitio sin buscar el menú, para encontrar rápido lo que
+                        necesito.</span
+                      >
+                    </p>
+                    <p class="bl-small">
+                      <span data-lang="en">Acceptance criteria</span><span data-lang="es">Criterios de aceptación</span>
+                    </p>
+                    <ul data-lang="en">
+                      <li>On desktop, the menu is horizontal and stays at the top when scrolling.</li>
+                      <li>On mobile, the menu is a hamburger that opens full screen.</li>
+                      <li>Contact looks like a button in the menu.</li>
+                    </ul>
+                    <ul data-lang="es">
+                      <li>En desktop, el menú es horizontal y queda fijo arriba al hacer scroll.</li>
+                      <li>En celular, el menú es hamburguesa y se abre a pantalla completa.</li>
+                      <li>Contacto se ve como botón en el menú.</li>
+                    </ul>
+                    <p class="bl-why">
+                      <strong
+                        ><span data-lang="en">Why this priority:</span
+                        ><span data-lang="es">Por qué esta prioridad:</span></strong
+                      >
+                      <span data-lang="en">It improves reading and navigation across the website.</span
+                      ><span data-lang="es">Mejora la lectura y la navegación en todo el sitio.</span>
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <details class="bl-item bl-dod">
+                <summary>
+                  <span class="bl-title"
+                    ><span data-lang="en">Definition of Done</span><span data-lang="es">Definición de Hecho</span></span
+                  >
+                </summary>
+                <div class="bl-body">
+                  <ul data-lang="en">
+                    <li>Meets all its acceptance criteria.</li>
+                    <li>Texts in English and Spanish, reviewed by me.</li>
+                    <li>Tested on mobile and desktop, in light and dark mode.</li>
+                    <li>Published and looking good on camloureiro.github.io.</li>
+                    <li>The Jira ticket is Done and linked to its pull request.</li>
+                  </ul>
+                  <ul data-lang="es">
+                    <li>Cumple todos sus criterios de aceptación.</li>
+                    <li>Textos en español e inglés, revisados por mí.</li>
+                    <li>Probada en celular y desktop, en modo claro y oscuro.</li>
+                    <li>Publicada y se ve bien en camloureiro.github.io.</li>
+                    <li>El ticket de Jira está en Finalizada y vinculado a su pull request.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Coming next</h3>
+                <h3 data-lang="es">Lo que viene</h3>
+                <ul>
+                  <li data-lang="en">Process maps and step-by-step guides.</li>
+                  <li data-lang="es">Mapas de procesos y guías paso a paso.</li>
+                  <li data-lang="en">QA checklists and onboarding material.</li>
+                  <li data-lang="es">Checklists de QA y material de onboarding.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===================== CASO 5: DE LEAD A CLIENTE ===================== -->
+          <!-- Ejemplo real para una fintech (SCRUM-57). No se muestra el nombre de la empresa.
+             El flujo se cuenta por etapas y el diagrama completo va en un desplegable. -->
+          <article class="case" id="lead-to-loan">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 05</span><span class="eyebrow" data-lang="es">Caso 05</span>
+              <h2 data-lang="en">From lead to customer: a lifecycle program</h2>
+              <h2 data-lang="es">De lead a cliente: un programa de ciclo de vida</h2>
+            </div>
+
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>Email Developer / Marketing Analyst</dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Industry</span><span data-lang="es">Industria</span></dt>
+                <dd>
+                  <span data-lang="en">Fintech · Online loans</span
+                  ><span data-lang="es">Fintech · Préstamos online</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>Salesforce Marketing Cloud · Journey Builder</dd>
+              </div>
+            </dl>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Context</h3>
+                <h3 data-lang="es">Contexto</h3>
+                <p data-lang="en">
+                  Real example for an online lending fintech (2021–2022). Communications were sent by hand and were
+                  often delayed because of database issues, so the company decided to move to Salesforce Marketing
+                  Cloud. From the marketing team, I coordinated the migration and designed this program in Journey
+                  Builder.
+                </p>
+                <p data-lang="es">
+                  Ejemplo real para una fintech de préstamos online (2021–2022). Las comunicaciones se mandaban a mano y
+                  se atrasaban por problemas con las bases de datos, así que se decidió migrar a Salesforce Marketing
+                  Cloud. Desde el equipo de marketing coordiné la migración y diseñé este programa en Journey Builder.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">My role</h3>
+                <h3 data-lang="es">Mi rol</h3>
+                <p data-lang="en">
+                  I defined the communications, frequency and segments, and coordinated the work with BI, design,
+                  communications, legal, compliance, collections and sales.
+                </p>
+                <p data-lang="es">
+                  Definí las comunicaciones, la frecuencia y los segmentos, y coordiné el trabajo con BI, diseño,
+                  comunicación, legales, compliance, cobranzas y ventas.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <h3 class="stages__title" data-lang="en">The program, step by step</h3>
+              <h3 class="stages__title" data-lang="es">El programa, paso a paso</h3>
+              <ol class="stages">
+                <li class="stage">
+                  <span class="stage__num" aria-hidden="true">1</span>
+                  <div class="stage__text">
+                    <h4 data-lang="en">Entry and confirmation</h4>
+                    <h4 data-lang="es">Entrada y confirmación</h4>
+                    <div class="stage__what" data-lang="en">
+                      <p>
+                        A new lead arrives from social media, ads or the website. Existing customers (checked by ID
+                        number) don't enter. Everyone else gets an email to confirm their details and choose how we
+                        contact them: email, email and SMS, or only a call from the sales team. If they don't confirm,
+                        they get a reminder after 24 hours.
+                      </p>
+                    </div>
+                    <div class="stage__what" data-lang="es">
+                      <p>
+                        Llega un lead nuevo desde redes, anuncios o la web. Si ya era cliente (lo verificábamos con el
+                        DNI), no entra. Al resto le llega un email para confirmar sus datos y elegir cómo quiere que lo
+                        contactemos: por email, por email y SMS, o solo por llamada del equipo de ventas. Si no
+                        confirma, a las 24 h recibe un recordatorio.
+                      </p>
+                    </div>
+                    <p class="stage__why" data-lang="en">
+                      <strong>Why:</strong> without confirmation we couldn't contact them, and letting them choose the
+                      channel meant we reached them where they wanted.
+                    </p>
+                    <p class="stage__why" data-lang="es">
+                      <strong>Por qué:</strong> sin confirmación no podíamos contactarlo, y que eligiera el canal nos
+                      aseguraba hablarle por donde quería.
+                    </p>
+                  </div>
+                </li>
+                <li class="stage">
+                  <span class="stage__num" aria-hidden="true">2</span>
+                  <div class="stage__text">
+                    <h4 data-lang="en">Welcome</h4>
+                    <h4 data-lang="es">Bienvenida</h4>
+                    <div class="stage__what" data-lang="en">
+                      <p>After confirming, they get a welcome email. We wait 2 days before sending the offer.</p>
+                    </div>
+                    <div class="stage__what" data-lang="es">
+                      <p>
+                        Después de confirmar, recibe un email de bienvenida. Esperamos 2 días antes de mandar la oferta.
+                      </p>
+                    </div>
+                    <p class="stage__why" data-lang="en">
+                      <strong>Why:</strong> to avoid overwhelming people and to have time to build an offer based on
+                      their credit history.
+                    </p>
+                    <p class="stage__why" data-lang="es">
+                      <strong>Por qué:</strong> para no saturar a la persona y tener tiempo de armar una oferta según su
+                      historial crediticio.
+                    </p>
+                  </div>
+                </li>
+                <li class="stage">
+                  <span class="stage__num" aria-hidden="true">3</span>
+                  <div class="stage__text">
+                    <h4 data-lang="en">Offer based on engagement</h4>
+                    <h4 data-lang="es">Oferta según cómo responde</h4>
+                    <div class="stage__what" data-lang="en">
+                      <p>A personalized loan offer arrives, valid for 7 days. After 3 days:</p>
+                      <ul>
+                        <li>if they applied, they leave the journey;</li>
+                        <li>if they opened the email but didn't apply, they get a better offer;</li>
+                        <li>if they didn't open it, we resend the same email with a new subject line.</li>
+                      </ul>
+                    </div>
+                    <div class="stage__what" data-lang="es">
+                      <p>Llega una oferta de préstamo personalizada, válida por 7 días. A los 3 días:</p>
+                      <ul>
+                        <li>si pidió el préstamo, sale del journey;</li>
+                        <li>si abrió el email pero no lo pidió, recibe una oferta mejor;</li>
+                        <li>si no lo abrió, le reenviamos el mismo email con otro asunto.</li>
+                      </ul>
+                    </div>
+                    <p class="stage__why" data-lang="en">
+                      <strong>Why:</strong> opening without applying meant the offer needed to improve. Not opening
+                      meant the subject line didn't work, so they never saw the offer.
+                    </p>
+                    <p class="stage__why" data-lang="es">
+                      <strong>Por qué:</strong> si abrió y no pidió, había que mejorar la oferta. Si no abrió, el asunto
+                      no alcanzó y la persona ni siquiera conocía la oferta.
+                    </p>
+                  </div>
+                </li>
+                <li class="stage">
+                  <span class="stage__num" aria-hidden="true">4</span>
+                  <div class="stage__text">
+                    <h4 data-lang="en">Last reminder and re-engagement</h4>
+                    <h4 data-lang="es">Último aviso y re-engagement</h4>
+                    <div class="stage__what" data-lang="en">
+                      <p>
+                        All offers expired on the same day. On day 6, one day before the expiry date, we send one single
+                        “offer ends soon” reminder. People who still don't apply move to general communications, and
+                        after 2 months we check whether they can re-enter.
+                      </p>
+                    </div>
+                    <div class="stage__what" data-lang="es">
+                      <p>
+                        Todas las ofertas vencían el mismo día. El día 6, uno antes del vencimiento, se manda un único
+                        recordatorio de que la oferta está por terminar. Quien sigue sin pedir el préstamo pasa a las
+                        comunicaciones generales, y a los 2 meses evaluamos si vuelve a entrar.
+                      </p>
+                    </div>
+                    <p class="stage__why" data-lang="en">
+                      <strong>Why:</strong> the legal team decided on one reminder only, for regulatory reasons and to
+                      protect the brand's reputation.
+                    </p>
+                    <p class="stage__why" data-lang="es">
+                      <strong>Por qué:</strong> legales decidió un solo recordatorio, por regulación y para cuidar la
+                      reputación de la marca.
+                    </p>
+                  </div>
+                </li>
+                <li class="stage">
+                  <span class="stage__num" aria-hidden="true">5</span>
+                  <div class="stage__text">
+                    <h4 data-lang="en">Payment reminders</h4>
+                    <h4 data-lang="es">Recordatorios de pago</h4>
+                    <div class="stage__what" data-lang="en">
+                      <p>
+                        With an active loan, every month they get an email 10 days before the due date. If they still
+                        haven't paid, they get an SMS 2 days before. From the day after the due date, the collections
+                        team calls them.
+                      </p>
+                    </div>
+                    <div class="stage__what" data-lang="es">
+                      <p>
+                        Con el préstamo activo, todos los meses llega un email 10 días antes del vencimiento. Si todavía
+                        no pagó, recibe un SMS 2 días antes. Desde el día siguiente al vencimiento, llama el equipo de
+                        cobranzas.
+                      </p>
+                    </div>
+                    <p class="stage__why" data-lang="en">
+                      <strong>Why:</strong> SMS was more expensive, so we only used it to back up payments that were
+                      about to be missed.
+                    </p>
+                    <p class="stage__why" data-lang="es">
+                      <strong>Por qué:</strong> el SMS era más caro, así que lo usábamos solo para reforzar los pagos
+                      que estaban por no cumplirse.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Diagrama completo: SVG con los colores del sitio (claro y oscuro) y textos en los dos idiomas.
+               En celular se recorre con scroll horizontal. Se genera con un script; si cambia el flujo, regenerarlo. -->
+            <details class="examples reveal">
+              <summary class="examples__toggle">
+                <span data-lang="en">View the full flow</span><span data-lang="es">Ver el flujo completo</span>
+              </summary>
+              <div class="lf-wrap">
+                <svg
+                  class="lf"
+                  viewBox="0 0 840 2106"
+                  width="840"
+                  height="2106"
+                  role="img"
+                  aria-label="Lead-to-customer lifecycle program"
+                  data-aria-en="Lead-to-customer lifecycle program in five stages: entry and confirmation, welcome, offer based on engagement, last reminder and re-engagement, payment reminders"
+                  data-aria-es="Programa de ciclo de vida de lead a cliente en cinco etapas: entrada y confirmación, bienvenida, oferta según cómo responde, último aviso y re-engagement, recordatorios de pago"
+                >
+                  <defs>
+                    <marker
+                      id="lf-head"
+                      viewBox="0 0 10 10"
+                      refX="9"
+                      refY="5"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0,0 L10,5 L0,10 z" class="lf-headshape" />
+                    </marker>
+                  </defs>
+                  <rect class="lf-band lf-band--alt" x="0" y="0" width="840" height="448" />
+                  <text x="20" y="30" class="lf-stage">1</text>
+                  <text x="44" y="30" class="lf-stagename" text-anchor="start" data-lang="es">
+                    Entrada y confirmación
+                  </text>
+                  <text x="44" y="30" class="lf-stagename" text-anchor="start" data-lang="en">
+                    Entry and confirmation
+                  </text>
+                  <rect class="lf-band" x="0" y="448" width="840" height="172" />
+                  <text x="20" y="478" class="lf-stage">2</text>
+                  <text x="44" y="478" class="lf-stagename" text-anchor="start" data-lang="es">Bienvenida</text>
+                  <text x="44" y="478" class="lf-stagename" text-anchor="start" data-lang="en">Welcome</text>
+                  <rect class="lf-band lf-band--alt" x="0" y="620" width="840" height="432" />
+                  <text x="20" y="650" class="lf-stage">3</text>
+                  <text x="44" y="650" class="lf-stagename" text-anchor="start" data-lang="es">
+                    Oferta según cómo responde
+                  </text>
+                  <text x="44" y="650" class="lf-stagename" text-anchor="start" data-lang="en">
+                    Offer based on engagement
+                  </text>
+                  <rect class="lf-band" x="0" y="1052" width="840" height="254" />
+                  <text x="20" y="1082" class="lf-stage">4</text>
+                  <text x="44" y="1082" class="lf-stagename" text-anchor="start" data-lang="es">
+                    Último aviso y re-engagement
+                  </text>
+                  <text x="44" y="1082" class="lf-stagename" text-anchor="start" data-lang="en">
+                    Reminder &amp; re-engagement
+                  </text>
+                  <rect class="lf-band lf-band--alt" x="0" y="1306" width="840" height="680" />
+                  <text x="20" y="1336" class="lf-stage">5</text>
+                  <text x="44" y="1336" class="lf-stagename" text-anchor="start" data-lang="es">
+                    Recordatorios de pago
+                  </text>
+                  <text x="44" y="1336" class="lf-stagename" text-anchor="start" data-lang="en">Payment reminders</text>
+                  <g class="lf-node lf-start">
+                    <rect x="285.0" y="24" width="230" height="52" rx="26.0" />
+                    <text x="400" y="47.0" class="lf-title" data-lang="es">Lead nuevo</text>
+                    <text x="400" y="47.0" class="lf-title" data-lang="en">New lead</text>
+                    <text x="400" y="62.0" class="lf-sub" data-lang="es">Redes, anuncios o web</text>
+                    <text x="400" y="62.0" class="lf-sub" data-lang="en">Social, ads or website</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,106 499.0,106 515.0,134.0 499.0,162 301.0,162 285.0,134.0" />
+                    <text x="400" y="131.0" class="lf-title" data-lang="es">¿Ya es cliente?</text>
+                    <text x="400" y="131.0" class="lf-title" data-lang="en">Already a customer?</text>
+                    <text x="400" y="146.0" class="lf-sub" data-lang="es">Se verifica con el DNI</text>
+                    <text x="400" y="146.0" class="lf-sub" data-lang="en">Checked by ID number</text>
+                  </g>
+                  <g class="lf-node lf-exit">
+                    <rect x="590.0" y="108.0" width="230" height="52" rx="26.0" />
+                    <text x="705" y="131.0" class="lf-title" data-lang="es">No entra</text>
+                    <text x="705" y="131.0" class="lf-title" data-lang="en">Doesn&#x27;t enter</text>
+                    <text x="705" y="146.0" class="lf-sub" data-lang="es">al journey</text>
+                    <text x="705" y="146.0" class="lf-sub" data-lang="en">the journey</text>
+                  </g>
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="192" width="230" height="62" rx="6" />
+                    <text x="400" y="209.5" class="lf-tag">EMAIL</text>
+                    <text x="400" y="226.5" class="lf-title" data-lang="es">Confirmar datos y canal</text>
+                    <text x="400" y="226.5" class="lf-title" data-lang="en">Confirm details and channel</text>
+                    <text x="400" y="241.5" class="lf-sub" data-lang="es">Recordatorio a las 24 h</text>
+                    <text x="400" y="241.5" class="lf-sub" data-lang="en">Reminder after 24 h</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,284 499.0,284 515.0,312.0 499.0,340 301.0,340 285.0,312.0" />
+                    <text x="400" y="316.5" class="lf-title" data-lang="es">¿Confirmó?</text>
+                    <text x="400" y="316.5" class="lf-title" data-lang="en">Confirmed?</text>
+                  </g>
+                  <g class="lf-node lf-exit">
+                    <rect x="590.0" y="286.0" width="230" height="52" rx="26.0" />
+                    <text x="705" y="309.0" class="lf-title" data-lang="es">Sale</text>
+                    <text x="705" y="309.0" class="lf-title" data-lang="en">Leaves</text>
+                    <text x="705" y="324.0" class="lf-sub" data-lang="es">No se lo puede contactar</text>
+                    <text x="705" y="324.0" class="lf-sub" data-lang="en">Can&#x27;t be contacted</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,370 499.0,370 515.0,398.0 499.0,426 301.0,426 285.0,398.0" />
+                    <text x="400" y="402.5" class="lf-title" data-lang="es">¿Qué canal eligió?</text>
+                    <text x="400" y="402.5" class="lf-title" data-lang="en">Which channel?</text>
+                  </g>
+                  <g class="lf-node lf-handoff">
+                    <rect x="590.0" y="367.0" width="230" height="62" rx="6" />
+                    <text x="705" y="384.5" class="lf-tag" data-lang="es">EQUIPO</text>
+                    <text x="705" y="384.5" class="lf-tag" data-lang="en">TEAM</text>
+                    <text x="705" y="401.5" class="lf-title" data-lang="es">Pasa a ventas</text>
+                    <text x="705" y="401.5" class="lf-title" data-lang="en">Goes to sales</text>
+                    <text x="705" y="416.5" class="lf-sub" data-lang="es">Contacto por llamada</text>
+                    <text x="705" y="416.5" class="lf-sub" data-lang="en">Contact by phone call</text>
+                  </g>
+                  <path class="lf-arrow" d="M400,76 V104" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M515.0,134.0 H588.0" marker-end="url(#lf-head)" />
+                  <text x="523.0" y="127.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text>
+                  <text x="523.0" y="127.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text>
+                  <path class="lf-arrow" d="M400,162 V190" marker-end="url(#lf-head)" />
+                  <text x="408" y="181" class="lf-label" text-anchor="start">No</text>
+                  <path class="lf-arrow" d="M400,254 V282" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M515.0,312.0 H588.0" marker-end="url(#lf-head)" />
+                  <text x="523.0" y="305.0" class="lf-label" text-anchor="start">No</text>
+                  <path class="lf-arrow" d="M400,340 V368" marker-end="url(#lf-head)" />
+                  <text x="408" y="359" class="lf-label" text-anchor="start" data-lang="es">Sí</text>
+                  <text x="408" y="359" class="lf-label" text-anchor="start" data-lang="en">Yes</text>
+                  <path class="lf-arrow" d="M515.0,398.0 H588.0" marker-end="url(#lf-head)" />
+                  <text x="523.0" y="391.0" class="lf-label" text-anchor="start" data-lang="es">Llamada</text>
+                  <text x="523.0" y="391.0" class="lf-label" text-anchor="start" data-lang="en">Phone call</text>
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="466" width="230" height="62" rx="6" />
+                    <text x="400" y="491.0" class="lf-tag">EMAIL</text>
+                    <text x="400" y="508.0" class="lf-title" data-lang="es">Bienvenida</text>
+                    <text x="400" y="508.0" class="lf-title" data-lang="en">Welcome</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="558" width="230" height="40" rx="6" />
+                    <text x="400" y="582.5" class="lf-title" data-lang="es">Espera 2 días</text>
+                    <text x="400" y="582.5" class="lf-title" data-lang="en">Wait 2 days</text>
+                  </g>
+                  <path class="lf-arrow" d="M400,426 V464" marker-end="url(#lf-head)" />
+                  <text x="408" y="445" class="lf-label" text-anchor="start" data-lang="es">Email o email + SMS</text>
+                  <text x="408" y="445" class="lf-label" text-anchor="start" data-lang="en">Email or email + SMS</text>
+                  <path class="lf-arrow" d="M400,528 V556" marker-end="url(#lf-head)" />
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="638" width="230" height="62" rx="6" />
+                    <text x="400" y="655.5" class="lf-tag">EMAIL</text>
+                    <text x="400" y="672.5" class="lf-title" data-lang="es">Oferta de préstamo</text>
+                    <text x="400" y="672.5" class="lf-title" data-lang="en">Loan offer</text>
+                    <text x="400" y="687.5" class="lf-sub" data-lang="es">Válida por 7 días</text>
+                    <text x="400" y="687.5" class="lf-sub" data-lang="en">Valid for 7 days</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="730" width="230" height="40" rx="6" />
+                    <text x="400" y="754.5" class="lf-title" data-lang="es">Espera 3 días</text>
+                    <text x="400" y="754.5" class="lf-title" data-lang="en">Wait 3 days</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,800 499.0,800 515.0,828.0 499.0,856 301.0,856 285.0,828.0" />
+                    <text x="400" y="832.5" class="lf-title" data-lang="es">¿Qué hizo?</text>
+                    <text x="400" y="832.5" class="lf-title" data-lang="en">What did they do?</text>
+                  </g>
+                  <g class="lf-node lf-goal">
+                    <rect x="590.0" y="802.0" width="230" height="52" rx="26.0" />
+                    <text x="705" y="825.0" class="lf-title" data-lang="es">Pidió el préstamo</text>
+                    <text x="705" y="825.0" class="lf-title" data-lang="en">Applied for the loan</text>
+                    <text x="705" y="840.0" class="lf-sub" data-lang="es">Sale y pasa al paso 5</text>
+                    <text x="705" y="840.0" class="lf-sub" data-lang="en">Leaves, goes to step 5</text>
+                  </g>
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="898" width="230" height="62" rx="6" />
+                    <text x="400" y="923.0" class="lf-tag">EMAIL</text>
+                    <text x="400" y="940.0" class="lf-title" data-lang="es">Oferta mejor</text>
+                    <text x="400" y="940.0" class="lf-title" data-lang="en">Better offer</text>
+                  </g>
+                  <g class="lf-node lf-email">
+                    <rect x="70.0" y="898" width="180" height="62" rx="6" />
+                    <text x="160" y="915.5" class="lf-tag">EMAIL</text>
+                    <text x="160" y="932.5" class="lf-title" data-lang="es">Misma oferta</text>
+                    <text x="160" y="932.5" class="lf-title" data-lang="en">Same offer</text>
+                    <text x="160" y="947.5" class="lf-sub" data-lang="es">Otro asunto</text>
+                    <text x="160" y="947.5" class="lf-sub" data-lang="en">New subject line</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="990" width="230" height="40" rx="6" />
+                    <text x="400" y="1014.5" class="lf-title" data-lang="es">Espera 3 días</text>
+                    <text x="400" y="1014.5" class="lf-title" data-lang="en">Wait 3 days</text>
+                  </g>
+                  <path class="lf-arrow" d="M400,598 V636" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,700 V728" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,770 V798" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M515.0,828.0 H588.0" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,856 V896" marker-end="url(#lf-head)" />
+                  <text x="408" y="875" class="lf-label" text-anchor="start" data-lang="es">Abrió y no pidió</text>
+                  <text x="408" y="875" class="lf-label" text-anchor="start" data-lang="en">
+                    Opened, didn&#x27;t apply
+                  </text>
+                  <path class="lf-arrow" d="M285.0,828.0 H160 V896" marker-end="url(#lf-head)" />
+                  <text x="277.0" y="821.0" class="lf-label" text-anchor="end" data-lang="es">No abrió</text>
+                  <text x="277.0" y="821.0" class="lf-label" text-anchor="end" data-lang="en">Didn&#x27;t open</text>
+                  <path class="lf-arrow" d="M400,960 V988" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M160,960 V1010.0 H283.0" marker-end="url(#lf-head)" />
+                  <rect class="lf-goalnote" x="590.0" y="892" width="230" height="118" rx="6" />
+                  <text x="604.0" y="916" class="lf-notehead" data-lang="es">Objetivo del journey:</text>
+                  <text x="604.0" y="916" class="lf-notehead" data-lang="en">Journey goal:</text>
+                  <text x="604.0" y="935" class="lf-note" data-lang="es">si pide el préstamo en</text>
+                  <text x="604.0" y="935" class="lf-note" data-lang="en">if they apply for the loan</text>
+                  <text x="604.0" y="954" class="lf-note" data-lang="es">cualquier momento, sale</text>
+                  <text x="604.0" y="954" class="lf-note" data-lang="en">at any point, they leave</text>
+                  <text x="604.0" y="973" class="lf-note" data-lang="es">y pasa a los recordatorios</text>
+                  <text x="604.0" y="973" class="lf-note" data-lang="en">and move to the payment</text>
+                  <text x="604.0" y="992" class="lf-note" data-lang="es">de pago (paso 5).</text>
+                  <text x="604.0" y="992" class="lf-note" data-lang="en">reminders (step 5).</text>
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="1070" width="230" height="62" rx="6" />
+                    <text x="400" y="1087.5" class="lf-tag">EMAIL</text>
+                    <text x="400" y="1104.5" class="lf-title" data-lang="es">La oferta termina pronto</text>
+                    <text x="400" y="1104.5" class="lf-title" data-lang="en">Offer ends soon</text>
+                    <text x="400" y="1119.5" class="lf-sub" data-lang="es">Una sola vez, el día 6</text>
+                    <text x="400" y="1119.5" class="lf-sub" data-lang="en">Only once, on day 6</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="1162" width="230" height="40" rx="6" />
+                    <text x="400" y="1186.5" class="lf-title" data-lang="es">Espera 3 días</text>
+                    <text x="400" y="1186.5" class="lf-title" data-lang="en">Wait 3 days</text>
+                  </g>
+                  <g class="lf-node lf-exit">
+                    <rect x="285.0" y="1232" width="230" height="52" rx="26.0" />
+                    <text x="400" y="1255.0" class="lf-title" data-lang="es">Comunicaciones generales</text>
+                    <text x="400" y="1255.0" class="lf-title" data-lang="en">General communications</text>
+                    <text x="400" y="1270.0" class="lf-sub" data-lang="es">Se reevalúa a los 2 meses</text>
+                    <text x="400" y="1270.0" class="lf-sub" data-lang="en">Reviewed again after 2 months</text>
+                  </g>
+                  <path class="lf-arrow" d="M400,1030 V1068" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,1132 V1160" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,1202 V1230" marker-end="url(#lf-head)" />
+                  <text x="408" y="1221" class="lf-label" text-anchor="start" data-lang="es">No pidió</text>
+                  <text x="408" y="1221" class="lf-label" text-anchor="start" data-lang="en">Didn&#x27;t apply</text>
+                  <g class="lf-node lf-start">
+                    <rect x="285.0" y="1324" width="230" height="52" rx="26.0" />
+                    <text x="400" y="1347.0" class="lf-title" data-lang="es">Préstamo activo</text>
+                    <text x="400" y="1347.0" class="lf-title" data-lang="en">Active loan</text>
+                    <text x="400" y="1362.0" class="lf-sub" data-lang="es">Todos los meses</text>
+                    <text x="400" y="1362.0" class="lf-sub" data-lang="en">Every month</text>
+                  </g>
+                  <g class="lf-node lf-email">
+                    <rect x="285.0" y="1406" width="230" height="62" rx="6" />
+                    <text x="400" y="1423.5" class="lf-tag">EMAIL</text>
+                    <text x="400" y="1440.5" class="lf-title" data-lang="es">Recordatorio de pago</text>
+                    <text x="400" y="1440.5" class="lf-title" data-lang="en">Payment reminder</text>
+                    <text x="400" y="1455.5" class="lf-sub" data-lang="es">10 días antes del vencimiento</text>
+                    <text x="400" y="1455.5" class="lf-sub" data-lang="en">10 days before the due date</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="1498" width="230" height="40" rx="6" />
+                    <text x="400" y="1522.5" class="lf-title" data-lang="es">Espera hasta 2 días antes</text>
+                    <text x="400" y="1522.5" class="lf-title" data-lang="en">Wait until 2 days before</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,1568 499.0,1568 515.0,1596.0 499.0,1624 301.0,1624 285.0,1596.0" />
+                    <text x="400" y="1600.5" class="lf-title" data-lang="es">¿Pagó?</text>
+                    <text x="400" y="1600.5" class="lf-title" data-lang="en">Paid?</text>
+                  </g>
+                  <g class="lf-node lf-goal">
+                    <rect x="590.0" y="1570.0" width="230" height="52" rx="26.0" />
+                    <text x="705" y="1593.0" class="lf-title" data-lang="es">Listo</text>
+                    <text x="705" y="1593.0" class="lf-title" data-lang="en">Done</text>
+                    <text x="705" y="1608.0" class="lf-sub" data-lang="es">Hasta el mes siguiente</text>
+                    <text x="705" y="1608.0" class="lf-sub" data-lang="en">Until next month</text>
+                  </g>
+                  <g class="lf-node lf-sms">
+                    <rect x="285.0" y="1654" width="230" height="62" rx="6" />
+                    <text x="400" y="1671.5" class="lf-tag">SMS</text>
+                    <text x="400" y="1688.5" class="lf-title" data-lang="es">Recordatorio de pago</text>
+                    <text x="400" y="1688.5" class="lf-title" data-lang="en">Payment reminder</text>
+                    <text x="400" y="1703.5" class="lf-sub" data-lang="es">2 días antes del vencimiento</text>
+                    <text x="400" y="1703.5" class="lf-sub" data-lang="en">2 days before the due date</text>
+                  </g>
+                  <g class="lf-node lf-wait">
+                    <rect x="285.0" y="1746" width="230" height="40" rx="6" />
+                    <text x="400" y="1770.5" class="lf-title" data-lang="es">Espera hasta el vencimiento</text>
+                    <text x="400" y="1770.5" class="lf-title" data-lang="en">Wait until the due date</text>
+                  </g>
+                  <g class="lf-node lf-decision">
+                    <polygon points="301.0,1816 499.0,1816 515.0,1844.0 499.0,1872 301.0,1872 285.0,1844.0" />
+                    <text x="400" y="1848.5" class="lf-title" data-lang="es">¿Pagó?</text>
+                    <text x="400" y="1848.5" class="lf-title" data-lang="en">Paid?</text>
+                  </g>
+                  <g class="lf-node lf-goal">
+                    <rect x="590.0" y="1818.0" width="230" height="52" rx="26.0" />
+                    <text x="705" y="1841.0" class="lf-title" data-lang="es">Listo</text>
+                    <text x="705" y="1841.0" class="lf-title" data-lang="en">Done</text>
+                    <text x="705" y="1856.0" class="lf-sub" data-lang="es">Hasta el mes siguiente</text>
+                    <text x="705" y="1856.0" class="lf-sub" data-lang="en">Until next month</text>
+                  </g>
+                  <g class="lf-node lf-handoff">
+                    <rect x="285.0" y="1902" width="230" height="62" rx="6" />
+                    <text x="400" y="1919.5" class="lf-tag" data-lang="es">EQUIPO</text>
+                    <text x="400" y="1919.5" class="lf-tag" data-lang="en">TEAM</text>
+                    <text x="400" y="1936.5" class="lf-title" data-lang="es">Llama cobranzas</text>
+                    <text x="400" y="1936.5" class="lf-title" data-lang="en">Collections calls</text>
+                    <text x="400" y="1951.5" class="lf-sub" data-lang="es">Desde el día siguiente al vencimiento</text>
+                    <text x="400" y="1951.5" class="lf-sub" data-lang="en">From the day after the due date</text>
+                  </g>
+                  <path class="lf-arrow" d="M400,1376 V1404" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,1468 V1496" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,1538 V1566" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M515.0,1596.0 H588.0" marker-end="url(#lf-head)" />
+                  <text x="523.0" y="1589.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text>
+                  <text x="523.0" y="1589.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text>
+                  <path class="lf-arrow" d="M400,1624 V1652" marker-end="url(#lf-head)" />
+                  <text x="408" y="1643" class="lf-label" text-anchor="start">No</text>
+                  <path class="lf-arrow" d="M400,1716 V1744" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M400,1786 V1814" marker-end="url(#lf-head)" />
+                  <path class="lf-arrow" d="M515.0,1844.0 H588.0" marker-end="url(#lf-head)" />
+                  <text x="523.0" y="1837.0" class="lf-label" text-anchor="start" data-lang="es">Sí</text>
+                  <text x="523.0" y="1837.0" class="lf-label" text-anchor="start" data-lang="en">Yes</text>
+                  <path class="lf-arrow" d="M400,1872 V1900" marker-end="url(#lf-head)" />
+                  <text x="408" y="1891" class="lf-label" text-anchor="start">No</text>
+                  <text x="24" y="2020" class="lf-notehead" data-lang="es">Referencias</text>
+                  <text x="24" y="2020" class="lf-notehead" data-lang="en">Legend</text>
+                  <g class="lf-node lf-start"><rect x="24" y="2042" width="30" height="18" rx="9" /></g>
+                  <text x="62" y="2055" class="lf-legend" data-lang="es">Entrada / objetivo</text>
+                  <text x="62" y="2055" class="lf-legend" data-lang="en">Entry / goal</text>
+                  <g class="lf-node lf-email"><rect x="217" y="2042" width="30" height="18" rx="4" /></g>
+                  <text x="255" y="2055" class="lf-legend" data-lang="es">Email</text>
+                  <text x="255" y="2055" class="lf-legend" data-lang="en">Email</text>
+                  <g class="lf-node lf-sms"><rect x="317" y="2042" width="30" height="18" rx="4" /></g>
+                  <text x="355" y="2055" class="lf-legend" data-lang="es">SMS</text>
+                  <text x="355" y="2055" class="lf-legend" data-lang="en">SMS</text>
+                  <g class="lf-node lf-wait"><rect x="402" y="2042" width="30" height="18" rx="4" /></g>
+                  <text x="440" y="2055" class="lf-legend" data-lang="es">Espera</text>
+                  <text x="440" y="2055" class="lf-legend" data-lang="en">Wait</text>
+                  <g class="lf-node lf-decision">
+                    <polygon points="515,2042 533,2042 539,2051 533,2060 515,2060 509,2051" />
+                  </g>
+                  <text x="547" y="2055" class="lf-legend" data-lang="es">Decisión</text>
+                  <text x="547" y="2055" class="lf-legend" data-lang="en">Decision</text>
+                  <g class="lf-node lf-handoff"><rect x="630" y="2042" width="30" height="18" rx="4" /></g>
+                  <text x="668" y="2055" class="lf-legend" data-lang="es">Pasa a otro equipo</text>
+                  <text x="668" y="2055" class="lf-legend" data-lang="en">Handoff to a team</text>
+                  <g class="lf-node lf-exit"><rect x="24" y="2072" width="30" height="18" rx="9" /></g>
+                  <text x="62" y="2085" class="lf-legend" data-lang="es">Salida</text>
+                  <text x="62" y="2085" class="lf-legend" data-lang="en">Exit</text>
+                </svg>
+              </div>
+            </details>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">Result</h3>
+                <h3 data-lang="es">Resultado</h3>
+                <p data-lang="en">No more delays in sending communications.</p>
+                <p data-lang="es">Se terminaron los atrasos en los envíos de las comunicaciones.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===================== CASO 6: COTALAB ===================== -->
+          <!-- El botón lleva data-cotalab-link: main.js le suma las UTMs (solo en la web publicada) y el evento click_cotalab. -->
+          <article class="case" id="cotalab">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Case 06</span><span class="eyebrow" data-lang="es">Caso 06</span>
+              <h2>CotaLab</h2>
+            </div>
+            <span class="badge" data-lang="en">In progress</span><span class="badge" data-lang="es">En desarrollo</span>
+
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>
+                  <span data-lang="en">Product owner, design and development</span
+                  ><span data-lang="es">Product owner, diseño y desarrollo</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt>
+                <dd>
+                  <span data-lang="en">Personal product · Web tool</span
+                  ><span data-lang="es">Producto personal · Herramienta web</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>HTML · CSS · JavaScript · Three.js · Claude (IA) · GitHub · Jira</dd>
+              </div>
+            </dl>
+
+            <div class="case__body case__body--split reveal">
+              <div class="case__block">
+                <h3 data-lang="en">How it started</h3>
+                <h3 data-lang="es">Cómo nació</h3>
+                <p data-lang="en">
+                  As a hobby, I'm learning carpentry, metalwork and welding. Every time I want to build a piece of
+                  furniture (yes, it still happens), I start with two measurements or a vague idea, and lots of
+                  questions: how big should the rest be? Is this material strong enough? How much do I need to buy?
+                </p>
+                <p data-lang="es">
+                  Como hobby, estoy aprendiendo carpintería, herrería y soldadura. Cada vez que quiero hacer un mueble
+                  (sí, me sigue pasando), arranco con dos medidas o una idea vaga y un montón de dudas: ¿cuánto tiene
+                  que medir el resto?, ¿aguanta este material?, ¿cuánto compro?
+                </p>
+                <p data-lang="en">
+                  My best example is a folding table. I looked at several options and, talking with my metalwork
+                  teacher, we chose a really beautiful (and complex) design. I didn't know how to build it, what
+                  measurements to use, or even if it would be stable or open properly (spoiler: folding tables are
+                  coming to CotaLab too). Something similar happened with a shelf.
+                </p>
+                <p data-lang="es">
+                  Mi gran ejemplo es una mesa plegable. Busqué varias opciones y, hablando con mi profe de herrería,
+                  elegimos una idea súper hermosa (y compleja). No sabía cómo ejecutarla, ni las medidas, ni siquiera si
+                  iba a ser estable o si podría abrirla (spoiler: las mesas plegables también van a llegar a CotaLab).
+                  Con un estante me pasó algo parecido.
+                </p>
+                <p data-lang="en">
+                  CotaLab was born to answer those questions, and to take a product all the way, from idea to launch.
+                </p>
+                <p data-lang="es">
+                  CotaLab nació para responder esas dudas, y para hacer el camino completo de un producto, de la idea al
+                  lanzamiento.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">The problem</h3>
+                <h3 data-lang="es">El problema</h3>
+                <p data-lang="en">
+                  People who build their own furniture start with a few loose measurements. They don't know how big the
+                  rest should be, which material works best or how much to buy.
+                </p>
+                <p data-lang="es">
+                  Quien hace sus propios muebles arranca con un par de medidas sueltas. No sabe cuánto deberían medir
+                  las demás, qué material conviene ni cuánto comprar.
+                </p>
+                <h3 data-lang="en">The idea</h3>
+                <h3 data-lang="es">La idea</h3>
+                <p data-lang="en">
+                  You enter two measurements, choose the piece and the materials, and CotaLab works out the rest: it
+                  warns you if something won't work, shows a 3D render and builds the materials list.
+                </p>
+                <p data-lang="es">
+                  Cargás dos medidas, elegís el mueble y los materiales, y CotaLab calcula el resto: avisa si algo no
+                  conviene, muestra un render 3D y arma la lista de materiales.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">How I approached it</h3>
+                <h3 data-lang="es">Cómo lo encaré</h3>
+                <ul>
+                  <li data-lang="en">A brief and a discovery document before writing any code.</li>
+                  <li data-lang="es">Un brief y un discovery antes de escribir código.</li>
+                  <li data-lang="en">Phase 1 kept small: a table, a simple chair and a shelf.</li>
+                  <li data-lang="es">Una fase 1 acotada: mesa, silla simple y estante.</li>
+                  <li data-lang="en">Three layers: form, rules engine and 3D render.</li>
+                  <li data-lang="es">Tres capas: formulario, motor de reglas y render 3D.</li>
+                  <li data-lang="en">
+                    A sprint in Jira with one goal: publish phase 1 and get the first feedback from my classmates.
+                  </li>
+                  <li data-lang="es">
+                    Un sprint en Jira con un objetivo: publicar la fase 1 y recibir el primer feedback de mis compañeros
+                    del curso.
+                  </li>
+                </ul>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Where it is today</h3>
+                <h3 data-lang="es">Dónde está hoy</h3>
+                <p data-lang="en">
+                  Phase 1 is in progress. I measure visits, completed calculations, renders viewed and feedback clicks
+                  to decide what comes next.
+                </p>
+                <p data-lang="es">
+                  La fase 1 está en desarrollo. Mido visitas, cálculos completados, renders vistos y clics en feedback
+                  para decidir qué sigue.
+                </p>
+                <div class="btn-row">
+                  <a
+                    class="btn btn--solid"
+                    href="https://camloureiro.github.io/cotalab/"
+                    target="_blank"
+                    rel="noopener"
+                    data-cotalab-link
+                    ><span data-lang="en">Try CotaLab ↗</span><span data-lang="es">Probar CotaLab ↗</span></a
+                  >
+                  <a
+                    class="btn"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSeo3RANWX6LpPB-HMrFo8tN8Nq86Fv1-qN1KzXuvIWqabShiQ/viewform"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-lang="en">Leave feedback ↗</span><span data-lang="es">Dejar feedback ↗</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--accent">
+        <div class="wrap cta reveal">
+          <h2 class="cta__title--wide" data-lang="en"><em>Interested?</em></h2>
+          <h2 class="cta__title--wide" data-lang="es"><em>¿Te interesa?</em></h2>
+          <a class="btn" href="contacto.html"
+            ><span data-lang="en">Drop me a line</span><span data-lang="es">Escribime</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (igual en todas las páginas) ===== -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="index.html" aria-label="Camila Loureiro"
+              ><span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span></a
+            >
+            <p class="muted" style="margin-top: 1rem; max-width: 34ch">
+              <span data-lang="en">From idea to launch.</span><span data-lang="es">De la idea al lanzamiento.</span>
+            </p>
           </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="section section--accent">
-      <div class="wrap cta reveal">
-        <h2 class="cta__title--wide" data-lang="en"><em>Interested?</em></h2>
-        <h2 class="cta__title--wide" data-lang="es"><em>¿Te interesa?</em></h2>
-        <a class="btn" href="contacto.html"><span data-lang="en">Drop me a line</span><span data-lang="es">Escribime</span></a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== FOOTER (igual en todas las páginas) ===== -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="logo" href="index.html" aria-label="Camila Loureiro"><span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span></a>
-          <p class="muted" style="margin-top:1rem;max-width:34ch"><span data-lang="en">From idea to launch.</span><span data-lang="es">De la idea al lanzamiento.</span></p>
+          <nav aria-label="Footer">
+            <ul>
+              <li>
+                <a href="index.html"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a>
+              </li>
+              <li>
+                <a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a>
+              </li>
+              <li>
+                <a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a>
+              </li>
+              <li>
+                <a href="contacto.html"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
+              </li>
+            </ul>
+          </nav>
+          <div style="display: grid; gap: 0.4rem; align-content: start">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="contacto.html"
+              ><span data-lang="en">Send me a message</span><span data-lang="es">Escribime</span></a
+            >
+            <span class="muted">Buenos Aires, Argentina</span>
+          </div>
         </div>
-        <nav aria-label="Footer">
-          <ul>
-            <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a></li>
-            <li><a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a></li>
-            <li><a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
-            <li><a href="contacto.html"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
-          </ul>
-        </nav>
-        <div style="display:grid;gap:0.4rem;align-content:start">
-          <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="contacto.html"><span data-lang="en">Send me a message</span><span data-lang="es">Escribime</span></a>
-          <span class="muted">Buenos Aires, Argentina</span>
+        <div class="footer-bottom">
+          <span
+            >© <span data-year>2026</span> Camila Loureiro ·
+            <span data-lang="en">Thought out and designed by me, built with the help of AI</span
+            ><span data-lang="es">Pensada y diseñada por mí, construida con ayuda de la IA</span></span
+          >
+          <span class="made-in"
+            ><span data-lang="en">Made in Argentina</span><span data-lang="es">Hecho en Argentina</span>
+            <svg
+              class="mate"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6.6 10.2c-1.7 3.4-1 8 1.6 10.3 1.9 1.6 5.7 1.6 7.6 0 2.6-2.3 3.3-6.9 1.6-10.3" />
+              <path d="M6.6 10.2c1.3 1.1 9.5 1.1 10.8 0-1.3-1.2-9.5-1.2-10.8 0z" />
+              <path d="M13.2 10.6 17.6 2.8" />
+              <path d="M16.6 2.4l2.1 1.1" />
+              <path d="M9 15.5c.4 1.6 1.4 2.8 2.6 3.4" /></svg
+          ></span>
         </div>
+        <p class="footer-privacy">
+          <span data-lang="en"
+            >I use Google Analytics and cookies to see how this site is used. I don't store personal data.</span
+          ><span data-lang="es"
+            >Uso Google Analytics y cookies para saber cómo se usa esta web. No guardo datos personales.</span
+          >
+          <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener"
+            ><span data-lang="en">How Google uses this data</span
+            ><span data-lang="es">Cómo usa Google estos datos</span></a
+          >
+        </p>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Camila Loureiro · <span data-lang="en">Thought out and designed by me, built with the help of AI</span><span data-lang="es">Pensada y diseñada por mí, construida con ayuda de la IA</span></span>
-        <span class="made-in"><span data-lang="en">Made in Argentina</span><span data-lang="es">Hecho en Argentina</span> <svg class="mate" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.2c-1.7 3.4-1 8 1.6 10.3 1.9 1.6 5.7 1.6 7.6 0 2.6-2.3 3.3-6.9 1.6-10.3"/><path d="M6.6 10.2c1.3 1.1 9.5 1.1 10.8 0-1.3-1.2-9.5-1.2-10.8 0z"/><path d="M13.2 10.6 17.6 2.8"/><path d="M16.6 2.4l2.1 1.1"/><path d="M9 15.5c.4 1.6 1.4 2.8 2.6 3.4"/></svg></span>
-      </div>
-      <p class="footer-privacy"><span data-lang="en">I use Google Analytics and cookies to see how this site is used. I don't store personal data.</span><span data-lang="es">Uso Google Analytics y cookies para saber cómo se usa esta web. No guardo datos personales.</span> <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener"><span data-lang="en">How Google uses this data</span><span data-lang="es">Cómo usa Google estos datos</span></a></p>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,5 @@
+node_modules/
+package-lock.json
+# Librerías de terceros ya minificadas: no se tocan.
+casa-cabra/three.min.js
+casa-cabra/OrbitControls.js

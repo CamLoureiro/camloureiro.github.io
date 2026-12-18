@@ -12,7 +12,9 @@
    Solo en la web publicada: los borradores y las pruebas locales no cuentan.
    Sin señales de Google ni personalización de anuncios. */
 window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
+function gtag() {
+  dataLayer.push(arguments);
+}
 
 /* "Modo yo" (SCRUM-119): entrar con ?yo=1 marca este navegador y Analytics
    deja de cargarse acá, así mis visitas no cuentan. ?yo=0 saca la marca. */
@@ -22,7 +24,9 @@ try {
   if (yo === '1') localStorage.setItem('modo-yo', '1');
   if (yo === '0') localStorage.removeItem('modo-yo');
   soyYo = localStorage.getItem('modo-yo') === '1';
-} catch (e) { /* modo privado: se mide normal */ }
+} catch {
+  /* modo privado: se mide normal */
+}
 
 if (location.hostname === 'camloureiro.github.io' && !soyYo) {
   const ga = document.createElement('script');
@@ -49,13 +53,16 @@ document.querySelectorAll('[data-cotalab-link]').forEach((link) => {
 
 const root = document.documentElement;
 
-
 /* ---------- 1. IDIOMA ----------
    El idioma inicial ya se eligió en el <head> (script corto) para
    evitar un "parpadeo". Acá solo manejamos los botones ES / EN. */
 function setLanguage(lang) {
   root.lang = lang;
-  try { localStorage.setItem('lang', lang); } catch (e) { /* modo privado: no pasa nada */ }
+  try {
+    localStorage.setItem('lang', lang);
+  } catch {
+    /* modo privado: no pasa nada */
+  }
 
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
@@ -82,7 +89,6 @@ document.querySelectorAll('[data-set-lang]').forEach((btn) => {
   btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
 });
 setLanguage(root.lang === 'es' ? 'es' : 'en');
-
 
 /* ---------- 2. MENÚ ----------
    Desktop (64rem ≈ 1024px o más): los links están siempre a la vista en la barra.
@@ -138,21 +144,23 @@ if (menuBtn && menu) {
   });
 }
 
-
 /* ---------- 3. ANIMACIONES ----------
    IntersectionObserver avisa cuando un elemento entra en pantalla
    y le agregamos la clase .is-visible (el CSS hace el resto). */
 const revealEls = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target); // se anima una sola vez
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target); // se anima una sola vez
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  );
 
   revealEls.forEach((el) => {
     // Lo que ya se ve al cargar la página aparece de inmediato
@@ -162,7 +170,6 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
-
 
 /* ---------- 4. FORMULARIO ----------
    Usa Formspree (gratis). Cuando crees tu formulario en formspree.io,
@@ -183,10 +190,16 @@ if (form) {
     e.preventDefault();
     const endpoint = form.dataset.endpoint || '';
 
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
 
     // Mientras no esté conectado a Formspree, mostramos un aviso
-    if (endpoint.includes('TU_ID_DE_FORMSPREE')) { showStatus('not-connected'); return; }
+    if (endpoint.includes('TU_ID_DE_FORMSPREE')) {
+      showStatus('not-connected');
+      return;
+    }
 
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
@@ -200,14 +213,13 @@ if (form) {
       form.reset();
       // Si se envió bien, llevamos a la página de agradecimiento
       window.location.href = 'gracias.html';
-    } catch (err) {
+    } catch {
       showStatus('error');
     } finally {
       button.disabled = false;
     }
   });
 }
-
 
 /* ---------- 5. AÑO DEL FOOTER ---------- */
 document.querySelectorAll('[data-year]').forEach((el) => {
