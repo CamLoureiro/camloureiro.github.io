@@ -1,206 +1,339 @@
 <!doctype html>
 <!-- lang="en" es el valor por defecto; el script de abajo lo ajusta según el navegador -->
 <html lang="en" data-title-en="About me · Camila Loureiro" data-title-es="Sobre mí · Camila Loureiro">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About me · Camila Loureiro</title>
-  <meta name="description" content="Camila Loureiro's story, experience and tools.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About me · Camila Loureiro</title>
+    <meta name="description" content="Camila Loureiro's story, experience and tools." />
 
-  <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Camila Loureiro">
-  <meta property="og:title" content="About me · Camila Loureiro">
-  <meta property="og:description" content="Camila Loureiro's story, experience and tools.">
-  <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Camila Loureiro: Thinking about what to build, and why.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Camila Loureiro" />
+    <meta property="og:title" content="About me · Camila Loureiro" />
+    <meta property="og:description" content="Camila Loureiro's story, experience and tools." />
+    <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Camila Loureiro: Thinking about what to build, and why." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
 
-  <!-- Elige el idioma ANTES de mostrar la página (evita que parpadee).
+    <!-- Elige el idioma ANTES de mostrar la página (evita que parpadee).
        1º lo que la persona eligió antes · 2º el idioma de su navegador. -->
-  <script>
-    (function () {
-      var lang;
-      try { lang = localStorage.getItem('lang'); } catch (e) {}
-      if (lang !== 'es' && lang !== 'en') {
-        lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-      }
-      document.documentElement.lang = lang;
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+    <script>
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'es' && lang !== 'en') {
+          lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
 
-  <!-- Tipografías de Google Fonts (gratuitas) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+    <!-- Tipografías de Google Fonts (gratuitas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261216a">
-  <script src="assets/js/main.js?v=20261216a" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="es">Ir al contenido</span></a>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216a" />
+    <script src="assets/js/main.js?v=20261216a" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"
+      ><span data-lang="en">Skip to content</span><span data-lang="es">Ir al contenido</span></a
+    >
 
-  <!-- ===== HEADER (igual en todas las páginas) ===== -->
-  <header class="site-header">
-    <div class="wrap">
-      <!-- Logo: marca CA·LO (CAmila LOureiro), sin nombre al costado -->
-      <a class="logo" href="index.html" data-aria-en="Camila Loureiro, home" data-aria-es="Camila Loureiro, inicio">
-        <span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span>
-      </a>
+    <!-- ===== HEADER (igual en todas las páginas) ===== -->
+    <header class="site-header">
+      <div class="wrap">
+        <!-- Logo: marca CA·LO (CAmila LOureiro), sin nombre al costado -->
+        <a class="logo" href="index.html" data-aria-en="Camila Loureiro, home" data-aria-es="Camila Loureiro, inicio">
+          <span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span>
+        </a>
 
-      <!-- Menú: en desktop, links en fila dentro de la barra; en celular, pantalla completa que se abre con la hamburguesa -->
-      <nav class="menu" id="menu" data-aria-en="Main menu" data-aria-es="Menú principal">
-        <ul class="menu__list">
-            <li><a href="index.html"><small>01</small><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a></li>
-            <li><a href="casos.html"><small>02</small><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a></li>
-            <li><a href="about.html" aria-current="page"><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
-            <li><a class="menu__cta" href="contacto.html"><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
-        </ul>
-        <div class="menu__footer">
-          <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span>Buenos Aires, Argentina · <span data-lang="en">Working remotely</span><span data-lang="es">Trabajo remoto</span></span>
+        <!-- Menú: en desktop, links en fila dentro de la barra; en celular, pantalla completa que se abre con la hamburguesa -->
+        <nav class="menu" id="menu" data-aria-en="Main menu" data-aria-es="Menú principal">
+          <ul class="menu__list">
+            <li>
+              <a href="index.html"
+                ><small>01</small><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a
+              >
+            </li>
+            <li>
+              <a href="casos.html"
+                ><small>02</small><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a
+              >
+            </li>
+            <li>
+              <a href="about.html" aria-current="page"
+                ><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
+              >
+            </li>
+            <li>
+              <a class="menu__cta" href="contacto.html"
+                ><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
+              >
+            </li>
+          </ul>
+          <div class="menu__footer">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <span
+              >Buenos Aires, Argentina · <span data-lang="en">Working remotely</span
+              ><span data-lang="es">Trabajo remoto</span></span
+            >
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+            <button type="button" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
+            <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+            <span class="menu-btn__label"><span data-lang="en">Menu</span><span data-lang="es">Menú</span></span>
+            <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
         </div>
-      </nav>
-
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
-          <button type="button" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
-        </div>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-          <span class="menu-btn__label"><span data-lang="en">Menu</span><span data-lang="es">Menú</span></span>
-          <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
+    <main id="main">
+      <section class="wrap page-hero">
+        <span class="eyebrow" data-lang="en">About me</span><span class="eyebrow" data-lang="es">Sobre mí</span>
+        <h1 data-lang="en">Between the technical side <em>and the business side.</em></h1>
+        <h1 data-lang="es">Entre lo técnico <em>y el negocio.</em></h1>
+      </section>
 
-    <section class="wrap page-hero">
-      <span class="eyebrow" data-lang="en">About me</span><span class="eyebrow" data-lang="es">Sobre mí</span>
-      <h1 data-lang="en">Between the technical side <em>and the business side.</em></h1>
-      <h1 data-lang="es">Entre lo técnico <em>y el negocio.</em></h1>
-    </section>
-
-    <!-- ===== HISTORIA ===== -->
-    <section class="section">
-      <div class="wrap about-grid">
-        <!-- FOTO: cuando tengas tu foto, reemplazá este comentario por:
+      <!-- ===== HISTORIA ===== -->
+      <section class="section">
+        <div class="wrap about-grid">
+          <!-- FOTO: cuando tengas tu foto, reemplazá este comentario por:
              <img class="about-photo" src="assets/img/camila.webp" alt="Camila Loureiro" width="800" height="1000"> -->
 
-        <div class="prose reveal">
-          <p class="lead" style="max-width:none" data-lang="en">I started more than 10 years ago as a web and email developer at a digital agency. There I learned to build for every device, deliver on time and care about details.</p><p class="lead" style="max-width:none" data-lang="es">Empecé hace más de 10 años como desarrolladora web y de emails en una agencia digital. Ahí aprendí a construir para cualquier dispositivo, entregar a tiempo y cuidar los detalles.</p>
-          <p data-lang="en">Then came online education, fintech and SaaS: I managed email projects, designed automated journeys, built reusable modules and documented processes. Always in the middle, between design, development, marketing and clients.</p><p data-lang="es">Después vinieron la educación online, fintech y SaaS: gestioné proyectos de email, diseñé journeys automatizados, construí módulos reutilizables y documenté procesos. Siempre en el medio, entre diseño, desarrollo, marketing y clientes.</p>
-          <p data-lang="en">My way of working is practical and to the point: I figure out what's really needed, break it down into concrete tasks and timelines, and make sure everything is tested before it goes out.</p><p data-lang="es">Mi forma de trabajar es práctica y al grano: entiendo qué se necesita de verdad, lo bajo a tareas y tiempos concretos, y me aseguro de que todo esté probado antes de salir.</p>
-          <p data-lang="en">In my last role I also led technical audits for enterprise clients and left processes documented, so the team didn't depend on a single person.</p><p data-lang="es">En mi último rol también lideré auditorías técnicas para clientes enterprise y dejé procesos documentados, para que el equipo no dependiera de una sola persona.</p>
-          <p data-lang="en">What I enjoy most is deciding what to build and why. That's why I'm growing into project and product work: I completed a diploma in project management methodologies and I keep learning every day.</p><p data-lang="es">Lo que más disfruto es definir qué construir y para qué. Por eso estoy creciendo hacia proyectos y producto: completé un diploma en metodologías de project management y sigo aprendiendo todos los días.</p>
-          <p data-lang="en">Organized, curious and always learning.</p><p data-lang="es">Organizada, curiosa y siempre aprendiendo.</p>
+          <div class="prose reveal">
+            <p class="lead" style="max-width: none" data-lang="en">
+              I started more than 10 years ago as a web and email developer at a digital agency. There I learned to
+              build for every device, deliver on time and care about details.
+            </p>
+            <p class="lead" style="max-width: none" data-lang="es">
+              Empecé hace más de 10 años como desarrolladora web y de emails en una agencia digital. Ahí aprendí a
+              construir para cualquier dispositivo, entregar a tiempo y cuidar los detalles.
+            </p>
+            <p data-lang="en">
+              Then came online education, fintech and SaaS: I managed email projects, designed automated journeys, built
+              reusable modules and documented processes. Always in the middle, between design, development, marketing
+              and clients.
+            </p>
+            <p data-lang="es">
+              Después vinieron la educación online, fintech y SaaS: gestioné proyectos de email, diseñé journeys
+              automatizados, construí módulos reutilizables y documenté procesos. Siempre en el medio, entre diseño,
+              desarrollo, marketing y clientes.
+            </p>
+            <p data-lang="en">
+              My way of working is practical and to the point: I figure out what's really needed, break it down into
+              concrete tasks and timelines, and make sure everything is tested before it goes out.
+            </p>
+            <p data-lang="es">
+              Mi forma de trabajar es práctica y al grano: entiendo qué se necesita de verdad, lo bajo a tareas y
+              tiempos concretos, y me aseguro de que todo esté probado antes de salir.
+            </p>
+            <p data-lang="en">
+              In my last role I also led technical audits for enterprise clients and left processes documented, so the
+              team didn't depend on a single person.
+            </p>
+            <p data-lang="es">
+              En mi último rol también lideré auditorías técnicas para clientes enterprise y dejé procesos documentados,
+              para que el equipo no dependiera de una sola persona.
+            </p>
+            <p data-lang="en">
+              What I enjoy most is deciding what to build and why. That's why I'm growing into project and product work:
+              I completed a diploma in project management methodologies and I keep learning every day.
+            </p>
+            <p data-lang="es">
+              Lo que más disfruto es definir qué construir y para qué. Por eso estoy creciendo hacia proyectos y
+              producto: completé un diploma en metodologías de project management y sigo aprendiendo todos los días.
+            </p>
+            <p data-lang="en">Organized, curious and always learning.</p>
+            <p data-lang="es">Organizada, curiosa y siempre aprendiendo.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== CÓMO TRABAJO ===== -->
-    <section class="section section--surface">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2 data-lang="en">How I work</h2><h2 data-lang="es">Cómo trabajo</h2>
-        </div>
-        <ul class="principles">
-          <li class="reveal">
-            <h3 data-lang="en">Details matter</h3><h3 data-lang="es">Los detalles importan</h3>
-            <p data-lang="en">I test everything before it goes out. A broken button in one inbox is a broken experience.</p><p data-lang="es">Pruebo todo antes de que salga. Un botón roto en una bandeja es una experiencia rota.</p>
-          </li>
-          <li class="reveal">
-            <h3 data-lang="en">I translate between teams</h3><h3 data-lang="es">Traduzco entre equipos</h3>
-            <p data-lang="en">I speak both marketing and development, and help both sides reach the same plan.</p><p data-lang="es">Hablo el idioma de marketing y el de desarrollo, y ayudo a que ambos lleguen al mismo plan.</p>
-          </li>
-          <li class="reveal">
-            <h3 data-lang="en">I leave things documented</h3><h3 data-lang="es">Dejo todo documentado</h3>
-            <p data-lang="en">Processes, guides and checklists, so the work doesn't depend on one person.</p><p data-lang="es">Procesos, guías y checklists, para que el trabajo no dependa de una sola persona.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== EXPERIENCIA (resumen) ===== -->
-    <section class="section" id="experience">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-lang="en">Experience</span><span class="eyebrow" data-lang="es">Experiencia</span>
-          <h2 data-lang="en">Where I've worked</h2><h2 data-lang="es">Dónde trabajé</h2>
-        </div>
-        <ol class="timeline timeline--short reveal">
-          <li class="job job--short">
-            <span class="job__date"><span data-lang="en">Sep 2022 – Aug 2026</span><span data-lang="es">Sep 2022 – Ago 2026</span></span>
-            <p class="job__role">Senior Implementation Developer</p>
-            <p class="job__company">Stensul</p>
-          </li>
-          <li class="job job--short">
-            <span class="job__date">Sep 2021 – May 2022</span>
-            <p class="job__role">Email Developer / Marketing Analyst</p>
-            <p class="job__company">Wenance</p>
-          </li>
-          <li class="job job--short">
-            <span class="job__date">Nov 2017 – Sep 2021</span>
-            <p class="job__role">Email Marketing Project Manager</p>
-            <p class="job__company">Inversor Global</p>
-          </li>
-          <li class="job job--short">
-            <span class="job__date">Mar 2013 – Nov 2017</span>
-            <p class="job__role"><span data-lang="en">Email Marketing &amp; Web Developer (Junior to Semi-Senior)</span><span data-lang="es">Email Marketing y Web Developer (de Junior a Semi-Senior)</span></p>
-            <p class="job__company">Wunderman</p>
-          </li>
-        </ol>
-        <div class="btn-row reveal">
-          <a class="btn btn--solid" href="casos.html"><span data-lang="en">See case studies</span><span data-lang="es">Ver casos</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--accent">
-      <div class="wrap cta reveal">
-        <h2 data-lang="en">If you made it this far, <em>let's talk.</em></h2>
-        <h2 data-lang="es">Si llegaste hasta acá, <em>charlemos.</em></h2>
-        <a class="btn" href="contacto.html"><span data-lang="en">Get in touch</span><span data-lang="es">Contactame</span></a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== FOOTER (igual en todas las páginas) ===== -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="logo" href="index.html" aria-label="Camila Loureiro"><span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span></a>
-          <p class="muted" style="margin-top:1rem;max-width:34ch"><span data-lang="en">From idea to launch.</span><span data-lang="es">De la idea al lanzamiento.</span></p>
-        </div>
-        <nav aria-label="Footer">
-          <ul>
-            <li><a href="index.html"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a></li>
-            <li><a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a></li>
-            <li><a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
-            <li><a href="contacto.html"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
+      <!-- ===== CÓMO TRABAJO ===== -->
+      <section class="section section--surface">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 data-lang="en">How I work</h2>
+            <h2 data-lang="es">Cómo trabajo</h2>
+          </div>
+          <ul class="principles">
+            <li class="reveal">
+              <h3 data-lang="en">Details matter</h3>
+              <h3 data-lang="es">Los detalles importan</h3>
+              <p data-lang="en">
+                I test everything before it goes out. A broken button in one inbox is a broken experience.
+              </p>
+              <p data-lang="es">
+                Pruebo todo antes de que salga. Un botón roto en una bandeja es una experiencia rota.
+              </p>
+            </li>
+            <li class="reveal">
+              <h3 data-lang="en">I translate between teams</h3>
+              <h3 data-lang="es">Traduzco entre equipos</h3>
+              <p data-lang="en">I speak both marketing and development, and help both sides reach the same plan.</p>
+              <p data-lang="es">
+                Hablo el idioma de marketing y el de desarrollo, y ayudo a que ambos lleguen al mismo plan.
+              </p>
+            </li>
+            <li class="reveal">
+              <h3 data-lang="en">I leave things documented</h3>
+              <h3 data-lang="es">Dejo todo documentado</h3>
+              <p data-lang="en">Processes, guides and checklists, so the work doesn't depend on one person.</p>
+              <p data-lang="es">Procesos, guías y checklists, para que el trabajo no dependa de una sola persona.</p>
+            </li>
           </ul>
-        </nav>
-        <div style="display:grid;gap:0.4rem;align-content:start">
-          <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="contacto.html"><span data-lang="en">Send me a message</span><span data-lang="es">Escribime</span></a>
-          <span class="muted">Buenos Aires, Argentina</span>
         </div>
+      </section>
+
+      <!-- ===== EXPERIENCIA (resumen) ===== -->
+      <section class="section" id="experience">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-lang="en">Experience</span
+            ><span class="eyebrow" data-lang="es">Experiencia</span>
+            <h2 data-lang="en">Where I've worked</h2>
+            <h2 data-lang="es">Dónde trabajé</h2>
+          </div>
+          <ol class="timeline timeline--short reveal">
+            <li class="job job--short">
+              <span class="job__date"
+                ><span data-lang="en">Sep 2022 – Aug 2026</span><span data-lang="es">Sep 2022 – Ago 2026</span></span
+              >
+              <p class="job__role">Senior Implementation Developer</p>
+              <p class="job__company">Stensul</p>
+            </li>
+            <li class="job job--short">
+              <span class="job__date">Sep 2021 – May 2022</span>
+              <p class="job__role">Email Developer / Marketing Analyst</p>
+              <p class="job__company">Wenance</p>
+            </li>
+            <li class="job job--short">
+              <span class="job__date">Nov 2017 – Sep 2021</span>
+              <p class="job__role">Email Marketing Project Manager</p>
+              <p class="job__company">Inversor Global</p>
+            </li>
+            <li class="job job--short">
+              <span class="job__date">Mar 2013 – Nov 2017</span>
+              <p class="job__role">
+                <span data-lang="en">Email Marketing &amp; Web Developer (Junior to Semi-Senior)</span
+                ><span data-lang="es">Email Marketing y Web Developer (de Junior a Semi-Senior)</span>
+              </p>
+              <p class="job__company">Wunderman</p>
+            </li>
+          </ol>
+          <div class="btn-row reveal">
+            <a class="btn btn--solid" href="casos.html"
+              ><span data-lang="en">See case studies</span><span data-lang="es">Ver casos</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--accent">
+        <div class="wrap cta reveal">
+          <h2 data-lang="en">If you made it this far, <em>let's talk.</em></h2>
+          <h2 data-lang="es">Si llegaste hasta acá, <em>charlemos.</em></h2>
+          <a class="btn" href="contacto.html"
+            ><span data-lang="en">Get in touch</span><span data-lang="es">Contactame</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (igual en todas las páginas) ===== -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="index.html" aria-label="Camila Loureiro"
+              ><span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span></a
+            >
+            <p class="muted" style="margin-top: 1rem; max-width: 34ch">
+              <span data-lang="en">From idea to launch.</span><span data-lang="es">De la idea al lanzamiento.</span>
+            </p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              <li>
+                <a href="index.html"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a>
+              </li>
+              <li>
+                <a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a>
+              </li>
+              <li>
+                <a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a>
+              </li>
+              <li>
+                <a href="contacto.html"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
+              </li>
+            </ul>
+          </nav>
+          <div style="display: grid; gap: 0.4rem; align-content: start">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="contacto.html"
+              ><span data-lang="en">Send me a message</span><span data-lang="es">Escribime</span></a
+            >
+            <span class="muted">Buenos Aires, Argentina</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span data-year>2026</span> Camila Loureiro ·
+            <span data-lang="en">Thought out and designed by me, built with the help of AI</span
+            ><span data-lang="es">Pensada y diseñada por mí, construida con ayuda de la IA</span></span
+          >
+          <span class="made-in"
+            ><span data-lang="en">Made in Argentina</span><span data-lang="es">Hecho en Argentina</span>
+            <svg
+              class="mate"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6.6 10.2c-1.7 3.4-1 8 1.6 10.3 1.9 1.6 5.7 1.6 7.6 0 2.6-2.3 3.3-6.9 1.6-10.3" />
+              <path d="M6.6 10.2c1.3 1.1 9.5 1.1 10.8 0-1.3-1.2-9.5-1.2-10.8 0z" />
+              <path d="M13.2 10.6 17.6 2.8" />
+              <path d="M16.6 2.4l2.1 1.1" />
+              <path d="M9 15.5c.4 1.6 1.4 2.8 2.6 3.4" /></svg
+          ></span>
+        </div>
+        <p class="footer-privacy">
+          <span data-lang="en"
+            >I use Google Analytics and cookies to see how this site is used. I don't store personal data.</span
+          ><span data-lang="es"
+            >Uso Google Analytics y cookies para saber cómo se usa esta web. No guardo datos personales.</span
+          >
+          <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener"
+            ><span data-lang="en">How Google uses this data</span
+            ><span data-lang="es">Cómo usa Google estos datos</span></a
+          >
+        </p>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Camila Loureiro · <span data-lang="en">Thought out and designed by me, built with the help of AI</span><span data-lang="es">Pensada y diseñada por mí, construida con ayuda de la IA</span></span>
-        <span class="made-in"><span data-lang="en">Made in Argentina</span><span data-lang="es">Hecho en Argentina</span> <svg class="mate" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.2c-1.7 3.4-1 8 1.6 10.3 1.9 1.6 5.7 1.6 7.6 0 2.6-2.3 3.3-6.9 1.6-10.3"/><path d="M6.6 10.2c1.3 1.1 9.5 1.1 10.8 0-1.3-1.2-9.5-1.2-10.8 0z"/><path d="M13.2 10.6 17.6 2.8"/><path d="M16.6 2.4l2.1 1.1"/><path d="M9 15.5c.4 1.6 1.4 2.8 2.6 3.4"/></svg></span>
-      </div>
-      <p class="footer-privacy"><span data-lang="en">I use Google Analytics and cookies to see how this site is used. I don't store personal data.</span><span data-lang="es">Uso Google Analytics y cookies para saber cómo se usa esta web. No guardo datos personales.</span> <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener"><span data-lang="en">How Google uses this data</span><span data-lang="es">Cómo usa Google estos datos</span></a></p>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

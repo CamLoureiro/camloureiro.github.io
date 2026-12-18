@@ -1,0 +1,19 @@
+# Revisa el formato (Prettier) y el código (ESLint) en cada PR y en cada push a main.
+name: Lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prettier --check .
+      - run: npx eslint .
