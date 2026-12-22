@@ -189,6 +189,20 @@
         font-family: var(--font-display);
         font-size: 1rem;
       }
+      .kitbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        pointer-events: auto;
+      }
+      .kitbar[hidden] {
+        display: none;
+      }
+      .kitbar .chip {
+        background: var(--accent);
+        color: var(--on-accent);
+        border-color: var(--accent);
+      }
       .loading {
         position: absolute;
         inset: 0;
@@ -380,6 +394,9 @@
         </div>
         <div class="viewer__cap">
           <span class="pill pill--title" id="viewName">Exterior desde la esquina</span
+          ><span class="kitbar" id="kitbar" hidden
+            ><button type="button" class="chip" id="kit-view">Abrir todos</button
+            ><button type="button" class="chip" id="isla-view">Ocultar isla y luces</button></span
           ><span class="pill" id="hint">Arrastrá para girar · rueda o pellizco para zoom</span>
         </div>
       </div>
@@ -399,7 +416,10 @@
           <p class="hint">
             En las plantas, techos y árboles se apagan solos y se prenden las medidas. La huerta tiene su propia capa.
           </p>
-          <p class="hint">Tocá un cajón, una puerta o un placar para abrirlo. Tocalo de nuevo para cerrarlo.</p>
+          <p class="hint">Las pérgolas se apagan junto con “Techos y cielorrasos”.</p>
+          <p class="hint">
+            Tocá un cajón, una puerta, un placar o el portón para abrirlo. Tocalo de nuevo para cerrarlo.
+          </p>
           <h3 style="margin-top: 1.25rem">Paredes</h3>
           <div class="chips" role="group" aria-label="Altura de paredes">
             <button type="button" class="chip" id="walls-full" aria-pressed="true">Completas</button>
@@ -418,6 +438,16 @@
           </div>
           <div class="chips" style="margin-top: 0.7rem">
             <button type="button" class="chip" id="walls-reset" disabled>Mostrar todas las paredes</button>
+          </div>
+          <h3 style="margin-top: 1.25rem">Muebles</h3>
+          <div class="chips">
+            <button type="button" class="chip" id="furn-all" aria-pressed="false">Esconder todos</button
+            ><button type="button" class="chip" id="furn-reset" disabled>Mostrar todos</button>
+          </div>
+          <div class="toggles" style="margin-top: 0.7rem">
+            <label class="toggle"
+              ><input type="checkbox" id="tap-furn" /><span>Tocar un mueble para esconderlo</span></label
+            >
           </div>
           <h3 style="margin-top: 1.25rem">Interior de los muebles de la cocina</h3>
           <div class="chips" role="group" aria-label="Interior de los muebles de la cocina">
@@ -687,6 +717,14 @@
                 <td>muro 0,30 + reja 2,00</td>
               </tr>
               <tr>
+                <td>Puerta de la reja</td>
+                <td>1,16</td>
+              </tr>
+              <tr>
+                <td>Portón de la cochera</td>
+                <td>3,67 en 2 hojas</td>
+              </tr>
+              <tr>
                 <td>Comedor a la reja de Cochera</td>
                 <td>4,00</td>
               </tr>
@@ -791,11 +829,31 @@
               </tr>
               <tr>
                 <td>Heladera · torre de horno · esquinero</td>
-                <td>1,00 · 0,65 · 0,80</td>
+                <td>1,00 · 0,65 · 0,94 × 1,15</td>
               </tr>
               <tr>
-                <td>Anafe y bacha</td>
-                <td>0,75 c/u</td>
+                <td>Lavadero: cajones · lavarropas</td>
+                <td>2 de 0,60 · 0,65</td>
+              </tr>
+              <tr>
+                <td>Mesada de la cocina</td>
+                <td>3,00</td>
+              </tr>
+              <tr>
+                <td>Extraíbles: especiero · basura · verdulero</td>
+                <td>0,40 c/u</td>
+              </tr>
+              <tr>
+                <td>Fondo del esquinero: lavadero · horno</td>
+                <td>0,65 · 0,60</td>
+              </tr>
+              <tr>
+                <td>Muebles del anafe y la bacha</td>
+                <td>0,90 c/u</td>
+              </tr>
+              <tr>
+                <td>Anafe · bacha</td>
+                <td>0,70 · 0,75</td>
               </tr>
               <tr>
                 <td>Mesa del comedor</td>
@@ -804,6 +862,10 @@
               <tr>
                 <td>Mesa de la galería</td>
                 <td>0,80 × 1,60</td>
+              </tr>
+              <tr>
+                <td>Parrilla con mesada</td>
+                <td>3,10 × 0,70</td>
               </tr>
               <tr>
                 <td>Escritorio</td>
@@ -1486,9 +1548,9 @@
           [6.99, -3.85, 0.0, 8.27, 3.09, 0.12, 24, 0, 0, -1, 0],
           [7.59, 13.32, 0.0, 25.18, 13.47, 2.0, 7, 0, 0, -1, 0],
           [25.03, -3.85, 0.0, 25.18, 13.32, 2.0, 7, 0, 0, -1, 0],
-          [5.3, -3.85, 0.0, 25.03, -3.7, 0.3, 7, 0, 0, -1, 0],
+          [8.27, -3.85, 0.0, 25.03, -3.7, 0.3, 7, 0, 0, -1, 0],
           [-0.8, 3.0, 0.0, -0.65, 13.47, 0.3, 7, 0, 0, -1, 0],
-          [2.23, -3.85, 0.0, 3.74, -3.7, 0.3, 7, 0, 0, -1, 0],
+          [2.23, -3.85, 0.0, 6.99, -3.7, 0.3, 7, 0, 0, -1, 0],
           [5.4, -3.8, 0.3, 5.425, -3.775, 2.3, 15, 0, 0, -1, 0],
           [5.52, -3.8, 0.3, 5.545, -3.775, 2.3, 15, 0, 0, -1, 0],
           [5.64, -3.8, 0.3, 5.665, -3.775, 2.3, 15, 0, 0, -1, 0],
@@ -1665,7 +1727,7 @@
           [3.38, -3.8, 0.3, 3.405, -3.775, 2.3, 15, 0, 0, -1, 0],
           [3.5, -3.8, 0.3, 3.525, -3.775, 2.3, 15, 0, 0, -1, 0],
           [3.62, -3.8, 0.3, 3.645, -3.775, 2.3, 15, 0, 0, -1, 0],
-          [2.23, -3.8, 2.24, 3.74, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [2.23, -3.8, 2.24, 6.99, -3.775, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 3.1, 0.3, -0.715, 3.125, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 3.22, 0.3, -0.715, 3.245, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 3.34, 0.3, -0.715, 3.365, 2.3, 15, 0, 0, -1, 0],
@@ -1752,7 +1814,7 @@
           [-0.74, 13.06, 0.3, -0.715, 13.085, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 13.18, 0.3, -0.715, 13.205, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 13.3, 0.3, -0.715, 13.325, 2.3, 15, 0, 0, -1, 0],
-          [5.3, -3.8, 2.24, 25.03, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [8.27, -3.8, 2.24, 25.03, -3.775, 2.3, 15, 0, 0, -1, 0],
           [-0.74, 3.0, 2.24, -0.715, 13.47, 2.3, 15, 0, 0, -1, 0],
           [-0.74, -0.7, 0.05, -0.715, -0.675, 2.3, 15, 0, 0, -1, 0],
           [-0.74, -0.58, 0.05, -0.715, -0.555, 2.3, 15, 0, 0, -1, 0],
@@ -1787,7 +1849,24 @@
           [-0.74, 2.9, 0.05, -0.715, 2.925, 2.3, 15, 0, 0, -1, 0],
           [-0.75, -0.75, 0.0, -0.7, 3.0, 0.08, 15, 0, 0, -1, 0],
           [-0.75, -0.75, 2.24, -0.7, 3.0, 2.3, 15, 0, 0, -1, 0],
-          [3.74, -3.8, 0.0, 5.3, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [3.74, -3.8, 0.3, 3.765, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [3.86, -3.8, 0.3, 3.885, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [3.98, -3.8, 0.3, 4.005, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.1, -3.8, 0.3, 4.125, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.22, -3.8, 0.3, 4.245, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.34, -3.8, 0.3, 4.365, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.46, -3.8, 0.3, 4.485, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.58, -3.8, 0.3, 4.605, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.7, -3.8, 0.3, 4.725, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.82, -3.8, 0.3, 4.845, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [4.94, -3.8, 0.3, 4.965, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [5.06, -3.8, 0.3, 5.085, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [5.18, -3.8, 0.3, 5.205, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [5.29, -3.8, 0.3, 5.315, -3.775, 2.3, 15, 0, 0, -1, 0],
+          [6.99, -3.82, 0.0, 7.05, -3.76, 2.3, 15, 0, 0, -1, 0],
+          [8.21, -3.82, 0.0, 8.27, -3.76, 2.3, 15, 0, 0, -1, 0],
+          [-0.77, -0.81, 0.0, -0.69, -0.73, 2.3, 15, 0, 0, -1, 0],
+          [-0.77, 2.94, 0.0, -0.69, 3.02, 2.3, 15, 0, 0, -1, 0],
           [23.03, 10.32, 0.0, 25.03, 13.32, 0.1, 4, 0, 0, -1, 0],
           [23.03, 13.22, 0.1, 25.03, 13.32, 2.4, 1, 0, 0, -1, 0],
           [24.93, 10.32, 0.1, 25.03, 13.22, 2.4, 1, 0, 0, -1, 0],
@@ -2147,31 +2226,31 @@
           [12.47, 3.4, 2.9, 14.07, 5.08, 2.93, 0, 3, 0, -1, 0],
           [14.25, 0.42, 2.9, 17.49, 4.26, 2.93, 0, 3, 0, -1, 0],
           [12.47, 0.98, 2.8, 14.07, 3.22, 2.83, 0, 3, 0, -1, 0],
-          [4.92, 3.31, 0.35, 4.94, 3.91, 2.56, 12, 4, 0, -1, 0],
-          [3.77, 4.46, 0.35, 4.37, 4.48, 2.56, 12, 4, 0, -1, 0],
-          [3.77, 4.48, 0.25, 4.37, 5.13, 2.6, 12, 4, 0, -1, 0],
-          [4.37, 4.51, 1.15, 4.38, 5.1, 1.75, 22, 4, 0, -1, 0],
-          [3.77, 5.13, 0.25, 4.35, 7.9, 1.11, 12, 4, 0, -1, 0],
-          [4.35, 5.13, 0.25, 4.37, 7.9, 0.35, 12, 4, 0, -1, 0],
-          [3.77, 5.13, 1.11, 4.39, 7.9, 1.15, 13, 4, 0, -1, 0],
-          [3.84, 5.578, 1.15, 4.34, 6.278, 1.16, 22, 4, 0, -1, 0],
-          [3.77, 5.553, 1.93, 4.27, 6.303, 1.98, 22, 4, 0, -1, 0],
-          [3.927, 5.788, 2.22, 4.113, 6.068, 2.6, 22, 4, 0, -1, 0],
-          [3.87, 6.827, 1.125, 4.29, 7.377, 1.155, 11, 4, 0, -1, 0],
-          [3.81, 7.077, 1.15, 3.85, 7.127, 1.5, 22, 4, 0, -1, 0],
+          [4.9, 3.31, 0.35, 4.92, 3.96, 2.56, 12, 4, 0, -1, 0],
+          [3.77, 4.23, 0.35, 4.37, 4.25, 2.56, 12, 4, 0, -1, 0],
+          [3.77, 4.25, 0.25, 4.37, 4.9, 2.6, 12, 4, 0, -1, 0],
+          [4.37, 4.28, 1.15, 4.38, 4.87, 1.75, 22, 4, 0, -1, 0],
+          [3.77, 4.9, 0.25, 4.35, 7.9, 1.11, 12, 4, 0, -1, 0],
+          [4.35, 4.9, 0.25, 4.37, 7.9, 0.35, 12, 4, 0, -1, 0],
+          [3.77, 4.9, 1.11, 4.39, 7.9, 1.15, 13, 4, 0, -1, 0],
+          [3.84, 5.4, 1.15, 4.34, 6.1, 1.16, 22, 4, 0, -1, 0],
+          [3.77, 5.375, 1.93, 4.27, 6.125, 1.98, 22, 4, 0, -1, 0],
+          [3.927, 5.61, 2.22, 4.113, 5.89, 2.6, 22, 4, 0, -1, 0],
+          [3.87, 6.675, 1.125, 4.29, 7.425, 1.155, 11, 4, 0, -1, 0],
+          [3.81, 7.025, 1.15, 3.85, 7.075, 1.5, 22, 4, 0, -1, 0],
           [3.77, 7.9, 0.25, 3.8, 8.9, 2.6, 12, 4, 0, -1, 0],
           [3.8, 7.9, 0.25, 4.4, 7.92, 2.6, 12, 4, 0, -1, 0],
           [3.8, 8.88, 0.25, 4.4, 8.9, 2.6, 12, 4, 0, -1, 0],
           [3.8, 7.92, 2.56, 4.4, 8.88, 2.6, 12, 4, 0, -1, 0],
           [3.8, 7.92, 0.25, 4.4, 8.88, 0.27, 12, 4, 0, -1, 0],
           [3.77, 3.31, 2.6, 4.42, 8.9, 2.9, 0, 4, 0, -1, 0],
-          [4.42, 3.31, 2.6, 4.94, 3.91, 2.9, 0, 4, 0, -1, 0],
-          [4.94, 3.31, 0.25, 6.12, 3.94, 1.11, 12, 4, 0, -1, 0],
-          [4.94, 3.94, 0.25, 6.12, 3.96, 0.35, 12, 4, 0, -1, 0],
+          [4.42, 3.31, 2.6, 4.92, 3.96, 2.9, 0, 4, 0, -1, 0],
+          [4.92, 3.31, 0.25, 6.12, 3.94, 1.11, 12, 4, 0, -1, 0],
+          [4.92, 3.94, 0.25, 6.12, 3.96, 0.35, 12, 4, 0, -1, 0],
           [6.12, 3.31, 0.25, 6.17, 3.94, 1.11, 12, 4, 0, -1, 0],
           [6.72, 3.31, 0.25, 6.77, 3.94, 1.11, 12, 4, 0, -1, 0],
           [6.17, 3.32, 0.27, 6.72, 3.9, 1.09, 20, 4, 0, -1, 0],
-          [4.94, 3.31, 1.11, 6.77, 3.96, 1.15, 13, 4, 0, -1, 0],
+          [4.92, 3.31, 1.11, 6.77, 3.96, 1.15, 13, 4, 0, -1, 0],
           [6.3, 3.31, 1.75, 6.7, 3.56, 2.4, 20, 4, 0, -1, 0],
           [5.35, 5.34, 0.25, 5.63, 7.26, 1.11, 12, 4, 0, -1, 0],
           [5.63, 5.34, 0.25, 5.65, 7.26, 1.11, 14, 4, 0, -1, 0],
@@ -2386,10 +2465,11 @@
           {
             "pts": [
               [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [4.92, 3.31],
+              [4.92, 3.96],
+              [4.37, 3.96],
+              [4.37, 4.25],
+              [3.77, 4.25]
             ],
             "z0": 0.25,
             "z1": 0.35,
@@ -2399,10 +2479,11 @@
           {
             "pts": [
               [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [4.92, 3.31],
+              [4.92, 3.96],
+              [4.37, 3.96],
+              [4.37, 4.25],
+              [3.77, 4.25]
             ],
             "z0": 2.56,
             "z1": 2.6,
@@ -2411,11 +2492,12 @@
           },
           {
             "pts": [
-              [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [3.78, 3.32],
+              [4.9, 3.32],
+              [4.9, 3.95],
+              [4.36, 3.95],
+              [4.36, 4.23],
+              [3.78, 4.23]
             ],
             "z0": 0.75,
             "z1": 0.77,
@@ -2424,11 +2506,12 @@
           },
           {
             "pts": [
-              [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [3.78, 3.32],
+              [4.9, 3.32],
+              [4.9, 3.95],
+              [4.36, 3.95],
+              [4.36, 4.23],
+              [3.78, 4.23]
             ],
             "z0": 1.15,
             "z1": 1.17,
@@ -2437,11 +2520,12 @@
           },
           {
             "pts": [
-              [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [3.78, 3.32],
+              [4.9, 3.32],
+              [4.9, 3.95],
+              [4.36, 3.95],
+              [4.36, 4.23],
+              [3.78, 4.23]
             ],
             "z0": 1.55,
             "z1": 1.57,
@@ -2450,11 +2534,12 @@
           },
           {
             "pts": [
-              [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [3.78, 3.32],
+              [4.9, 3.32],
+              [4.9, 3.95],
+              [4.36, 3.95],
+              [4.36, 4.23],
+              [3.78, 4.23]
             ],
             "z0": 1.95,
             "z1": 1.97,
@@ -2463,11 +2548,12 @@
           },
           {
             "pts": [
-              [3.77, 3.31],
-              [4.9399999999999995, 3.31],
-              [4.9399999999999995, 3.91],
-              [4.37, 4.48],
-              [3.77, 4.48]
+              [3.78, 3.32],
+              [4.9, 3.32],
+              [4.9, 3.95],
+              [4.36, 3.95],
+              [4.36, 4.23],
+              [3.78, 4.23]
             ],
             "z0": 2.3,
             "z1": 2.32,
@@ -2906,7 +2992,7 @@
         "frusts": [
           {
             "cx": 4.02,
-            "cy": 5.928,
+            "cy": 5.75,
             "z0": 1.98,
             "z1": 2.22,
             "wb": 0.5,
@@ -2935,13 +3021,17 @@
           { "a": [12.6, 3.4000000000000004, 0.28], "b": [12.6, 5.08, 0.28], "t": "1,68" },
           { "a": [14.25, 3.95, 0.28], "b": [17.490000000000002, 3.95, 0.28], "t": "3,24" },
           { "a": [14.55, 0.42000000000000004, 0.28], "b": [14.55, 4.26, 0.28], "t": "3,84" },
-          { "a": [5.05, 4.02, 1.17], "b": [4.48, 4.59, 1.17], "t": "0,80" },
-          { "a": [4.55, 4.48, 1.17], "b": [4.55, 5.13, 1.17], "t": "0,65" },
-          { "a": [4.55, 5.13, 1.17], "b": [4.55, 5.553, 1.17], "t": "0,42" },
-          { "a": [4.55, 5.553, 1.17], "b": [4.55, 6.303, 1.17], "t": "0,75" },
-          { "a": [4.55, 6.303, 1.17], "b": [4.55, 6.727, 1.17], "t": "0,42" },
-          { "a": [4.55, 6.727, 1.17], "b": [4.55, 7.477, 1.17], "t": "0,75" },
-          { "a": [4.55, 7.477, 1.17], "b": [4.55, 7.9, 1.17], "t": "0,42" },
+          { "a": [3.77, 3.5, 1.17], "b": [4.92, 3.5, 1.17], "t": "1,15" },
+          { "a": [3.95, 3.31, 1.17], "b": [3.95, 4.25, 1.17], "t": "0,94" },
+          { "a": [4.55, 4.25, 1.17], "b": [4.55, 4.9, 1.17], "t": "0,65" },
+          { "a": [4.55, 4.9, 1.17], "b": [4.55, 5.3, 1.17], "t": "0,40" },
+          { "a": [4.55, 5.3, 1.17], "b": [4.55, 6.2, 1.17], "t": "0,90" },
+          { "a": [4.55, 6.2, 1.17], "b": [4.55, 6.6, 1.17], "t": "0,40" },
+          { "a": [4.55, 6.6, 1.17], "b": [4.55, 7.5, 1.17], "t": "0,90" },
+          { "a": [4.55, 7.5, 1.17], "b": [4.55, 7.9, 1.17], "t": "0,40" },
+          { "a": [4.0, 4.9, 1.17], "b": [4.0, 5.4, 1.17], "t": "0,50" },
+          { "a": [4.0, 6.1, 1.17], "b": [4.0, 6.675, 1.17], "t": "0,57" },
+          { "a": [4.0, 7.425, 1.17], "b": [4.0, 7.9, 1.17], "t": "0,47" },
           { "a": [4.55, 7.9, 1.17], "b": [4.55, 8.899999999999999, 1.17], "t": "1,00" },
           { "a": [3.85, 6.402, 2.33], "b": [3.85, 7.8020000000000005, 2.33], "t": "1,40" },
           { "a": [10.82, 0.95, 1.1], "b": [10.82, 2.95, 1.1], "t": "2,00" },
@@ -2959,7 +3049,10 @@
           { "a": [-0.75, 11.0, 0.05], "b": [3.25, 11.0, 0.05], "t": "4,00 retiro" },
           { "a": [-0.75, 6.0, 0.05], "b": [3.55, 6.0, 0.05], "t": "4,30" },
           { "a": [10.25, -3.8, 0.05], "b": [10.25, 0.2, 0.05], "t": "4,00" },
-          { "a": [15.95, -3.8, 0.05], "b": [15.95, 0.2, 0.05], "t": "4,00" }
+          { "a": [15.95, -3.8, 0.05], "b": [15.95, 0.2, 0.05], "t": "4,00" },
+          { "a": [8.95, 12.35, 0.25], "b": [12.05, 12.35, 0.25], "t": "3,10" },
+          { "a": [-0.4, -0.73, 0.15], "b": [-0.4, 2.94, 0.15], "t": "3,67" },
+          { "a": [7.05, -3.4, 0.15], "b": [8.21, -3.4, 0.15], "t": "1,16" }
         ]
       }
     </script>
@@ -3016,6 +3109,24 @@
             eye: [12.0, 12.3, 3.4],
             tgt: [16.0, 7.5, 0.9],
             fov: 72,
+            hide: [5],
+          },
+          {
+            id: 'parrilla',
+            set: 'ext',
+            name: 'Parrilla',
+            eye: [7.25, 7.6, 1.85],
+            tgt: [7.25, 12.9, 1.45],
+            fov: 52,
+            hide: [5],
+          },
+          {
+            id: 'portones',
+            set: 'ext',
+            name: 'Entrada y portón',
+            eye: [-7.75, -8.2, 3.2],
+            tgt: [0.25, -1.2, 1.0],
+            fov: 55,
             hide: [5],
           },
           {
@@ -3083,6 +3194,24 @@
             eye: [4.05, 3.25, 1.6],
             tgt: [4.15, 7.0, 1.35],
             fov: 70,
+          },
+          {
+            id: 'cocina-completa',
+            set: 'int',
+            name: 'Cocina completa',
+            eye: [5.55, 7.3, 3.9],
+            tgt: [1.2, 5.5, 0.95],
+            fov: 56,
+            hide: [3, 5],
+            patio: true,
+          },
+          {
+            id: 'extraibles',
+            set: 'int',
+            name: 'Mesada y extraíbles',
+            eye: [2.75, 4.1, 2.2],
+            tgt: [1.3, 6.0, 0.75],
+            fov: 58,
           },
           { id: 'cocina', set: 'int', name: 'Cocina', eye: [3.25, 8.45, 1.75], tgt: [0.9, 4.6, 1.1], fov: 62 },
           {
@@ -3267,12 +3396,74 @@
           'Vestidor_N',
           'Dorm_N',
         ]);
+        // Muebles por pieza, para esconderlos de a uno: [nombre, x0, y0, x1, y1, z0, z1]; vale la primera zona que contiene el centro
+        const FZ = [
+          ['Cajón superior de la cocina', 3.7, 3.2, 5, 9, 2.6, 3],
+          ['Lámparas de la isla', 5.5, 5.6, 5.8, 7, 1.95, 3],
+          ['Esquinero', 3.7, 3.2, 4.96, 4.255],
+          ['Torre de horno', 3.7, 4.255, 4.45, 4.905],
+          ['Mesada de la cocina', 3.7, 4.905, 4.45, 7.9],
+          ['Heladera', 3.7, 7.9, 4.8, 8.95],
+          ['Lavadero', 4.96, 3.2, 6.8, 4.05],
+          ['Isla', 5.3, 5.25, 5.87, 7.35],
+          ['Banqueta', 5.87, 5.5, 6.25, 5.95],
+          ['Banqueta', 5.87, 6.1, 6.25, 6.5],
+          ['Banqueta', 5.87, 6.7, 6.25, 7.1],
+          ['Placar del hall', 8.25, 4.5, 8.95, 5.25],
+          ['Placar del pasillo', 7.35, 9, 8.1, 10.3],
+          ['Placar del vestidor', 12.4, 4.4, 14.1, 5.1],
+          ['Inodoro del toilette', 3.7, 9.4, 4.4, 9.9],
+          ['Lavatorio del toilette', 4.7, 9.7, 5.4, 10.25],
+          ['Silla del comedor', 5.15, 10.6, 5.7, 11.2],
+          ['Silla del comedor', 5.15, 12.4, 5.7, 12.9],
+          ['Silla del comedor', 4.2, 11.5, 4.72, 12.05],
+          ['Silla del comedor', 6.12, 11.5, 6.62, 12.05],
+          ['Mesa del comedor', 4.8, 11.25, 6.05, 12.3],
+          ['Biblioteca del comedor', 3.4, 12.85, 4.605, 13.3],
+          ['Biblioteca del comedor', 6.302, 12.85, 7.4, 13.3],
+          ['Mueble de TV del comedor', 4.605, 12.85, 6.302, 13.3],
+          ['Silla de la galería', 6.95, 6.45, 7.45, 6.96],
+          ['Silla de la galería', 6.95, 7.15, 7.45, 7.66],
+          ['Silla de la galería', 8.19, 6.45, 8.66, 6.96],
+          ['Silla de la galería', 8.19, 7.15, 8.66, 7.66],
+          ['Mesa de la galería', 7.4, 6.25, 8.25, 7.95],
+          ['Parlante', 8.45, 0.6, 8.8, 1],
+          ['Parlante', 8.45, 2.9, 8.8, 3.3],
+          ['Mueble de TV del estar', 8.45, 1, 8.86, 2.9],
+          ['Puff', 8.87, 0.9, 9.64, 1.7],
+          ['Sillón', 9.64, 0.9, 10.6, 3],
+          ['Silla del escritorio', 11.35, 1.3, 11.87, 1.8],
+          ['Silla del escritorio', 11.35, 2.1, 11.87, 2.6],
+          ['Escritorio', 10.75, 0.9, 11.3, 3],
+          ['Silla de la mesita', 11.1, 4.55, 11.56, 5.05],
+          ['Silla de la mesita', 11.88, 4.55, 12.3, 5.05],
+          ['Mesita', 11.56, 4.55, 11.88, 5.05],
+          ['Ducha', 12.4, 0.95, 14.1, 2.15],
+          ['Inodoro', 12.4, 2.16, 13.1, 2.6],
+          ['Bidet', 12.4, 2.62, 13.1, 3.1],
+          ['Lavatorio del baño', 13.5, 2.16, 14.1, 3.1],
+          ['Mesa de luz', 17, 1, 17.5, 1.45],
+          ['Mesa de luz', 17, 3.2, 17.5, 3.7],
+          ['Cama', 15.4, 1.45, 17.5, 3.2],
+          ['Cómoda', 14.2, 1.7, 14.85, 3],
+        ];
+        const furnAt = (x, y, z) =>
+          FZ.findIndex(
+            (f) => x >= f[1] && x <= f[3] && y >= f[2] && y <= f[4] && (f[5] === undefined || (z >= f[5] && z <= f[6])),
+          );
+        // barrotes que se sacan de la reja: el portón de la cochera y la puerta frente al camino de entrada
+        const enVano = (b) =>
+          b[7] === 0 &&
+          b[6] === 15 &&
+          ((b[3] <= -0.69 && b[1] >= -0.76 && b[4] <= 3.01) || (b[1] === -3.8 && b[0] >= 7 && b[3] <= 8.27));
+        // las pérgolas (maderas, vigas y columnas de metal) van con los techos
+        const esPergola = (b) => b[7] === 1 && b[9] === -1 && (b[6] === 14 || b[6] === 15) && b[5] > 2.8;
         const parts = {}; // key layer|wall|patio -> {layer, wall, patio, buckets:{mat:{pos,nor}}, edges:[]}
-        function part(layer, wall, variant) {
+        function part(layer, wall, variant, furn) {
           const patio = layer === 2 && wall >= 0 && PATIO_WALLS.has(DATA.walls[wall]);
           const v = variant || 0;
-          const key = layer + '|' + wall + '|' + (patio ? 1 : 0) + '|' + v;
-          return parts[key] || (parts[key] = { layer, wall, patio, variant: v, buckets: {}, edges: [] });
+          const key = layer + '|' + wall + '|' + (patio ? 1 : 0) + '|' + v + '|' + (furn === undefined ? '' : furn);
+          return parts[key] || (parts[key] = { layer, wall, patio, variant: v, furn, buckets: {}, edges: [] });
         }
         function push(pt, mat, b, dir) {
           const bk = pt.buckets[mat] || (pt.buckets[mat] = { pos: [], nor: [] });
@@ -3285,11 +3476,16 @@
           }
         }
         for (const b of DATA.boxes) {
-          const layer = b[7];
-          if (layer === 5) continue;
+          const layer = esPergola(b) ? 3 : b[7];
+          if (layer === 5 || enVano(b)) continue;
           const base = b[6],
             over = b[8] || {},
-            pt = part(layer, b[9], b[10]);
+            pt = part(
+              layer,
+              b[9],
+              b[10],
+              layer === 4 ? furnAt((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2) : undefined,
+            );
           for (const d of ['E', 'W', 'N', 'S', 'T', 'B']) push(pt, over[d] !== undefined ? over[d] : base, b, d);
           if (DATA.mats[base].o >= 1 && layer !== 5) {
             const xs = [b[0], b[3]],
@@ -3337,6 +3533,7 @@
           const pt = parts[k];
           const grp = new THREE.Group();
           layerObjs[pt.layer].add(grp);
+          if (pt.furn !== undefined) grp.userData.furn = pt.furn;
           const isWall = pt.wall >= 0;
           for (const mi in pt.buckets) {
             const bk = pt.buckets[mi];
@@ -3708,7 +3905,7 @@
             ball(x, -3.38, 0.35, 0.22, L1, 1.3);
             ball(x + (rnd() - 0.5) * 0.2, -3.38, 0.62, 0.05, SAL, 2);
           }
-          for (let x = 8.5; x < 17.6; x += 1.5) {
+          for (let x = 8.75; x < 17.8; x += 1.5) {
             for (let z = 0.4; z < 2.2; z += 0.32) ball(x + (rnd() - 0.5) * 0.5, -3.74, z, 0.16, L2, 0.9);
           }
           // Frente: cantero de sombra junto a la fachada (clivias y agapantos)
@@ -3982,11 +4179,34 @@
             syncLayers();
           });
         });
-        const hiddenWalls = new Set();
+        const hiddenWalls = new Set(),
+          hiddenFurn = new Set(),
+          CATS = [],
+          CAMA = FZ.findIndex((f) => f[0] === 'Cama');
         let cutMode = false,
           patioHidden = false,
           tapMode = false,
-          patioView = false;
+          patioView = false,
+          furnMode = false;
+        const ISLA = FZ.map((f, i) => (/^(Isla|Banqueta|Lámparas de la isla)$/.test(f[0]) ? i : -1)).filter(
+          (i) => i >= 0,
+        );
+        const islaOculta = () => ISLA.every((i) => hiddenFurn.has(i));
+        function syncFurn() {
+          document.getElementById('isla-view').textContent = islaOculta()
+            ? 'Mostrar isla y luces'
+            : 'Ocultar isla y luces';
+          layerObjs[4].children.forEach((o) => {
+            o.visible = !hiddenFurn.has(o.userData.furn);
+          });
+          const off = userHidden.has(4);
+          CATS.forEach((g) => {
+            g.visible = !off && !hiddenFurn.has(CAMA);
+          });
+          document.getElementById('furn-all').setAttribute('aria-pressed', String(off));
+          document.getElementById('furn-reset').disabled = !off && !hiddenFurn.size;
+          needs = true;
+        }
         function syncLayers() {
           for (const w in wallParts)
             wallParts[w].forEach((g) => {
@@ -4006,7 +4226,7 @@
             const cb = document.getElementById('layer-' + i);
             if (cb) cb.checked = !hid;
           });
-          needs = true;
+          syncFurn();
         }
 
         // vistas
@@ -4030,7 +4250,13 @@
           current = v;
           Object.values(chips).forEach((c) => c.setAttribute('aria-pressed', 'false'));
           chips[v.id].setAttribute('aria-pressed', 'true');
+          const enCocina = ['cocina-completa', 'extraibles', 'cocina', 'heladera', 'esquinero', 'isla'].includes(v.id);
           nameEl.textContent = v.name;
+          document.getElementById('kitbar').hidden = !enCocina;
+          if (!treeMode && !tapMode && !furnMode)
+            hintEl.textContent = enCocina
+              ? 'Tocá un mueble para abrirlo o cerrarlo'
+              : 'Arrastrá para girar · rueda o pellizco para zoom';
           autoHidden.clear();
           patioView = !!v.patio;
           (v.hide || []).forEach((i) => autoHidden.add(i));
@@ -4109,6 +4335,10 @@
         });
         document.getElementById('tap-hide').addEventListener('change', (e) => {
           tapMode = e.target.checked;
+          if (tapMode) {
+            furnMode = false;
+            document.getElementById('tap-furn').checked = false;
+          }
           document.getElementById('hint').textContent = tapMode
             ? 'Tocá una pared para ocultarla'
             : 'Arrastrá para girar · rueda o pellizco para zoom';
@@ -4416,6 +4646,7 @@
             keys = {},
             saved = null;
           const down0 = new THREE.Raycaster();
+
           const floorObjs = () => [layerObjs[0], layerObjs[1], ground];
           function floorAt(x, z) {
             down0.set(new THREE.Vector3(x, 1.0, z), new THREE.Vector3(0, -1, 0));
@@ -4657,6 +4888,21 @@
               mesh(g, sx, sz, sy, mat, q[0], z, -q[1]);
             };
             put(0, 0, 0, w, t, h, m);
+            if (m === AZm) {
+              const e = 0.0015,
+                q = L(0, t / 2 - e / 2),
+                a = w + 2 * G;
+              mesh(
+                layerObjs[4],
+                along === 'y' ? e : a,
+                h + 2 * G,
+                along === 'y' ? a : e,
+                KIm,
+                g.position.x + q[0],
+                g.position.y,
+                g.position.z - q[1],
+              );
+            } // hueco del cajón
             const bd = depth + 0.05,
               bh = h * 0.7,
               zb = -h / 2 + 0.02;
@@ -4705,22 +4951,189 @@
             if (it.kind === 'slide') {
               const b = it.base;
               it.g.position.set(b.x + it.amount[0] * k, b.y, b.z - it.amount[1] * k);
-            } else it.g.rotation.y = it.base + it.amount * k;
+            } else if (it.fold) {
+              it.g.rotation.y = it.base + it.amount * k * k;
+              const q = 1 - Math.min(1, k / 0.7);
+              it.fold.rotation.y = ((Math.sign(it.amount) * Math.PI) / 2) * (2 - q * q);
+            } // primero se pliega, después gira
+            else it.g.rotation.y = it.base + it.amount * k;
           }
           // --- cocina: bajomesada en cajones (frente x 1,10–1,12)
           const BM = [
-            [4.93, 5.353, [0.18, 0.28, 0.3]],
-            [5.353, 6.103, [0.3, 0.46]],
-            [6.103, 6.527, [0.18, 0.28, 0.3]],
-            [6.527, 7.277, [0.3, 0.46]],
-            [7.277, 7.7, [0.18, 0.28, 0.3]],
-          ];
-          BM.forEach(([a, b, pp]) => cajones(1.1, a, 1.12, b, FLr + 0.1, FLr + 0.86, 1, 0, 0.45, AZm, pp));
+              [5.1, 6.0],
+              [6.4, 7.3],
+            ],
+            DOS = [0.38, 0.38]; // dos cajones iguales por módulo
+          BM.forEach(([a, b]) => cajones(1.1, a, 1.12, b, FLr + 0.1, FLr + 0.86, 1, 0, 0.45, AZm, DOS));
+          // extraíbles de 0,40: un frente entero que sale con todo adentro (especiero, verdulero y basura)
+          function extraible(a, b, tipo) {
+            const cy = (a + b) / 2,
+              W = b - a,
+              H = 0.76,
+              ZC = FLr + 0.48,
+              X0 = -0.455,
+              X1 = -0.015,
+              w = 0.165,
+              g = new THREE.Group(),
+              lots = {};
+            g.position.copy(P(1.11 + DX, cy + DY, ZC));
+            mesh(g, 0.02, H - 2 * G, W - 2 * G, AZm, 0, 0, 0);
+            mesh(layerObjs[4], 0.0015, H, W, KIm, 1.1008 + DX, ZC, -(cy + DY)); // hueco del mueble
+            // x: profundidad desde el frente (negativa) · y: ancho · z: altura desde la base. Se junta todo por color en una sola malla
+            const add = (geo, c, x, y, z) => {
+              if (geo.index) geo = geo.toNonIndexed();
+              geo.translate(x, z - H / 2, -y);
+              (lots[c] = lots[c] || []).push(geo);
+            };
+            const box = (x0, y0, z0, x1, y1, z1, c) =>
+              add(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), c, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+            const ball = (x, y, z, r, c, s) => {
+              const k = new THREE.IcosahedronGeometry(r, 2);
+              k.scale(1, s || 1, 1);
+              add(k, c, x, y, z);
+            };
+            const ALAMBRE = '#1b1b1d',
+              T = 0.004;
+            function canasto(z, h) {
+              for (const q of [z, z + h]) {
+                for (const y of [-w, w - T]) box(X0, y, q, X1, y + T, q + T, ALAMBRE);
+                for (const x of [X0, X1 - T]) box(x, -w, q, x + T, w, q + T, ALAMBRE);
+              }
+              for (let i = 1; i < 8; i++) {
+                const x = X0 + (i * (X1 - X0)) / 8;
+                for (const y of [-w, w - T]) box(x, y, z, x + T, y + T, z + h, ALAMBRE);
+              }
+              for (let i = 1; i < 6; i++) {
+                const y = -w + (i * 2 * w) / 6;
+                for (const x of [X0, X1 - T]) box(x, y, z, x + T, y + T, z + h, ALAMBRE);
+                box(X0, y, z, X1, y + T, z + T, ALAMBRE);
+              }
+            }
+            if (tipo !== 'basura')
+              for (const x of [X0, X1 - 0.01])
+                for (const y of [-w - 0.004, w - 0.006]) box(x, y, 0.02, x + 0.01, y + 0.01, 0.7, ALAMBRE);
+            if (tipo === 'especias') {
+              const CS = ['#b5452c', '#d9a441', '#6f7f3a', '#8a5a34', '#c9763a', '#4f6b3c', '#a83a3a'];
+              let n = 0;
+              for (const z of [0.03, 0.275, 0.52]) {
+                canasto(z, 0.05);
+                for (let i = 0; i < 6; i++)
+                  for (let j = 0; j < 4; j++) {
+                    const x = X0 + 0.04 + i * 0.072,
+                      y = -0.114 + j * 0.076;
+                    add(new THREE.CylinderGeometry(0.025, 0.025, 0.085, 12), CS[(n++ * 3) % 7], x, y, z + 0.05);
+                    add(new THREE.CylinderGeometry(0.026, 0.026, 0.02, 12), '#26262a', x, y, z + 0.1025);
+                  }
+              }
+            }
+            if (tipo === 'verduras') {
+              const z = [0.03, 0.275, 0.52];
+              z.forEach((q) => canasto(q, 0.13));
+              // abajo: zapallos y tomates
+              ball(-0.1, -0.07, z[0] + 0.07, 0.07, '#d9822b', 0.8);
+              ball(-0.36, 0.06, z[0] + 0.07, 0.072, '#c9b48a', 0.85);
+              ball(-0.23, 0.07, z[0] + 0.065, 0.06, '#d9822b', 0.9);
+              ball(-0.36, -0.09, z[0] + 0.06, 0.055, '#4f6b3c', 0.9);
+              for (const [x, y] of [
+                [-0.23, -0.05],
+                [-0.21, -0.12],
+                [-0.28, -0.1],
+                [-0.09, 0.08],
+                [-0.1, 0.13],
+              ])
+                ball(x, y, z[0] + 0.045, 0.036, '#c8372d', 0.9);
+              // medio: zanahorias, hojas verdes y naranjas
+              for (let i = 0; i < 7; i++) {
+                const k = new THREE.ConeGeometry(0.018, 0.18, 8);
+                k.rotateX(-1.9 + 0.1 * (i % 3));
+                add(
+                  k,
+                  i % 3 === 1 ? '#e8c477' : '#e07b2a',
+                  -0.06 - i * 0.028,
+                  -0.02 + (i % 2) * 0.03,
+                  z[1] + 0.06 + (i % 2) * 0.03,
+                );
+              }
+              for (const [x, y, r] of [
+                [-0.3, 0.05, 0.06],
+                [-0.34, -0.05, 0.065],
+                [-0.4, 0.06, 0.05],
+                [-0.27, -0.09, 0.05],
+              ])
+                ball(x, y, z[1] + 0.1, r, '#3f7a34', 1.1);
+              for (const [x, y] of [
+                [-0.4, -0.11],
+                [-0.1, 0.12],
+                [-0.17, 0.12],
+              ])
+                ball(x, y, z[1] + 0.045, 0.038, '#e98a1f');
+              // arriba: ananá, melón y remolachas
+              ball(-0.1, -0.06, z[2] + 0.075, 0.052, '#b98a3a', 1.35);
+              {
+                const k = new THREE.ConeGeometry(0.035, 0.07, 7);
+                add(k, '#4f7a3a', -0.1, -0.06, z[2] + 0.165);
+              }
+              ball(-0.36, 0.02, z[2] + 0.08, 0.075, '#8fa648', 0.95);
+              for (const [x, y] of [
+                [-0.22, -0.09],
+                [-0.23, 0.0],
+                [-0.15, 0.06],
+                [-0.24, 0.09],
+                [-0.09, 0.1],
+              ])
+                ball(x, y, z[2] + 0.045, 0.04, '#7a2f45', 0.95);
+            }
+            if (tipo === 'basura') {
+              box(X0, -w, 0.02, X1, w, 0.035, ALAMBRE);
+              for (const [x0, x1, c] of [
+                [X0 + 0.005, -0.245, '#4a4d52'],
+                [-0.23, X1 - 0.005, '#5d8a4a'],
+              ]) {
+                const v = 0.15,
+                  z0 = 0.035,
+                  z1 = 0.58,
+                  t = 0.008;
+                box(x0, -v, z0, x1, v, z0 + 0.02, c);
+                box(x0, -v, z0, x0 + t, v, z1, c);
+                box(x1 - t, -v, z0, x1, v, z1, c);
+                box(x0, -v, z0, x1, -v + t, z1, c);
+                box(x0, v - t, z0, x1, v, z1, c);
+                for (const y of [-v - 0.006, v - t])
+                  box(x0 - 0.004, y, z1 - 0.02, x1 + 0.004, y + 0.014, z1 + 0.004, c);
+              }
+            }
+            for (const c in lots) {
+              const pos = [],
+                nor = [];
+              lots[c].forEach((k) => {
+                const p = k.attributes.position.array,
+                  q = k.attributes.normal.array;
+                for (let i = 0; i < p.length; i++) {
+                  pos.push(p[i]);
+                  nor.push(q[i]);
+                }
+              });
+              const k = new THREE.BufferGeometry();
+              k.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+              k.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+              const m = new THREE.Mesh(
+                k,
+                new THREE.MeshLambertMaterial({ color: new THREE.Color(c).convertSRGBToLinear() }),
+              );
+              m.castShadow = true;
+              m.receiveShadow = true;
+              g.add(m);
+            }
+            return reg(g, 'slide', [0.47, 0]);
+          }
+          extraible(4.7, 5.1, 'especias');
+          extraible(6.0, 6.4, 'basura');
+          extraible(7.3, 7.7, 'verduras');
           // lavadero (frente y 3,74–3,76)
           [
-            [1.69, 2.28],
-            [2.28, 2.87],
-          ].forEach(([a, b]) => cajones(a, 3.74, b, 3.76, FLr + 0.1, FLr + 0.86, 0, 1, 0.45, AZm, [0.18, 0.28, 0.3]));
+            [1.67, 2.27],
+            [2.27, 2.87],
+          ].forEach(([a, b]) => cajones(a, 3.74, b, 3.76, FLr + 0.1, FLr + 0.86, 0, 1, 0.45, AZm, DOS));
           // puerta del mueble del lavarropas, entornada
           door(3.52, 3.745, 180, 0.6, FLr + 0.02, FLr + 0.84, -1, AZm, 0, 100);
           // isla (frente x 2,08–2,10 hacia la cocina)
@@ -4730,12 +5143,12 @@
             [6.42, 7.06],
           ].forEach(([a, b]) => cajones(2.08, a, 2.1, b, FLr + 0.02, FLr + 0.86, -1, 0, 0.22, AZm, [0.4, 0.6]));
           // torre: dos cajones bajo el horno y puerta arriba
-          cajones(1.12, 4.3, 1.14, 4.91, FLr + 0.02, FLr + 0.88, 1, 0, 0.45, AZm, [0.5, 0.5]);
-          door(1.12, 4.3, 90, 0.61, FLr + 1.52, 2.58, -1, AZm);
+          cajones(1.12, 4.07, 1.14, 4.68, FLr + 0.02, FLr + 0.88, 1, 0, 0.45, AZm, [0.5, 0.5]);
+          door(1.12, 4.68, -90, 0.61, FLr + 1.52, 2.58, 1, AZm); // bisagra del lado de la mesada, para no cruzarse con la puerta del esquinero
           {
             const g = new THREE.Group();
             mesh(g, 0.003, 2.58 - (FLr + 1.52), 0.61, KIm, 0, 0, 0);
-            g.position.copy(P(1.1195 + DX, 4.605 + DY, (FLr + 1.52 + 2.58) / 2));
+            g.position.copy(P(1.1195 + DX, 4.375 + DY, (FLr + 1.52 + 2.58) / 2));
             layerObjs[4].add(g);
           }
           // heladera panelable de 1,00, side by side (ref. Gafa 426 L): freezer a la izquierda (0,42) y heladera a la derecha (0,58), puertas a toda altura
@@ -4793,9 +5206,49 @@
               ln.userData.open = it;
             }
           }
-          // esquinero: dos puertas sobre la ochava interior (1,69;3,71)-(1,12;4,28)
-          door(1.69, 3.71, 135, 0.4, FLr + 0.1, 2.56, -1, AZm);
-          door(1.12, 4.28, -45, 0.4, FLr + 0.1, 2.56, 1, AZm);
+          // esquinero en L (0,65 de fondo del lado del lavadero, al ras de su frente, y 0,60 del lado del horno): puerta plegable. La hoja 1 cuelga del lado del lavadero y la hoja 2 va unida a ella en el rincón;
+          // al abrir, la 2 se pliega sobre la 1 y las dos giran 180° y quedan contra el lavadero. El eje va al ras de la cara de la puerta
+          {
+            const w = 0.51,
+              w2 = 0.25,
+              h = 2.56 - (FLr + 0.1),
+              g0 = new THREE.Group(),
+              b = new THREE.Group(),
+              IX = MI('Acero inox');
+            g0.position.copy(P(4.9, 3.983, FLr + 0.1));
+            g0.rotation.y = Math.PI;
+            mesh(g0, 0.505, h - 0.004, 0.02, AZm, 0.2565, h / 2, -0.013);
+            for (const z of [0.2, h / 2, h - 0.2]) mesh(g0, 0.012, 0.08, 0.012, IX, 0, z, 0);
+            const it = reg(g0, 'rot', -Math.PI, 0);
+            // interior completo: fondos, laterales, piso y techo (coordenadas del terreno)
+            const f = new THREE.Group(),
+              Z0 = 0.35,
+              Z1 = 2.56;
+            layerObjs[4].add(f);
+            const bx = (x0, y0, z0, x1, y1, z1, m) =>
+              mesh(f, x1 - x0, z1 - z0, y1 - y0, m, (x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+            bx(3.77, 3.31, Z0, 3.776, 4.23, Z1, KIm);
+            bx(3.77, 3.31, Z0, 4.9, 3.316, Z1, KIm);
+            bx(4.894, 3.31, Z0, 4.9, 3.956, Z1, KIm);
+            bx(3.77, 4.224, Z0, 4.366, 4.23, Z1, KIm);
+            for (const z of [Z0, Z1 - 0.004]) {
+              bx(3.776, 3.316, z, 4.894, 3.956, z + 0.004, KIm);
+              bx(3.776, 3.956, z, 4.366, 4.224, z + 0.004, KIm);
+            }
+            // mueble del lavarropas: caras internas
+            const l = new THREE.Group();
+            layerObjs[4].add(l);
+            for (const x of [6.17, 6.717]) mesh(l, 0.003, 0.82, 0.62, KIm, x + 0.0015, 0.68, -3.63);
+            b.position.set(w, 0, -0.003);
+            mesh(b, w2 - 0.004, h - 0.004, 0.02, AZm, w2 / 2, h / 2, -0.01);
+            for (const z of [0.2, h / 2, h - 0.2]) mesh(b, 0.014, 0.07, 0.014, IX, 0, z, 0);
+            b.traverse((o) => {
+              if (o.isMesh) o.userData.open = it;
+            });
+            it.g.add(b);
+            it.fold = b;
+            apply(it);
+          }
           // --- placares: hall (1 puerta), pasillo y vestidor (2 corredizas)
           door(5.04, 4.38, 90, 0.6, FLr, FLr + 2.65, 1, BLm);
           slider(4.12, 8.88, FLr, 4.14, 9.45, FLr + 2.65, 0, 0.53, BLm);
@@ -4816,6 +5269,134 @@
             [1.98, 2.38],
             [2.38, 2.78],
           ].forEach(([a, b]) => drawer(10.4, a, FLr + 0.52, 10.42, b, FLr + 0.8, -1, 0, 0.28, MDm));
+          // --- reja: puerta frente al camino de entrada y portón de la cochera (2 hojas hacia adentro). Coordenadas del terreno
+          const col = (c) => {
+            const k = new THREE.Color(c);
+            k.convertSRGBToLinear();
+            return new THREE.MeshLambertMaterial({ color: k });
+          };
+          const GF = col('#38383d'),
+            CH = MI('Chapa puerta negra'),
+            IX = MI('Acero inox');
+          const lote = (it) => {
+            layerObjs[0].add(it.g);
+            return it;
+          };
+          function hojaReja(x, y, ang, w, side, n) {
+            const it = lote(door(x - DX, y - DY, ang, w, 0.14, 2.3, side, CH, 0, 90));
+            const add = (...a) => {
+              mesh(it.g, ...a).userData.open = it;
+            };
+            for (let i = 1; i < n; i++) add(w - 0.04, 0.015, 0.012, GF, w / 2, (2.16 * i) / n, side * 0.006);
+            add(0.03, 0.4, 0.03, IX, w - 0.1, 0.95, side * 0.03);
+            add(0.03, 0.4, 0.03, IX, w - 0.1, 0.95, -side * 0.05);
+          }
+          hojaReja(7.05, -3.79, 0, 1.16, 1, 8);
+          hojaReja(-0.72, -0.73, 90, 1.83, -1, 8);
+          hojaReja(-0.72, 2.94, -90, 1.83, 1, 8);
+          // --- parrilla contra el muro del fondo, frente al estar (según la foto: parrilla con campana, mesada azul a la izquierda), apoyada en un piso al nivel del perimetral
+          {
+            const g = new THREE.Group();
+            layerObjs[0].add(g);
+            const RV = col('#cbc5bd'),
+              LA = col('#7d4431'),
+              OS = col('#2a2624'),
+              CE = MI('Cemento alisado claro'),
+              HI = MI('Metal negro');
+            const ALTO = 0.14;
+            g.position.y = ALTO;
+            let sx = 0; // ALTO: lo que sube todo para quedar a 0,20; sx: corrimiento de cada módulo
+            const bx = (x0, y0, z0, x1, y1, z1, m, line) => {
+              const o = mesh(g, x1 - x0, z1 - z0, y1 - y0, m, (x0 + x1) / 2 + sx, (z0 + z1) / 2, -(y0 + y1) / 2);
+              if (line) {
+                const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), lineMat);
+                e.position.copy(o.position);
+                g.add(e);
+              }
+              return o;
+            };
+            const F = 12.67,
+              B = 13.32;
+            bx(8.64, 11.5, -ALTO, 12.3, B, 0.06, CE, 1);
+            // bajo mesada
+            bx(8.95, F, 0.06, 12.05, B, 0.16, RV);
+            bx(8.95, B - 0.05, 0.16, 12.05, B, 0.86, OS);
+            bx(8.95, F, 0.16, 9.03, B - 0.05, 0.86, RV);
+            bx(10.09, F, 0.16, 10.21, B - 0.05, 0.86, RV);
+            bx(11.93, F, 0.16, 12.05, B - 0.05, 0.86, RV);
+            bx(8.93, F - 0.03, 0.86, 12.07, B, 0.98, RV, 1);
+            // hogar: brasero a la izquierda y parrilla a la derecha
+            sx = 1.35;
+            bx(8.8, F, 0.98, 8.92, B, 1.72, RV, 1);
+            bx(9.32, F, 0.98, 9.42, B - 0.08, 1.72, RV, 1);
+            bx(10.58, F, 0.98, 10.7, B, 1.72, RV, 1);
+            bx(8.92, B - 0.08, 0.98, 10.58, B, 1.72, LA);
+            bx(8.92, F + 0.02, 0.98, 10.58, B - 0.08, 1.0, LA);
+            for (let i = 0; i < 20; i++) bx(9.45 + i * 0.058, F + 0.08, 1.22, 9.458 + i * 0.058, B - 0.12, 1.23, HI);
+            bx(9.42, F + 0.08, 1.205, 10.58, F + 0.1, 1.22, HI);
+            bx(9.42, B - 0.14, 1.205, 10.58, B - 0.12, 1.22, HI);
+            for (let i = 0; i < 6; i++) bx(8.96 + i * 0.062, F + 0.15, 1.12, 8.972 + i * 0.062, B - 0.15, 1.132, HI);
+            for (const x of [8.96, 9.27])
+              for (const y of [F + 0.15, B - 0.17]) bx(x, y, 1.0, x + 0.015, y + 0.015, 1.32, HI);
+            bx(10.7, F + 0.12, 1.55, 10.9, F + 0.135, 1.565, HI);
+            bx(10.885, F + 0.12, 1.45, 10.9, F + 0.135, 1.565, HI);
+            // campana y chimenea
+            bx(8.77, F - 0.05, 1.72, 10.73, B, 1.86, RV, 1);
+            {
+              const a = [
+                  [8.8, F - 0.02],
+                  [10.7, F - 0.02],
+                  [10.7, B],
+                  [8.8, B],
+                ].map((q) => P(q[0] + sx, q[1], 1.86)),
+                t = [
+                  [9.45, 12.9],
+                  [10.05, 12.9],
+                  [10.05, B],
+                  [9.45, B],
+                ].map((q) => P(q[0] + sx, q[1], 2.55)),
+                v = [];
+              for (let i = 0; i < 4; i++) {
+                const j = (i + 1) % 4;
+                for (const p of [a[i], a[j], t[j], a[i], t[j], t[i]]) v.push(p.x, p.y, p.z);
+              }
+              const ge = new THREE.BufferGeometry();
+              ge.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+              ge.computeVertexNormals();
+              const m = new THREE.Mesh(ge, RV);
+              m.castShadow = true;
+              m.receiveShadow = true;
+              g.add(m);
+              g.add(new THREE.LineSegments(new THREE.EdgesGeometry(ge), lineMat));
+            }
+            bx(9.47, 12.92, 2.55, 10.03, B - 0.02, 3.4, GF, 1);
+            bx(9.52, 12.97, 3.4, 9.98, B - 0.07, 3.5, HI);
+            bx(9.41, 12.86, 3.5, 10.09, B + 0.04, 3.53, GF);
+            // mesada azul con zócalo, canilla y luz sobre el muro
+            sx = -1.75;
+            bx(10.7, F - 0.03, 0.98, 11.9, B, 1.0, AZm);
+            bx(10.7, B - 0.02, 1.0, 11.9, B, 1.25, AZm);
+            bx(11.285, 13.12, 1.36, 11.315, B, 1.39, IX);
+            bx(11.285, 13.12, 1.3, 11.315, 13.15, 1.36, IX);
+            bx(11.24, B - 0.1, 1.68, 11.36, B, 1.78, BLm);
+            // puertas de chapa con manija
+            const pt = (x, y, ang, w, z0, z1, side) => {
+              const it = lote(door(x - DX, y - DY, ang, w, z0 + ALTO, z1 + ALTO, side, GF));
+              mesh(it.g, 0.02, 0.12, 0.03, IX, w - 0.05, (z1 - z0) * 0.5, -side * 0.035).userData.open = it;
+            };
+            pt(9.03, F, 0, 0.53, 0.16, 0.86, -1);
+            pt(10.09, F, 180, 0.53, 0.16, 0.86, 1);
+            pt(10.21, F, 0, 0.86, 0.16, 0.86, -1);
+            pt(11.93, F, 180, 0.86, 0.16, 0.86, 1);
+          }
+          // la puerta plegable abierta a 180° tapa la primera columna de cajones del lavadero: si uno de esos se abre, la puerta vuelve a 90°
+          const PLEG = OPENABLES.find((it) => it.fold),
+            LAV1 = OPENABLES.filter(
+              (it) =>
+                it.kind === 'slide' &&
+                Math.abs(it.g.position.x - 5.22) < 0.02 &&
+                Math.abs(it.g.position.z + 3.95) < 0.02,
+            );
           // tocar para abrir / cerrar
           let pd = null;
           renderer.domElement.addEventListener(
@@ -4828,34 +5409,58 @@
           renderer.domElement.addEventListener(
             'pointerup',
             (e) => {
-              if (!pd || treeMode || tapMode) {
+              if (!pd || treeMode || tapMode || furnMode) {
                 pd = null;
                 return;
               }
               const mv = Math.hypot(e.clientX - pd.x, e.clientY - pd.y);
               pd = null;
-              if (mv > 6) return;
-              const r = renderer.domElement.getBoundingClientRect();
-              ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-              ray.setFromCamera(ndc, camera);
-              const vis = (o) => {
-                while (o) {
-                  if (!o.visible) return false;
-                  o = o.parent;
-                }
-                return true;
-              };
-              const h = ray
-                .intersectObjects(scene.children, true)
-                .find((i) => i.object.isMesh && vis(i.object) && !(i.object.material && i.object.material.transparent));
-              if (h && h.object.userData.open) {
-                const it = h.object.userData.open;
-                it.target = it.target > 0.5 ? 0 : 1;
-                window.__lastOpenTap = performance.now();
-              }
+              if (mv > (e.pointerType === 'mouse' ? 6 : 14)) return;
+              const its = pick(e);
+              if (!its.length) return;
+              const abrir = its[0].target <= 0.05;
+              its.forEach((it) => {
+                it.target = abrir ? 1 : 0;
+              });
+              if (PLEG.target > 0.75 && LAV1.some((d) => d.target > 0.05)) PLEG.target = Math.SQRT1_2;
+              if (window.__kit) window.__kit();
+              window.__lastOpenTap = performance.now();
             },
             true,
           );
+          // qué se abre o cierra en ese punto: la puerta o el cajón tocado, o las puertas abiertas del mueble si se toca su interior
+          function pick(e) {
+            const r = renderer.domElement.getBoundingClientRect();
+            ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+            ray.setFromCamera(ndc, camera);
+            const vis = (o) => {
+              while (o) {
+                if (!o.visible) return false;
+                o = o.parent;
+              }
+              return true;
+            };
+            const h = ray
+              .intersectObjects(scene.children, true)
+              .find((i) => i.object.isMesh && vis(i.object) && !(i.object.material && i.object.material.transparent));
+            if (!h) return [];
+            if (h.object.userData.open) return [h.object.userData.open];
+            let o = h.object;
+            while (o && o.userData.furn === undefined) o = o.parent;
+            if (!o || o.userData.furn < 0) return [];
+            return OPENABLES.filter(
+              (it) => it.kind === 'rot' && it.target > 0.05 && it.g.userData.furn === o.userData.furn,
+            );
+          }
+          // con mouse, la manito avisa qué se puede abrir
+          let lastHover = 0;
+          renderer.domElement.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse' || e.buttons || treeMode || tapMode || furnMode) return;
+            const t = performance.now();
+            if (t - lastHover < 60) return;
+            lastHover = t;
+            renderer.domElement.style.cursor = pick(e).length ? 'pointer' : '';
+          });
           (function tick() {
             requestAnimationFrame(tick);
             let ch = false;
@@ -4968,6 +5573,7 @@
               );
             }
             layerObjs[9].add(g);
+            CATS.push(g);
             return g;
           }
           // naranja con blanco, echado de costado; atigrada sentada en "pancito"; calicó enroscada
@@ -4983,6 +5589,138 @@
           ell(calico, -0.07, 0.05, 0.07, 0.05, 0.04, 0.035, '#c9742e');
           ell(calico, 0.08, 0.07, 0.095, 0.05, 0.045, 0.035, '#f2ede4');
           ell(calico, 0.11, 0.1, 0.07, 0.026, 0.026, 0.021, '#e9a5a5');
+        })();
+
+        // --- abrir y cerrar todos los muebles de la cocina. Los cajones de una misma columna salen escalonados, para ver adentro de cada uno
+        (function () {
+          const kit = OPENABLES.filter((it) => {
+            const x = it.g.position.x,
+              y = -it.g.position.z;
+            return x > 3.7 && x < 6.8 && y > 3.2 && y < 8.95;
+          });
+          const btns = ['kit-view'].map((i) => document.getElementById(i));
+          const isOpen = () => kit.some((it) => it.target > 0.05);
+          function sync() {
+            const o = isOpen();
+            btns.forEach((b) => {
+              b.textContent = o ? 'Cerrar todos' : 'Abrir todos';
+            });
+          }
+          const opened = (it) => {
+            if (it.fold) return Math.SQRT1_2; // a 90°, para no tapar los cajones del lavadero
+            if (it.kind === 'rot') return Math.min(1, Math.PI / 2 / Math.abs(it.amount));
+            const pila = kit
+              .filter(
+                (o) =>
+                  o.kind === 'slide' && Math.abs(o.base.x - it.base.x) < 0.01 && Math.abs(o.base.z - it.base.z) < 0.01,
+              )
+              .sort((a, b) => a.base.y - b.base.y);
+            return 1 - pila.indexOf(it) / pila.length;
+          };
+          btns.forEach((b) =>
+            b.addEventListener('click', () => {
+              const o = isOpen();
+              kit.forEach((it) => {
+                it.target = o ? 0 : opened(it);
+              });
+              sync();
+            }),
+          );
+          window.__kit = sync;
+          sync();
+        })();
+        // --- esconder muebles: todos o de a uno
+        (function () {
+          const bb = new THREE.Box3(),
+            c = new THREE.Vector3();
+          layerObjs[4].children.forEach((o) => {
+            if (o.userData.furn === undefined) {
+              bb.setFromObject(o).getCenter(c);
+              o.userData.furn = furnAt(c.x, -c.z, c.y);
+            }
+          });
+          const tf = document.getElementById('tap-furn');
+          let pd = null;
+          document.getElementById('furn-all').addEventListener('click', () => {
+            if (userHidden.has(4)) userHidden.delete(4);
+            else userHidden.add(4);
+            syncLayers();
+          });
+          document.getElementById('isla-view').addEventListener('click', () => {
+            const o = islaOculta();
+            ISLA.forEach((i) => {
+              if (o) hiddenFurn.delete(i);
+              else hiddenFurn.add(i);
+            });
+            syncFurn();
+          });
+          document.getElementById('furn-reset').addEventListener('click', () => {
+            hiddenFurn.clear();
+            userHidden.delete(4);
+            syncLayers();
+          });
+          tf.addEventListener('change', () => {
+            furnMode = tf.checked;
+            if (furnMode) {
+              tapMode = false;
+              document.getElementById('tap-hide').checked = false;
+            }
+            hintEl.textContent = furnMode
+              ? 'Tocá un mueble para esconderlo'
+              : 'Arrastrá para girar · rueda o pellizco para zoom';
+          });
+          renderer.domElement.addEventListener(
+            'pointerdown',
+            (e) => {
+              pd = { x: e.clientX, y: e.clientY };
+            },
+            true,
+          );
+          renderer.domElement.addEventListener(
+            'pointerup',
+            (e) => {
+              if (!furnMode || !pd || treeMode) {
+                pd = null;
+                return;
+              }
+              const mv = Math.hypot(e.clientX - pd.x, e.clientY - pd.y);
+              pd = null;
+              if (mv > 6) return;
+              const r = renderer.domElement.getBoundingClientRect();
+              ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+              ray.setFromCamera(ndc, camera);
+              const vis = (o) => {
+                while (o) {
+                  if (!o.visible) return false;
+                  o = o.parent;
+                }
+                return true;
+              };
+              const furn = (o) => {
+                while (o) {
+                  if (o.userData.furn !== undefined) return o.userData.furn;
+                  o = o.parent;
+                }
+                return -1;
+              };
+              const h = ray
+                .intersectObjects(scene.children, true)
+                .find(
+                  (i) =>
+                    i.object.isMesh &&
+                    vis(i.object) &&
+                    !(cutMode && i.object.userData.wall !== undefined && i.point.y > 1.45) &&
+                    (furn(i.object) >= 0 || !i.object.material.transparent),
+                );
+              const f = h ? furn(h.object) : -1;
+              if (f < 0) return;
+              hiddenFurn.add(f);
+              window.__lastOpenTap = performance.now();
+              hintEl.textContent = 'Escondido: ' + FZ[f][0];
+              syncFurn();
+            },
+            true,
+          );
         })();
 
         document.getElementById('labels-on').addEventListener('change', (e) => {
