@@ -198,11 +198,28 @@
       .kitbar[hidden] {
         display: none;
       }
+      .playbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+        margin-top: 0.6rem;
+        max-width: 19rem;
+      }
+      .playbar .chip {
+        padding: 0.4rem 0.2rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
       .viewer__top {
         position: absolute;
         top: 12px;
         right: 12px;
         z-index: 3;
+        display: flex;
+        gap: 0.4rem;
+      }
+      .viewer__top #year-play {
+        min-width: 8.6rem;
       }
       .viewer__top .chip:not([aria-pressed='true']) {
         background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -506,8 +523,9 @@
             ><button type="button" class="chip" data-m="5">Invierno</button
             ><button type="button" class="chip" data-m="8">Primavera</button>
           </div>
-          <div class="chips" style="margin-top: 0.6rem">
-            <button type="button" class="chip" id="sun-play" aria-pressed="false">▶ Ver el día</button>
+          <div class="playbar">
+            <button type="button" class="chip" id="sun-play" aria-pressed="false">▶ Ver el día</button
+            ><button type="button" class="chip" id="year-play" aria-pressed="false">▶ Ver el año</button>
           </div>
           <p class="hint" id="sun-alt">Altura del sol 78°</p>
           <p class="hint" id="veg-read"></p>
@@ -4567,13 +4585,17 @@
             .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
           needs = true;
         }
-        sunM.addEventListener('input', updateSun);
+        sunM.addEventListener('input', () => {
+          stopYear();
+          updateSun();
+        });
         sunH.addEventListener('input', () => {
           stopPlay();
           updateSun();
         });
         document.querySelectorAll('#sun-group [data-m]').forEach((b) =>
           b.addEventListener('click', () => {
+            stopYear();
             sunM.value = b.dataset.m;
             updateSun();
           }),
@@ -4593,6 +4615,7 @@
             stopPlay();
             return;
           }
+          stopYear();
           if (+sunH.value >= 20.75) sunH.value = 5.5;
           playBtn.textContent = '❚❚ Pausa';
           playBtn.setAttribute('aria-pressed', 'true');
@@ -4607,11 +4630,46 @@
           }, 60);
         });
         updateSun();
-        // en celular, "Ver el día" va sobre el render, arriba a la derecha; en pantallas más grandes queda con los controles del sol
+        // ver el año: recorre los 12 meses a la misma hora y termina en el mes en que empezó. El botón muestra el mes
+        let year = null;
+        const yearBtn = document.getElementById('year-play');
+        function stopYear() {
+          if (year) {
+            clearInterval(year);
+            year = null;
+            yearBtn.textContent = '▶ Ver el año';
+            yearBtn.setAttribute('aria-pressed', 'false');
+          }
+        }
+        yearBtn.addEventListener('click', () => {
+          if (year) {
+            stopYear();
+            return;
+          }
+          stopPlay();
+          if (+sunH.value < 9 || +sunH.value > 16.5) sunH.value = 13; // de noche no se vería nada
+          const mostrar = () => {
+            updateSun();
+            const n = MESES[+sunM.value];
+            yearBtn.textContent = '❚❚ ' + n[0].toUpperCase() + n.slice(1);
+          };
+          yearBtn.setAttribute('aria-pressed', 'true');
+          mostrar();
+          let paso = 0;
+          year = setInterval(() => {
+            if (++paso > 12) {
+              stopYear();
+              return;
+            }
+            sunM.value = (+sunM.value + 1) % 12;
+            mostrar();
+          }, 1300);
+        });
+        // en celular, "Ver el día" y "Ver el año" van sobre el render, arriba a la derecha; en pantallas más grandes quedan con los controles del sol
         const celu = matchMedia('(max-width:760px)'),
           solBox = playBtn.parentElement;
         function ubicarSol() {
-          (celu.matches ? document.getElementById('viewer-top') : solBox).appendChild(playBtn);
+          (celu.matches ? document.getElementById('viewer-top') : solBox).append(playBtn, yearBtn);
         }
         celu.addEventListener('change', ubicarSol);
         ubicarSol();
