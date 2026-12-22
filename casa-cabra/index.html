@@ -3385,7 +3385,7 @@
         }
         // --- vegetación según el mes (hemisferio sur, clima templado). Meses de 1 a 12; las fechas son aproximadas
         const ESTACION = [];
-        let mesVeg = 0;
+        let mesVeg = -1;
         const matVeg = (() => {
           const K = {};
           return (c) =>
@@ -3393,22 +3393,66 @@
         })();
         // f(mes) dice cómo se ve la pieza: falso = no está; true = como fue dibujada; {k,c} = escala y color. base: altura desde donde crece
         function porMes(o, f, base) {
-          ESTACION.push({ o, f, base, pos: o.position.clone(), esc: o.scale.clone(), mat: o.material });
+          ESTACION.push({
+            o,
+            f,
+            base,
+            pos: o.position.clone(),
+            esc: o.scale.clone(),
+            mat: o.material,
+            col: o.material.color.clone(),
+            hoja: !!o.geometry.morphAttributes.position,
+          });
           return o;
         }
         const en =
           (...ms) =>
           (mes) =>
             ms.includes(mes);
-        function aplicarMes(mes) {
+        // p va de 0 (enero) a 12 y puede quedar entre dos meses: el tamaño y el color se mezclan. Las hojas crecen en la punta de cada rama
+        function aplicarMes(p) {
+          const i = Math.floor(p),
+            f = p - i,
+            u = f * f * (3 - 2 * f),
+            a = (i % 12) + 1,
+            b = (a % 12) + 1;
           for (const e of ESTACION) {
-            const r = e.f(mes);
-            e.o.visible = !!r;
-            if (!r) continue;
-            const k = r.k || 1;
-            e.o.scale.copy(e.esc).multiplyScalar(k);
-            if (e.base !== undefined) e.o.position.y = e.base + (e.pos.y - e.base) * k;
-            e.o.material = r.c ? matVeg(r.c) : e.mat;
+            const ra = e.f(a),
+              rb = u > 0 ? e.f(b) : ra,
+              ka = ra ? ra.k || 1 : 0,
+              kb = rb ? rb.k || 1 : 0,
+              c = e.o.userData.copa;
+            let k = ka + (kb - ka) * u;
+            // la copa llena no se achica de golpe: primero se abre en grupos de hojas y después esos grupos cambian
+            if (c && u > 0) {
+              const A = c.fase(a).t === 'llena',
+                B = c.fase(b).t === 'llena',
+                w = A ? u : 1 - u;
+              if (A !== B && c.media) k = w > 0.6 ? 1 + (((A ? kb : ka) - 1) * (w - 0.6)) / 0.4 : Math.min(1, w / 0.35);
+              else if (A !== B && !e.hoja) k = Math.max(0, 1 - w / 0.6);
+            }
+            e.o.visible = k > 0.02;
+            if (!e.o.visible) continue;
+            if (e.hoja) e.o.morphTargetInfluences[0] = 1 - k;
+            else {
+              e.o.scale.copy(e.esc).multiplyScalar(k);
+              if (e.base !== undefined) e.o.position.y = e.base + (e.pos.y - e.base) * k;
+            }
+            const color = (r, mes) => {
+              const x = c ? c.fase(mes) : r;
+              return !x || (c && !x.t) ? null : x.c ? matVeg(x.c).color : e.hoja ? c.verde : e.col;
+            };
+            const c1 = color(ra, a),
+              c2 = color(rb, b),
+              ca = c1 || c2,
+              cb = c2 || c1;
+            if (!e.hoja && ca === e.col && cb === e.col) {
+              e.o.material = e.mat;
+              continue;
+            }
+            if (!e.propio) e.propio = e.hoja ? e.mat : new THREE.MeshLambertMaterial();
+            e.propio.color.copy(ca).lerp(cb, u);
+            e.o.material = e.propio;
           }
         }
         // árboles y arbustos de hoja caduca, de enero a diciembre: [copa, color]; null = sin hojas
@@ -3538,16 +3582,27 @@
               puntas.push(p);
             }
           }
-          const hojas = (ps, rad) =>
-            juntar(
+          const hojas = (ps, rad) => {
+            const geo = juntar(
               ps.map((p) => {
                 const k = new THREE.IcosahedronGeometry(r * rad, 1);
                 k.translate(p.x, p.y, p.z);
                 return k;
               }),
             );
+            const n = geo.attributes.position.count / ps.length,
+              centros = [];
+            ps.forEach((p) => {
+              for (let i = 0; i < n; i++) centros.push(p.x, p.y, p.z);
+            });
+            geo.morphAttributes.position = [new THREE.Float32BufferAttribute(centros, 3)];
+            return geo;
+          };
           const mk = (geo) => {
-            const m = new THREE.Mesh(geo, matVeg(color));
+            const m = new THREE.Mesh(
+              geo,
+              geo.morphAttributes.position ? new THREE.MeshLambertMaterial({ morphTargets: true }) : matVeg(color),
+            );
             g.add(m);
             return m;
           };
@@ -3559,11 +3614,14 @@
                 0.15,
               ),
             );
-          const ver = (o, t) =>
+          const verde = copas[0].material.color.clone();
+          const ver = (o, t) => {
+            o.userData.copa = { fase, verde, media: t === 'media' };
             porMes(o, (mes) => {
               const e = fase(mes);
               return e.t === t && { c: e.c };
             });
+          };
           ver(media, 'media');
           ver(rala, 'rala');
           copas.forEach((o) => ver(o, 'llena'));
@@ -3742,7 +3800,7 @@
           add('Bancal 1 · tomates, lechuga y albahaca', 21.3, -1.9, (g) => {
             const s = bancal(g, 0.6, 1.8, 0.85, 0.35);
             for (const y of [-0.55, 0, 0.55]) {
-              porMes(bx(g, -0.01, y - 0.01, s, 0.01, y + 0.01, s + 1.45, C.stake), en(10, 11, 12, 1, 2, 3, 4));
+              porMes(bx(g, -0.01, y - 0.01, s, 0.01, y + 0.01, s + 1.45, C.stake), en(10, 11, 12, 1, 2, 3, 4), s);
               porMes(
                 ball(g, 0, y, s + 0.75, 0.17, C.leafD, 2.6),
                 (mes) =>
@@ -3983,7 +4041,7 @@
             const ag = Math.round(x * 2) % 2 === 0;
             ball(x, -0.75, 0.22, 0.2, ag ? L3 : L2, 0.8);
             if (ag) {
-              porMes(bx(x - 0.005, -0.755, 0.2, x + 0.005, -0.745, 0.75, L3), en(11, 12, 1));
+              porMes(bx(x - 0.005, -0.755, 0.2, x + 0.005, -0.745, 0.75, L3), en(11, 12, 1), 0.2);
               porMes(ball(x, -0.75, 0.8, 0.08, AGA), en(11, 12, 1));
             } else porMes(ball(x, -0.75, 0.42, 0.06, ORA), en(8, 9));
           }
@@ -4554,15 +4612,19 @@
           const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(LAT) - Math.tan(de) * Math.cos(LAT)) + Math.PI;
           return { alt, az };
         }
+        let posMes = +sunM.value; // mes que se está dibujando; durante una transición queda entre dos meses
         function updateSun() {
-          if (+sunM.value + 1 !== mesVeg) {
-            mesVeg = +sunM.value + 1;
-            aplicarMes(mesVeg);
-            document.getElementById('veg-read').textContent = VEG[mesVeg - 1];
-          }
           const m = +sunM.value,
-            h = +sunH.value,
-            s = solar(DOY[m], h);
+            h = +sunH.value;
+          if (posMes !== mesVeg) {
+            mesVeg = posMes;
+            aplicarMes(posMes);
+            document.getElementById('veg-read').textContent = VEG[m];
+          }
+          const i = Math.floor(posMes) % 12,
+            d0 = DOY[i],
+            d1 = i === 11 ? DOY[0] + 365 : DOY[i + 1],
+            s = solar(d0 + (d1 - d0) * (posMes % 1), h);
           const ch = Math.cos(s.alt),
             hx = Math.sin(s.az) * EAST[0] + Math.cos(s.az) * NORTH[0],
             hy = Math.sin(s.az) * EAST[1] + Math.cos(s.az) * NORTH[1];
@@ -4585,11 +4647,31 @@
             .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
           needs = true;
         }
+        // pasa de a poco al mes elegido, por el camino más corto
+        let pase = 0;
+        const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+        function irAlMes() {
+          cancelAnimationFrame(pase);
+          const de = posMes,
+            dif = ((+sunM.value - de + 18) % 12) - 6,
+            dur = quieto.matches ? 0 : Math.min(1600, 500 + 220 * Math.abs(dif));
+          let t0 = null;
+          const cuadro = (t) => {
+            if (t0 === null) t0 = t;
+            const k = dur ? Math.min(1, (t - t0) / dur) : 1;
+            posMes = k < 1 ? (de + dif * k * k * (3 - 2 * k) + 12) % 12 : +sunM.value;
+            updateSun();
+            if (k < 1) pase = requestAnimationFrame(cuadro);
+          };
+          pase = requestAnimationFrame(cuadro);
+        }
+        let horaElegida = false;
         sunM.addEventListener('input', () => {
           stopYear();
-          updateSun();
+          irAlMes();
         });
         sunH.addEventListener('input', () => {
+          horaElegida = true;
           stopPlay();
           updateSun();
         });
@@ -4597,7 +4679,7 @@
           b.addEventListener('click', () => {
             stopYear();
             sunM.value = b.dataset.m;
-            updateSun();
+            irAlMes();
           }),
         );
         let play = null;
@@ -4616,6 +4698,7 @@
             return;
           }
           stopYear();
+          horaElegida = false;
           if (+sunH.value >= 20.75) sunH.value = 5.5;
           playBtn.textContent = '❚❚ Pausa';
           playBtn.setAttribute('aria-pressed', 'true');
@@ -4630,15 +4713,16 @@
           }, 60);
         });
         updateSun();
-        // ver el año: recorre los 12 meses a la misma hora y termina en el mes en que empezó. El botón muestra el mes
+        // ver el año: recorre los 12 meses sin cortes, a la hora elegida (se puede cambiar mientras corre), y termina en el mes en que empezó. El botón muestra el mes
         let year = null;
         const yearBtn = document.getElementById('year-play');
         function stopYear() {
           if (year) {
-            clearInterval(year);
+            cancelAnimationFrame(year);
             year = null;
             yearBtn.textContent = '▶ Ver el año';
             yearBtn.setAttribute('aria-pressed', 'false');
+            irAlMes();
           }
         }
         yearBtn.addEventListener('click', () => {
@@ -4647,23 +4731,37 @@
             return;
           }
           stopPlay();
-          if (+sunH.value < 9 || +sunH.value > 16.5) sunH.value = 13; // de noche no se vería nada
-          const mostrar = () => {
-            updateSun();
-            const n = MESES[+sunM.value];
-            yearBtn.textContent = '❚❚ ' + n[0].toUpperCase() + n.slice(1);
-          };
+          if (!horaElegida && !DOY.some((d) => solar(d, +sunH.value).alt > 0)) sunH.value = 13; // "Ver el día" termina de noche: ahí no se vería nada
+          cancelAnimationFrame(pase);
           yearBtn.setAttribute('aria-pressed', 'true');
-          mostrar();
-          let paso = 0;
-          year = setInterval(() => {
-            if (++paso > 12) {
+          const de = +sunM.value;
+          let t0 = null,
+            ult = -99;
+          const cuadro = (t) => {
+            if (t0 === null) t0 = t;
+            const q = (t - t0) / 1500; // meses recorridos
+            if (q >= 12) {
+              sunM.value = de;
+              posMes = de;
               stopYear();
               return;
             }
-            sunM.value = (+sunM.value + 1) % 12;
-            mostrar();
-          }, 1300);
+            year = requestAnimationFrame(cuadro);
+            if (t - ult < 30) return;
+            ult = t;
+            const p = (de + q) % 12,
+              mes = Math.round(p) % 12;
+            sunM.value = mes;
+            posMes = quieto.matches ? mes : p;
+            updateSun();
+            const n = MESES[mes],
+              txt = '❚❚ ' + n[0].toUpperCase() + n.slice(1);
+            if (yearBtn.textContent !== txt) {
+              yearBtn.textContent = txt;
+              document.getElementById('veg-read').textContent = VEG[mes];
+            }
+          };
+          year = requestAnimationFrame(cuadro);
         });
         // en celular, "Ver el día" y "Ver el año" van sobre el render, arriba a la derecha; en pantallas más grandes quedan con los controles del sol
         const celu = matchMedia('(max-width:760px)'),
