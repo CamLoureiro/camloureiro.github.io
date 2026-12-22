@@ -198,6 +198,15 @@
       .kitbar[hidden] {
         display: none;
       }
+      .viewer__top {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+      }
+      .viewer__top .chip:not([aria-pressed='true']) {
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+      }
       .kitbar .chip {
         background: var(--accent);
         color: var(--on-accent);
@@ -385,6 +394,7 @@
     <div class="wrap">
       <div class="viewer" id="viewer">
         <div class="loading" id="loading">Cargando maqueta…</div>
+        <div class="viewer__top" id="viewer-top"></div>
         <div class="walkpad" id="walkpad" hidden>
           <button type="button" class="wk wk--f" data-k="f" aria-label="Avanzar">▲</button>
           <button type="button" class="wk wk--l" data-k="l" aria-label="Paso a la izquierda">◀</button>
@@ -4301,6 +4311,14 @@
           }, 60);
         });
         updateSun();
+        // en celular, "Ver el día" va sobre el render, arriba a la derecha; en pantallas más grandes queda con los controles del sol
+        const celu = matchMedia('(max-width:760px)'),
+          solBox = playBtn.parentElement;
+        function ubicarSol() {
+          (celu.matches ? document.getElementById('viewer-top') : solBox).appendChild(playBtn);
+        }
+        celu.addEventListener('change', ubicarSol);
+        ubicarSol();
         // --- mover árboles
         let treeMode = false,
           drag = null;
