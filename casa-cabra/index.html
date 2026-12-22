@@ -510,6 +510,7 @@
             <button type="button" class="chip" id="sun-play" aria-pressed="false">▶ Ver el día</button>
           </div>
           <p class="hint" id="sun-alt">Altura del sol 78°</p>
+          <p class="hint" id="veg-read"></p>
           <div class="toggles" style="margin-top: 0.8rem">
             <label class="toggle"
               ><input type="checkbox" id="tree-mode" /><span
@@ -3364,13 +3365,208 @@
           grp.add(sp);
           LABELS.push(sp);
         }
+        // --- vegetación según el mes (hemisferio sur, clima templado). Meses de 1 a 12; las fechas son aproximadas
+        const ESTACION = [];
+        let mesVeg = 0;
+        const matVeg = (() => {
+          const K = {};
+          return (c) =>
+            K[c] || (K[c] = new THREE.MeshLambertMaterial({ color: new THREE.Color(c).convertSRGBToLinear() }));
+        })();
+        // f(mes) dice cómo se ve la pieza: falso = no está; true = como fue dibujada; {k,c} = escala y color. base: altura desde donde crece
+        function porMes(o, f, base) {
+          ESTACION.push({ o, f, base, pos: o.position.clone(), esc: o.scale.clone(), mat: o.material });
+          return o;
+        }
+        const en =
+          (...ms) =>
+          (mes) =>
+            ms.includes(mes);
+        function aplicarMes(mes) {
+          for (const e of ESTACION) {
+            const r = e.f(mes);
+            e.o.visible = !!r;
+            if (!r) continue;
+            const k = r.k || 1;
+            e.o.scale.copy(e.esc).multiplyScalar(k);
+            if (e.base !== undefined) e.o.position.y = e.base + (e.pos.y - e.base) * k;
+            e.o.material = r.c ? matVeg(r.c) : e.mat;
+          }
+        }
+        // árboles y arbustos de hoja caduca, de enero a diciembre: [copa, color]; null = sin hojas
+        const fases = (t) => (mes) => {
+          const x = t[mes - 1] || [];
+          return { t: x[0], c: x[1] };
+        };
+        const ALMENDRO = fases([
+          ['llena'],
+          ['llena'],
+          ['llena', '#93a052'],
+          ['llena', '#b9a648'],
+          ['rala', '#c49a3f'],
+          null,
+          null,
+          ['media', '#f4d3de'],
+          ['media', '#a9c86a'],
+          ['media', '#93b862'],
+          ['llena'],
+          ['llena'],
+        ]);
+        const FRESNOS = fases([
+          ['llena'],
+          ['llena'],
+          ['llena'],
+          ['llena', '#d6b53a'],
+          ['media', '#d9ae2e'],
+          null,
+          null,
+          null,
+          ['rala', '#a9c46a'],
+          ['media', '#9dbb5a'],
+          ['llena'],
+          ['llena'],
+        ]);
+        const HIGUERA = fases([
+          ['llena'],
+          ['llena'],
+          ['llena'],
+          ['llena', '#9aa04a'],
+          ['rala', '#c9a94a'],
+          null,
+          null,
+          null,
+          ['rala', '#9ec06a'],
+          ['media', '#7fae55'],
+          ['llena'],
+          ['llena'],
+        ]);
+        const GRANADO = fases([
+          ['llena'],
+          ['llena'],
+          ['llena'],
+          ['llena', '#c9b13f'],
+          ['rala', '#d9b02f'],
+          null,
+          null,
+          null,
+          ['rala', '#b5623f'],
+          ['llena', '#7fa85a'],
+          ['llena'],
+          ['llena'],
+        ]);
+        const CEDRON = fases([
+          ['llena'],
+          ['llena'],
+          ['llena'],
+          ['llena'],
+          ['media', '#a9b35a'],
+          null,
+          null,
+          null,
+          ['rala', '#9ec06a'],
+          ['media', '#86ad55'],
+          ['llena'],
+          ['llena'],
+        ]);
+        function juntar(geos) {
+          const pos = [],
+            nor = [];
+          geos.forEach((q) => {
+            const k = q.index ? q.toNonIndexed() : q;
+            pos.push(...k.attributes.position.array);
+            nor.push(...k.attributes.normal.array);
+          });
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+          return g;
+        }
+        // ramas en (x,y) desde zi, dentro de una copa de radio r y alto h centrada en zc. Suma una copa media y una rala; "copas" son las mallas de la copa llena
+        function ramaje(g, x, y, zi, zc, r, h, semilla, color, grosor, fase, copas) {
+          let s = semilla * 7919;
+          const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+          const pt = (a, b, f) =>
+            new THREE.Vector3(
+              x + Math.cos(a) * Math.sin(b) * r * f,
+              zc + ((Math.cos(b) * h) / 2) * f,
+              -y + Math.sin(a) * Math.sin(b) * r * f,
+            );
+          const palo = (p, q, g0, g1) => {
+            const d = q.clone().sub(p),
+              l = d.length(),
+              k = new THREE.CylinderGeometry(g1, g0, l, 6);
+            k.translate(0, l / 2, 0);
+            k.applyMatrix4(
+              new THREE.Matrix4().makeRotationFromQuaternion(
+                new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()),
+              ),
+            );
+            k.translate(p.x, p.y, p.z);
+            return k;
+          };
+          const base = new THREE.Vector3(x, zi, -y),
+            ramas = [],
+            puntas = [],
+            codos = [];
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2 + rr() * 0.5,
+              b = i === 7 ? 0.1 : 0.45 + rr() * 0.95,
+              codo = pt(a, b, 0.55);
+            ramas.push(palo(base, codo, grosor, grosor * 0.55));
+            codos.push(codo);
+            for (let j = 0; j < 3; j++) {
+              const p = pt(a + (j - 1) * 0.5 + rr() * 0.2, Math.max(0.05, b + (rr() - 0.4) * 0.7), 0.84 + rr() * 0.12);
+              ramas.push(palo(codo, p, grosor * 0.5, grosor * 0.18));
+              puntas.push(p);
+            }
+          }
+          const hojas = (ps, rad) =>
+            juntar(
+              ps.map((p) => {
+                const k = new THREE.IcosahedronGeometry(r * rad, 1);
+                k.translate(p.x, p.y, p.z);
+                return k;
+              }),
+            );
+          const mk = (geo) => {
+            const m = new THREE.Mesh(geo, matVeg(color));
+            g.add(m);
+            return m;
+          };
+          const palos = mk(juntar(ramas)),
+            media = mk(hojas(puntas.concat(codos), 0.27)),
+            rala = mk(
+              hojas(
+                puntas.filter((p, i) => i % 2),
+                0.15,
+              ),
+            );
+          const ver = (o, t) =>
+            porMes(o, (mes) => {
+              const e = fase(mes);
+              return e.t === t && { c: e.c };
+            });
+          ver(media, 'media');
+          ver(rala, 'rala');
+          copas.forEach((o) => ver(o, 'llena'));
+          return [palos, media, rala];
+        }
+        const VEG = [
+          'Almendros con la copa llena. Hay tomates, morrones e higos, y florecen los agapantos.',
+          'Almendros con la copa llena. Hay tomates, morrones, higos y los primeros mburucuyás.',
+          'Los almendros empiezan a perder el verde. Hay granadas, higos y feijoas.',
+          'Almendros y fresnos amarillos. Son las últimas semanas de tomates y morrones.',
+          'Caen las hojas de almendros, fresnos, higuera y granado.',
+          'Almendros, fresnos, higuera y granado sin hojas. En la huerta quedan lechuga, ajo, verdeo y zanahorias.',
+          'Almendros, fresnos, higuera y granado sin hojas: entra más sol a la casa.',
+          'Almendros en flor, todavía sin hojas. También florecen las clivias.',
+          'Hojas nuevas en almendros, fresnos, higuera y granado. Brotan las papas.',
+          'Los árboles se van llenando. Florecen la feijoa y las lavandas, y arrancan los tomates.',
+          'Copas llenas. Florecen los agapantos, el granado y el mburucuyá.',
+          'Almendros con la copa llena. Florecen los agapantos y las lavandas, y hay tomates.',
+        ];
         const FRESNO = (() => {
           const c = new THREE.Color('#8fae4f');
-          c.convertSRGBToLinear();
-          return new THREE.MeshLambertMaterial({ color: c });
-        })();
-        const FLOR = (() => {
-          const c = new THREE.Color('#f2c6d4');
           c.convertSRGBToLinear();
           return new THREE.MeshLambertMaterial({ color: c });
         })();
@@ -3386,27 +3582,27 @@
           const fol = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), inL ? mats[c.m] : FRESNO);
           fol.scale.set(c.r, c.h / 2, c.r);
           fol.position.set(0, c.z + c.h / 2, 0);
-          if (inL) {
-            let sd = 3 + i;
-            const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-            for (let k = 0; k < 26; k++) {
-              const a = rr() * Math.PI * 2,
-                b = rr() * Math.PI * 0.75;
-              const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 0), FLOR);
-              f.position.set(
-                Math.cos(a) * Math.sin(b) * c.r * 0.97,
-                c.z + c.h / 2 + ((Math.cos(b) * c.h) / 2) * 0.97,
-                Math.sin(a) * Math.sin(b) * c.r * 0.97,
-              );
-              f.userData.tree = i;
-              treeMeshes.push(f);
-              grp.add(f);
-            }
-          }
           addLabel(grp, inL ? 'Almendro' : 'Fresno (vereda)', c.z + c.h + 0.4);
           const tr = new THREE.Mesh(new THREE.BoxGeometry(0.2, c.z + 0.3, 0.2), mats[TRUNK]);
           tr.position.set(0, (c.z + 0.3) / 2, 0);
-          [fol, tr].forEach((m) => {
+          [
+            fol,
+            tr,
+            ...ramaje(
+              grp,
+              0,
+              0,
+              c.z + 0.15,
+              c.z + c.h / 2,
+              c.r,
+              c.h,
+              11 + i,
+              '#6e5a46',
+              0.055,
+              inL ? ALMENDRO : FRESNOS,
+              [fol],
+            ),
+          ].forEach((m) => {
             m.castShadow = true;
             m.receiveShadow = true;
             m.userData.tree = i;
@@ -3528,13 +3724,30 @@
           add('Bancal 1 · tomates, lechuga y albahaca', 21.3, -1.9, (g) => {
             const s = bancal(g, 0.6, 1.8, 0.85, 0.35);
             for (const y of [-0.55, 0, 0.55]) {
-              bx(g, -0.01, y - 0.01, s, 0.01, y + 0.01, s + 1.45, C.stake);
-              ball(g, 0, y, s + 0.75, 0.17, C.leafD, 2.6);
+              porMes(bx(g, -0.01, y - 0.01, s, 0.01, y + 0.01, s + 1.45, C.stake), en(10, 11, 12, 1, 2, 3, 4));
+              porMes(
+                ball(g, 0, y, s + 0.75, 0.17, C.leafD, 2.6),
+                (mes) =>
+                  ({
+                    10: { k: 0.4 },
+                    11: { k: 0.7 },
+                    12: { k: 1 },
+                    1: { k: 1 },
+                    2: { k: 1 },
+                    3: { k: 1 },
+                    4: { k: 0.9, c: '#8a8f3f' },
+                  })[mes],
+                s,
+              );
               for (let i = 0; i < 4; i++)
-                ball(g, (rnd() - 0.5) * 0.2, y + (rnd() - 0.5) * 0.2, s + 0.4 + rnd() * 0.8, 0.035, C.red);
+                porMes(
+                  ball(g, (rnd() - 0.5) * 0.2, y + (rnd() - 0.5) * 0.2, s + 0.4 + rnd() * 0.8, 0.035, C.red),
+                  en(12, 1, 2, 3, 4),
+                );
             }
-            for (const y of [-0.78, 0.78]) ball(g, 0, y, s + 0.07, 0.09, C.leafL, 0.7);
-            for (const x of [-0.18, 0.18]) for (const y of [-0.3, 0.3]) ball(g, x, y, s + 0.12, 0.08, C.green, 1.3);
+            for (const y of [-0.78, 0.78]) porMes(ball(g, 0, y, s + 0.07, 0.09, C.leafL, 0.7), (mes) => mes > 2);
+            for (const x of [-0.18, 0.18])
+              for (const y of [-0.3, 0.3]) porMes(ball(g, x, y, s + 0.12, 0.08, C.green, 1.3), en(11, 12, 1, 2, 3, 4));
             for (const [x, y, c] of [
               [-0.2, -0.8, C.orange],
               [0.2, -0.8, C.yellow],
@@ -3547,17 +3760,35 @@
           add('Bancal 2 · papas y zanahorias', 20.25, -1.9, (g) => {
             const s = bancal(g, 0.8, 1.6, 0.4, 0.4);
             for (const y of [-0.5, 0, 0.5])
-              for (const x of [-0.18, 0.18]) ball(g, x, y - 0.1, s + 0.15, 0.13, C.leaf, 0.9);
+              for (const x of [-0.18, 0.18])
+                porMes(
+                  ball(g, x, y - 0.1, s + 0.15, 0.13, C.leaf, 0.9),
+                  (mes) =>
+                    ({
+                      9: { k: 0.5 },
+                      10: { k: 0.8 },
+                      11: { k: 1 },
+                      12: { k: 1, c: '#a3a04a' },
+                      3: { k: 0.5 },
+                      4: { k: 0.9 },
+                      5: { k: 1, c: '#a3a04a' },
+                    })[mes],
+                  s,
+                );
             for (let i = 0; i < 8; i++)
-              bx(
-                g,
-                -0.3 + (i % 4) * 0.2 - 0.01,
-                0.55 + Math.floor(i / 4) * 0.15,
+              porMes(
+                bx(
+                  g,
+                  -0.3 + (i % 4) * 0.2 - 0.01,
+                  0.55 + Math.floor(i / 4) * 0.15,
+                  s,
+                  -0.3 + (i % 4) * 0.2 + 0.01,
+                  0.57 + Math.floor(i / 4) * 0.15,
+                  s + 0.22,
+                  C.leafL,
+                ),
+                (mes) => mes !== 2 && { k: mes === 3 || mes === 9 ? 0.5 : 1 },
                 s,
-                -0.3 + (i % 4) * 0.2 + 0.01,
-                0.57 + Math.floor(i / 4) * 0.15,
-                s + 0.22,
-                C.leafL,
               );
           });
           // 3. cebollas y ajos
@@ -3566,9 +3797,27 @@
             for (let r = 0; r < 11; r++)
               for (const x of [-0.16, 0, 0.16]) {
                 const y = -0.78 + r * 0.156;
-                bx(g, x - 0.006, y - 0.006, s, x + 0.006, y + 0.006, s + 0.28, C.leafL);
-                ball(g, x, y, s + 0.02, 0.03, C.white);
-              }
+                const v = bx(g, x - 0.006, y - 0.006, s, x + 0.006, y + 0.006, s + 0.28, C.leafL),
+                  b = ball(g, x, y, s + 0.02, 0.03, C.white);
+                if (x !== 0) {
+                  porMes(
+                    v,
+                    (mes) =>
+                      ({
+                        4: { k: 0.4 },
+                        5: { k: 0.6 },
+                        6: { k: 0.8 },
+                        7: { k: 1 },
+                        8: { k: 1 },
+                        9: { k: 1 },
+                        10: { k: 1 },
+                        11: { k: 1, c: '#b9ab5a' },
+                      })[mes],
+                    s,
+                  );
+                  porMes(b, (mes) => mes >= 4 && mes <= 11);
+                }
+              } // en los bordes, ajo; al medio, verdeo todo el año
           });
           // 4. morrones y ajíes
           add('Bancal 4 · morrones y ajíes', 18.4, -1.9, (g) => {
@@ -3579,9 +3828,25 @@
               [0.2, C.orange],
               [0.6, C.red],
             ]) {
-              ball(g, 0, y, s + 0.3, 0.2, C.leaf, 1.4);
+              porMes(
+                ball(g, 0, y, s + 0.3, 0.2, C.leaf, 1.4),
+                (mes) =>
+                  ({
+                    11: { k: 0.5 },
+                    12: { k: 0.8 },
+                    1: { k: 1 },
+                    2: { k: 1 },
+                    3: { k: 1 },
+                    4: { k: 1 },
+                    5: { k: 0.8, c: '#a3a04a' },
+                  })[mes],
+                s,
+              );
               for (let i = 0; i < 3; i++)
-                ball(g, (rnd() - 0.5) * 0.25, y + (rnd() - 0.5) * 0.25, s + 0.15 + rnd() * 0.3, 0.04, c, 1.5);
+                porMes(
+                  ball(g, (rnd() - 0.5) * 0.25, y + (rnd() - 0.5) * 0.25, s + 0.15 + rnd() * 0.3, 0.04, c, 1.5),
+                  en(1, 2, 3, 4),
+                );
             }
           });
           // 5. huerta vertical: marco de madera con malla y cajones
@@ -3609,13 +3874,13 @@
             g.add(pot);
             bx(g, -0.3, -0.3, 0.5, 0.3, 0.3, 0.53, C.soil);
             bx(g, -0.05, -0.05, 0.5, 0.05, 0.05, 1.3, '#6e5a48');
-            for (const [x, y] of [
+            const copa = [
               [0.35, 0.1],
               [-0.3, 0.2],
               [0.05, -0.35],
-            ])
-              ball(g, x, y, 1.65, 0.55, C.leafD, 0.75);
-            ball(g, 0, 0, 2.0, 0.6, C.leaf, 0.7);
+            ].map(([x, y]) => ball(g, x, y, 1.65, 0.55, C.leafD, 0.75));
+            copa.push(ball(g, 0, 0, 2.0, 0.6, C.leaf, 0.7));
+            ramaje(g, 0, 0, 1.2, 1.75, 0.75, 1.2, 5, '#6e5a48', 0.03, HIGUERA, copa);
             for (const [x, y, z] of [
               [0.4, -0.1, 1.55],
               [-0.35, 0.35, 1.7],
@@ -3623,7 +3888,7 @@
               [0.3, 0.4, 1.9],
               [-0.2, -0.3, 1.95],
             ])
-              ball(g, x, y, z, 0.05, '#5b3a63', 1.2);
+              porMes(ball(g, x, y, z, 0.05, '#5b3a63', 1.2), en(12, 1, 2, 3));
           });
           window.__huertas = items;
         })();
@@ -3679,21 +3944,30 @@
           // Frente: cantero al pie de la reja (salvias y mburucuyá en la reja)
           cantero(8.4, -3.68, 17.6, -3.08);
           for (let x = 8.7; x < 17.5; x += 0.6) {
-            ball(x, -3.38, 0.35, 0.22, L1, 1.3);
-            ball(x + (rnd() - 0.5) * 0.2, -3.38, 0.62, 0.05, SAL, 2);
+            porMes(ball(x, -3.38, 0.35, 0.22, L1, 1.3), (mes) => ({ k: mes >= 6 && mes <= 8 ? 0.65 : 1 }), 0.06);
+            porMes(ball(x + (rnd() - 0.5) * 0.2, -3.38, 0.62, 0.05, SAL, 2), (mes) => mes < 6 || mes > 8);
           }
           for (let x = 8.75; x < 17.8; x += 1.5) {
             for (let z = 0.4; z < 2.2; z += 0.32) ball(x + (rnd() - 0.5) * 0.5, -3.74, z, 0.16, L2, 0.9);
-          }
+            for (const [dx, z] of [
+              [-0.15, 0.9],
+              [0.1, 1.5],
+              [0, 2.0],
+            ])
+              porMes(
+                ball(x + dx, -3.58, z, 0.045, '#b9a3dd'),
+                (mes) => en(11, 12, 1)(mes) || (en(2, 3, 4)(mes) && { c: '#e58a2a' }),
+              );
+          } // mburucuyá: flor y después fruta
           // Frente: cantero de sombra junto a la fachada (clivias y agapantos)
           cantero(8.4, -1.05, 17.6, -0.45);
           for (let x = 8.65; x < 17.5; x += 0.5) {
             const ag = Math.round(x * 2) % 2 === 0;
             ball(x, -0.75, 0.22, 0.2, ag ? L3 : L2, 0.8);
             if (ag) {
-              bx(x - 0.005, -0.755, 0.2, x + 0.005, -0.745, 0.75, L3);
-              ball(x, -0.75, 0.8, 0.08, AGA);
-            } else ball(x, -0.75, 0.42, 0.06, ORA);
+              porMes(bx(x - 0.005, -0.755, 0.2, x + 0.005, -0.745, 0.75, L3), en(11, 12, 1));
+              porMes(ball(x, -0.75, 0.8, 0.08, AGA), en(11, 12, 1));
+            } else porMes(ball(x, -0.75, 0.42, 0.06, ORA), en(8, 9));
           }
           // esquina soleada del frente: limonero y un círculo de lavandas
           bx(23.35, -1.65, 0, 23.45, -1.55, 1.0, TR);
@@ -3703,13 +3977,16 @@
           for (let i = 0; i < 10; i++) {
             const a = (i / 10) * Math.PI * 2;
             ball(23.4 + Math.cos(a) * 1.2, -1.6 + Math.sin(a) * 1.2, 0.25, 0.2, L3, 1.0);
-            ball(23.4 + Math.cos(a) * 1.2, -1.6 + Math.sin(a) * 1.2, 0.5, 0.1, LAV, 1.6);
+            porMes(ball(23.4 + Math.cos(a) * 1.2, -1.6 + Math.sin(a) * 1.2, 0.5, 0.1, LAV, 1.6), en(10, 11, 12, 1, 2));
           }
           // Cochera: cerco vivo de guayabo del país contra la reja
           for (let y = 3.6; y < 13.0; y += 0.75) {
             bx(-0.36, y - 0.04, 0, -0.28, y + 0.04, 0.5, TR);
             ball(-0.32, y, 1.15, 0.55, L2, 1.3);
-            ball(-0.32, y + 0.2, 1.5, 0.06, '#c8483e');
+            porMes(
+              ball(-0.32, y + 0.2, 1.5, 0.06, '#c8483e'),
+              (mes) => en(10, 11)(mes) || (en(3, 4, 5)(mes) && { c: '#a9b45c' }),
+            );
           }
           // Cochera: cantero de aromáticas frente a la cocina (cedrón, burrito, romero, lavanda)
           cantero(1.55, 4.6, 2.45, 8.6);
@@ -3720,14 +3997,28 @@
             [7.2, 0.5, 0.22, L3],
             [8.1, 1.2, 0.35, L1],
           ]) {
-            ball(2.0, y, h / 2 + 0.06, r, c, h / (2 * r));
+            const b = ball(2.0, y, h / 2 + 0.06, r, c, h / (2 * r));
+            if (c === L1) ramaje(g, 2.0, y, 0.08, h / 2 + 0.06, r, h, Math.round(y * 10), TR, 0.012, CEDRON, [b]);
           }
-          for (const y of [5.8, 7.2]) ball(2.0, y, 0.6, 0.08, LAV, 1.6);
+          for (const y of [5.8, 7.2]) porMes(ball(2.0, y, 0.6, 0.08, LAV, 1.6), en(10, 11, 12, 1, 2));
           // Cochera: granado
           bx(0.95, 9.15, 0, 1.05, 9.25, 0.9, TR);
-          ball(1.0, 9.2, 1.6, 0.8, L1, 0.9);
-          for (let i = 0; i < 7; i++)
-            ball(1.0 + (rnd() - 0.5) * 1.1, 9.2 + (rnd() - 0.5) * 1.1, 1.3 + rnd() * 0.6, 0.06, GRA);
+          ramaje(g, 1.0, 9.2, 0.8, 1.6, 0.8, 1.44, 9, TR, 0.035, GRANADO, [ball(1.0, 9.2, 1.6, 0.8, L1, 0.9)]);
+          for (let i = 0; i < 9; i++) {
+            const a = i * 2.4,
+              b = 0.9 + (i % 3) * 0.45;
+            porMes(
+              ball(
+                1.0 + Math.cos(a) * Math.sin(b) * 0.8,
+                9.2 + Math.sin(a) * Math.sin(b) * 0.8,
+                1.6 + Math.cos(b) * 0.72,
+                0.06,
+                GRA,
+              ),
+              (mes) =>
+                en(11, 12)(mes) ? { k: 0.6, c: '#e5521f' } : en(1, 2)(mes) ? { k: 0.8, c: '#c9703a' } : en(3, 4)(mes),
+            );
+          } // flor y después granada
           addLabel(g, 'Limonero', 3.0, 23.4, -1.6);
           addLabel(g, 'Granado', 2.7, 1.0, 9.2);
           addLabel(g, 'Feijoa (cerco)', 2.4, -0.32, 8.0);
@@ -4246,6 +4537,11 @@
           return { alt, az };
         }
         function updateSun() {
+          if (+sunM.value + 1 !== mesVeg) {
+            mesVeg = +sunM.value + 1;
+            aplicarMes(mesVeg);
+            document.getElementById('veg-read').textContent = VEG[mesVeg - 1];
+          }
           const m = +sunM.value,
             h = +sunH.value,
             s = solar(DOY[m], h);
