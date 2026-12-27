@@ -2000,3 +2000,8 @@ fieldset.field {
 .page-hero .lead + .case-index {
   margin-top: var(--space-m);
 }
+.timeline--short .job__desc {
+  grid-column: -2 / -1;
+  max-width: 60ch;
+  margin-top: 0.4rem;
+}
