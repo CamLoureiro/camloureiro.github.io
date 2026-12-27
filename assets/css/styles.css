@@ -2005,3 +2005,8 @@ fieldset.field {
   max-width: 60ch;
   margin-top: 0.4rem;
 }
+@media (min-width: 64rem) {
+  .page-hero .lead + .case-index {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
