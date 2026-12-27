@@ -1961,3 +1961,52 @@ fieldset.field {
   stroke-dasharray: 4 3;
   stroke-width: 1;
 }
+
+/* Elementos ocultos con el atributo "hidden" (ej.: el formulario de contacto) */
+.form[hidden] {
+  display: none;
+}
+
+/* Capturas reales de producto (inicio y casos) */
+.intro__art--img {
+  display: block;
+  min-height: 0;
+}
+.intro__art--img img,
+.case__shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: var(--radius);
+}
+.case__shot {
+  max-width: 48rem;
+  margin: var(--space-m) 0;
+}
+.case__shot figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.case__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+  max-width: 40rem;
+}
+.path--photo {
+  align-items: start;
+}
+.page-hero .lead + .case-index {
+  margin-top: var(--space-m);
+}
+.timeline--short .job__desc {
+  grid-column: -2 / -1;
+  max-width: 60ch;
+  margin-top: 0.4rem;
+}
+@media (min-width: 64rem) {
+  .page-hero .lead + .case-index {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

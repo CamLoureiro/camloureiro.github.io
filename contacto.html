@@ -44,8 +44,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
     />
 
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261216a" />
-    <script src="assets/js/main.js?v=20261216a" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261227a" />
+    <script src="assets/js/main.js?v=20261227a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main"
@@ -74,13 +74,18 @@
               >
             </li>
             <li>
+              <a href="po/index.html"
+                ><small>03</small><span data-lang="en">Products</span><span data-lang="es">Productos</span>
+              </a>
+            </li>
+            <li>
               <a href="about.html"
-                ><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
+                ><small>04</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
               >
             </li>
             <li>
               <a class="menu__cta" href="contacto.html" aria-current="page"
-                ><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
+                ><small>05</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
               >
             </li>
           </ul>
@@ -111,18 +116,14 @@
         <span class="eyebrow" data-lang="en">Contact</span><span class="eyebrow" data-lang="es">Contacto</span>
         <h1 data-lang="en">Let's work <em>together.</em></h1>
         <h1 data-lang="es">Trabajemos <em>juntos.</em></h1>
-        <p class="lead" data-lang="en">
-          Tell me a little about your project or the role. I'll reply within two business days.
-        </p>
-        <p class="lead" data-lang="es">
-          Contame un poco sobre tu proyecto o la posición. Te respondo en un plazo de dos días hábiles.
-        </p>
+        <p class="lead" data-lang="en">Do you have a role or a project in mind? Write to me on LinkedIn.</p>
+        <p class="lead" data-lang="es">¿Tenés una posición o un proyecto en mente? Escribime por LinkedIn.</p>
       </section>
 
       <section class="section">
         <div class="wrap contact-grid">
           <div class="contact-links reveal">
-            <span class="eyebrow" data-lang="en">Elsewhere</span><span class="eyebrow" data-lang="es">También en</span>
+            <span class="eyebrow" data-lang="en">Write to me</span><span class="eyebrow" data-lang="es">Escribime</span>
             <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <!-- Cuando tengas un mail exclusivo para el portfolio, podés sumarlo acá como texto. -->
             <p class="muted" style="color: var(--muted)">
@@ -131,11 +132,11 @@
             </p>
           </div>
 
-          <!-- FORMULARIO
+          <!-- FORMULARIO (oculto desde dic 2026: para volver a mostrarlo, sacar "hidden" del <form>)
              Funciona con Formspree (plan gratuito). Pasos:
              Los mensajes llegan al mail de tu cuenta de formspree.io.
              Si alguna vez cambiás de formulario, reemplazá el ID del final (xrpqeprp). -->
-          <form class="form reveal" id="contact-form" data-endpoint="https://formspree.io/f/xrpqeprp" novalidate>
+          <form class="form reveal" id="contact-form" data-endpoint="https://formspree.io/f/xrpqeprp" novalidate hidden>
             <div class="field">
               <label for="name"><span data-lang="en">Name</span><span data-lang="es">Nombre</span></label>
               <input id="name" name="name" type="text" autocomplete="name" required />
@@ -248,6 +249,9 @@
               </li>
               <li>
                 <a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a>
+              </li>
+              <li>
+                <a href="po/index.html"><span data-lang="en">Products</span><span data-lang="es">Productos</span> </a>
               </li>
               <li>
                 <a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a>
