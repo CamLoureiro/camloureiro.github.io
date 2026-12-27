@@ -7,7 +7,7 @@
     <title>Camila Loureiro · Portfolio</title>
     <meta
       name="description"
-      content="Camila Loureiro: email marketing, implementation and process work. 10+ years between the technical side and the business side."
+      content="Camila Loureiro: email marketing, implementation, projects and product. 10+ years between the technical side and the business side."
     />
 
     <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Camila Loureiro · Portfolio" />
     <meta
       property="og:description"
-      content="Camila Loureiro: email marketing, implementation and process work. 10+ years between the technical side and the business side."
+      content="Camila Loureiro: email marketing, implementation, projects and product. 10+ years between the technical side and the business side."
     />
     <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -50,8 +50,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
     />
 
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261216a" />
-    <script src="assets/js/main.js?v=20261216a" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261227a" />
+    <script src="assets/js/main.js?v=20261227a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main"
@@ -80,13 +80,18 @@
               >
             </li>
             <li>
+              <a href="po/index.html"
+                ><small>03</small><span data-lang="en">Products</span><span data-lang="es">Productos</span>
+              </a>
+            </li>
+            <li>
               <a href="about.html"
-                ><small>03</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
+                ><small>04</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
               >
             </li>
             <li>
               <a class="menu__cta" href="contacto.html"
-                ><small>04</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
+                ><small>05</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
               >
             </li>
           </ul>
@@ -147,31 +152,56 @@
           <div class="reveal">
             <div class="prose">
               <p class="lead" data-lang="en">
-                For more than 10 years I've built emails, landing pages and automated journeys, working between the
-                technical side and the business side.
+                I'm Camila. For more than 10 years I've worked between clients, marketing and development: I figure out
+                what's needed, break it down into concrete tasks and see it through to launch.
               </p>
               <p class="lead" data-lang="es">
-                Hace más de 10 años construyo emails, landing pages y journeys automatizados, entre el lado técnico y el
-                de negocio.
+                Soy Camila. Hace más de 10 años trabajo entre clientes, marketing y desarrollo: entiendo qué se
+                necesita, lo bajo a tareas concretas y lo acompaño hasta que sale.
               </p>
               <p data-lang="en">
-                I enjoy figuring out what to build and why, and getting teams aligned to make it happen.
+                I've done it with emails, implementations and projects (in an agency, education, fintech and SaaS). Now
+                I also create my own products.
               </p>
-              <p data-lang="es">Disfruto entender qué construir y para qué, y alinear equipos para lograrlo.</p>
+              <p data-lang="es">
+                Lo hice con emails, implementaciones y proyectos (en agencia, educación, fintech y SaaS). Hoy también
+                creo mis propios productos.
+              </p>
+              <p data-lang="en">
+                I'm looking to join a team in email marketing, implementation, projects, customer success or product.
+              </p>
+              <p data-lang="es">
+                Busco sumarme a un equipo de email marketing, implementación, proyectos, customer success o producto.
+              </p>
             </div>
             <div class="btn-row">
               <a class="btn btn--solid" href="casos.html"
                 ><span data-lang="en">See case studies</span><span data-lang="es">Ver casos</span></a
               >
-              <a class="btn" href="about.html"
+              <a class="btn" href="po/index.html"
+                ><span data-lang="en">See products</span><span data-lang="es">Ver productos</span> </a
+              ><a class="btn" href="about.html"
                 ><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
               >
             </div>
           </div>
-          <!-- Placeholder: acá va a ir una imagen que resuma cómo trabajo (tipo flujo). Todavía sin definir. -->
-          <div class="placeholder intro__art reveal" aria-hidden="true">
-            <span data-lang="en">Image coming soon</span><span data-lang="es">Imagen en preparación</span>
-          </div>
+          <!-- Render real de CotaLab (una captura por idioma). -->
+          <a class="intro__art intro__art--img reveal" href="po/index.html#cotalab">
+            <img
+              data-lang="en"
+              src="assets/img/ejemplos/cotalab-render-en.jpg"
+              width="1208"
+              height="752"
+              alt="Table designed with CotaLab, one of my products: 3D render in iron and solid wood"
+            />
+            <img
+              data-lang="es"
+              src="assets/img/ejemplos/cotalab-render-es.jpg"
+              width="1208"
+              height="752"
+              alt="Mesa diseñada con CotaLab, uno de mis productos: render 3D en hierro y madera maciza"
+            />
+          </a>
         </div>
       </section>
 
@@ -301,7 +331,7 @@
 
       <!-- ===== HISTORIA (adelanto de About me) ===== -->
       <section class="section">
-        <div class="wrap story">
+        <div class="wrap story path--photo">
           <div class="reveal">
             <span class="eyebrow" data-lang="en">My path</span><span class="eyebrow" data-lang="es">Mi recorrido</span>
             <h2 data-lang="en">From coding emails to building products</h2>
@@ -322,6 +352,21 @@
                 <span aria-hidden="true">→</span></a
               >
             </p>
+            <figure class="case__shot">
+              <img
+                src="assets/img/ejemplos/estante.jpg"
+                width="1156"
+                height="651"
+                loading="lazy"
+                alt=""
+                data-alt-en="Iron and wood shelf with hooks"
+                data-alt-es="Estante de hierro y madera con ganchos"
+              />
+              <figcaption>
+                <span data-lang="en">Outside work I also build things: this shelf, for example.</span
+                ><span data-lang="es">Fuera del trabajo también construyo: este estante, por ejemplo.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -357,6 +402,9 @@
               </li>
               <li>
                 <a href="casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a>
+              </li>
+              <li>
+                <a href="po/index.html"><span data-lang="en">Products</span><span data-lang="es">Productos</span> </a>
               </li>
               <li>
                 <a href="about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a>

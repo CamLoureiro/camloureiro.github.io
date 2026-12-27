@@ -1,0 +1,643 @@
+<!doctype html>
+<!-- lang="en" es el valor por defecto; el script de abajo lo ajusta según el navegador -->
+<html lang="en" data-title-en="Products · Camila Loureiro" data-title-es="Productos · Camila Loureiro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Products · Camila Loureiro</title>
+    <meta
+      name="description"
+      content="Products by Camila Loureiro: CotaLab, Hilván and Comidas. Problem, process, decisions and current status."
+    />
+
+    <!-- Open Graph: título, descripción e imagen que muestran LinkedIn, WhatsApp, etc. al compartir el link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Camila Loureiro" />
+    <meta property="og:title" content="Case studies · Camila Loureiro" />
+    <meta
+      property="og:description"
+      content="Products by Camila Loureiro: CotaLab, Hilván and Comidas. Problem, process, decisions and current status."
+    />
+    <meta property="og:image" content="https://camloureiro.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Camila Loureiro: Thinking about what to build, and why." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+
+    <!-- Elige el idioma ANTES de mostrar la página (evita que parpadee).
+       1º lo que la persona eligió antes · 2º el idioma de su navegador. -->
+    <script>
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'es' && lang !== 'en') {
+          lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+
+    <!-- Tipografías de Google Fonts (gratuitas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
+
+    <link rel="stylesheet" href="../assets/css/styles.css?v=20261227a" />
+    <script src="../assets/js/main.js?v=20261227a" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"
+      ><span data-lang="en">Skip to content</span><span data-lang="es">Ir al contenido</span></a
+    >
+
+    <!-- ===== HEADER (igual en todas las páginas) ===== -->
+    <header class="site-header">
+      <div class="wrap">
+        <!-- Logo: marca CA·LO (CAmila LOureiro), sin nombre al costado -->
+        <a
+          class="logo"
+          href="../index.html"
+          data-aria-en="Camila Loureiro, home"
+          data-aria-es="Camila Loureiro, inicio"
+        >
+          <span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span>
+        </a>
+
+        <!-- Menú: en desktop, links en fila dentro de la barra; en celular, pantalla completa que se abre con la hamburguesa -->
+        <nav class="menu" id="menu" data-aria-en="Main menu" data-aria-es="Menú principal">
+          <ul class="menu__list">
+            <li>
+              <a href="../index.html"
+                ><small>01</small><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a
+              >
+            </li>
+            <li>
+              <a href="../casos.html"
+                ><small>02</small><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a
+              >
+            </li>
+            <li>
+              <a href="index.html" aria-current="page"
+                ><small>03</small><span data-lang="en">Products</span><span data-lang="es">Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="../about.html"
+                ><small>04</small><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a
+              >
+            </li>
+            <li>
+              <a class="menu__cta" href="../contacto.html"
+                ><small>05</small><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a
+              >
+            </li>
+          </ul>
+          <div class="menu__footer">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <span
+              >Buenos Aires, Argentina · <span data-lang="en">Working remotely</span
+              ><span data-lang="es">Trabajo remoto</span></span
+            >
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+            <button type="button" data-set-lang="es" aria-pressed="false" lang="es">ES</button>
+            <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+            <span class="menu-btn__label"><span data-lang="en">Menu</span><span data-lang="es">Menú</span></span>
+            <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap page-hero">
+        <h1 data-lang="en">Products</h1>
+        <h1 data-lang="es">Productos</h1>
+        <p class="lead" data-lang="en">Things I build from scratch: from the problem to the launch.</p>
+        <p class="lead" data-lang="es">Lo que construyo desde cero: del problema al lanzamiento.</p>
+        <ul class="case-index">
+          <li>
+            <a href="#cotalab"
+              ><strong>CotaLab</strong><span data-lang="en">Made-to-measure furniture · Phase 1 complete</span
+              ><span data-lang="es">Muebles a medida · Fase 1 completa</span>
+            </a>
+          </li>
+          <li>
+            <a href="#hilvan"
+              ><strong>Hilván</strong><span data-lang="en">Sewing patterns · Working prototype</span
+              ><span data-lang="es">Moldes de costura · Prototipo funcional</span>
+            </a>
+          </li>
+          <li>
+            <a href="#comidas"
+              ><strong>Comidas</strong><span data-lang="en">Weekly meals · In discovery</span
+              ><span data-lang="es">Comidas de la semana · En discovery</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="section">
+        <div class="wrap">
+          <article class="case" id="cotalab">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Product 01</span
+              ><span class="eyebrow" data-lang="es">Producto 01</span>
+              <h2>CotaLab</h2>
+            </div>
+            <span class="badge" data-lang="en">Phase 1 complete</span
+            ><span class="badge" data-lang="es">Fase 1 completa</span>
+
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>
+                  <span data-lang="en">Product owner and testing</span
+                  ><span data-lang="es">Product owner y pruebas</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt>
+                <dd>
+                  <span data-lang="en">Personal product · Web tool</span
+                  ><span data-lang="es">Producto personal · Herramienta web</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>HTML · CSS · JavaScript · Three.js · Claude (IA) · GitHub · Jira</dd>
+              </div>
+            </dl>
+
+            <div class="case__body case__body--split reveal">
+              <div class="case__block">
+                <h3 data-lang="en">How it started</h3>
+                <h3 data-lang="es">Cómo nació</h3>
+                <p data-lang="en">
+                  As a hobby, I'm learning carpentry, metalwork and welding. Every time I want to build a piece of
+                  furniture, I start with two measurements or a vague idea, and lots of questions (yes, it still
+                  happens): how big should the rest be? Is this material strong enough? How much do I need to buy?
+                </p>
+                <p data-lang="es">
+                  Como hobby, estoy aprendiendo carpintería, herrería y soldadura. Cada vez que quiero hacer un mueble,
+                  arranco con dos medidas o una idea vaga y un montón de dudas (sí, me sigue pasando): ¿cuánto tiene que
+                  medir el resto?, ¿aguanta este material?, ¿cuánto compro?
+                </p>
+                <p data-lang="en">
+                  My best example is a folding table. I looked at several options and, talking with my metalwork
+                  teacher, we chose a really beautiful (and complex) design. I didn't know how to build it, what
+                  measurements to use, or even if it would be stable or open properly (spoiler: folding tables are
+                  coming to CotaLab too). Something similar happened with a shelf.
+                </p>
+                <p data-lang="es">
+                  Mi gran ejemplo es una mesa plegable. Busqué varias opciones y, hablando con mi profe de herrería,
+                  elegimos una idea súper hermosa (y compleja). No sabía cómo ejecutarla, ni las medidas, ni siquiera si
+                  iba a ser estable o si podría abrirla (spoiler: las mesas plegables también van a llegar a CotaLab).
+                  Con un estante me pasó algo parecido.
+                </p>
+                <p data-lang="en">
+                  CotaLab was born to answer those questions, and to take a product all the way, from idea to launch.
+                </p>
+                <p data-lang="es">
+                  CotaLab nació para responder esas dudas, y para hacer el camino completo de un producto, de la idea al
+                  lanzamiento.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">The problem</h3>
+                <h3 data-lang="es">El problema</h3>
+                <p data-lang="en">
+                  People who build their own furniture start with a few loose measurements. They don't know how big the
+                  rest should be, which material works best or how much to buy.
+                </p>
+                <p data-lang="es">
+                  Quien hace sus propios muebles arranca con un par de medidas sueltas. No sabe cuánto deberían medir
+                  las demás, qué material conviene ni cuánto comprar.
+                </p>
+                <h3 data-lang="en">The idea</h3>
+                <h3 data-lang="es">La idea</h3>
+                <p data-lang="en">
+                  You enter two measurements, choose the piece and the materials, and CotaLab works out the rest: it
+                  warns you if something won't work, shows a 3D render and builds the materials list.
+                </p>
+                <p data-lang="es">
+                  Cargás dos medidas, elegís el mueble y los materiales, y CotaLab calcula el resto: avisa si algo no
+                  conviene, muestra un render 3D y arma la lista de materiales.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">How I approached it</h3>
+                <h3 data-lang="es">Cómo lo encaré</h3>
+                <ul>
+                  <li data-lang="en">A brief and a discovery document before writing any code.</li>
+                  <li data-lang="es">Un brief y un discovery antes de escribir código.</li>
+                  <li data-lang="en">Phase 1 kept small: a table, a simple chair and a shelf.</li>
+                  <li data-lang="es">Una fase 1 acotada: mesa, silla simple y estante.</li>
+                  <li data-lang="en">Three layers: form, rules engine and 3D render.</li>
+                  <li data-lang="es">Tres capas: formulario, motor de reglas y render 3D.</li>
+                  <li data-lang="en">
+                    A sprint in Jira with one goal: publish phase 1 and get the first feedback from my classmates.
+                  </li>
+                  <li data-lang="es">
+                    Un sprint en Jira con un objetivo: publicar la fase 1 y recibir el primer feedback de mis compañeros
+                    del curso.
+                  </li>
+                </ul>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Where it is today</h3>
+                <h3 data-lang="es">Dónde está hoy</h3>
+                <p data-lang="en">
+                  Phase 1 is complete and live. I measure visits, completed calculations, renders viewed and feedback
+                  clicks to decide what comes next.
+                </p>
+                <p data-lang="es">
+                  La fase 1 está completa y publicada. Mido visitas, cálculos completados, renders vistos y clics en
+                  feedback para decidir qué sigue.
+                </p>
+                <div class="btn-row">
+                  <a
+                    class="btn btn--solid"
+                    href="https://camloureiro.github.io/cotalab/"
+                    target="_blank"
+                    rel="noopener"
+                    data-cotalab-link
+                    ><span data-lang="en">Try CotaLab ↗</span><span data-lang="es">Probar CotaLab ↗</span></a
+                  >
+                  <a
+                    class="btn"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSeo3RANWX6LpPB-HMrFo8tN8Nq86Fv1-qN1KzXuvIWqabShiQ/viewform"
+                    target="_blank"
+                    rel="noopener"
+                    ><span data-lang="en">Leave feedback ↗</span><span data-lang="es">Dejar feedback ↗</span></a
+                  >
+                </div>
+              </div>
+            </div>
+            <figure class="case__shot reveal">
+              <img
+                data-lang="en"
+                src="../assets/img/ejemplos/cotalab-resultado-en.jpg"
+                width="1400"
+                height="1462"
+                loading="lazy"
+                alt="CotaLab: form on the left; 3D render of a table, final measurements and materials list on the right"
+              />
+              <img
+                data-lang="es"
+                src="../assets/img/ejemplos/cotalab-resultado-es.jpg"
+                width="1400"
+                height="1462"
+                loading="lazy"
+                alt="CotaLab: formulario a la izquierda; a la derecha, render 3D de una mesa, medidas finales y lista de materiales"
+              />
+              <figcaption>
+                <span data-lang="en">Two measurements in (width and height); CotaLab works out the rest.</span
+                ><span data-lang="es">Cargué dos medidas (ancho y alto) y CotaLab calculó el resto.</span>
+              </figcaption>
+            </figure>
+
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">First feedback: mine</h3>
+                <h3 data-lang="es">El primer feedback: el mío</h3>
+                <ul>
+                  <li data-lang="en">More materials than wood and iron: MDF, laminate and glass too.</li>
+                  <li data-lang="es">Más materiales que madera y hierro: también MDF, laminado y vidrio.</li>
+                  <li data-lang="en">Different iron profiles, from 20×20 to 40×80.</li>
+                  <li data-lang="es">Distintos perfiles de hierro, de 20×20 a 40×80.</li>
+                  <li data-lang="en">Warnings when a piece could sag or be unstable.</li>
+                  <li data-lang="es">Avisos cuando un mueble se puede combar o quedar inestable.</li>
+                </ul>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">What I left out (and why)</h3>
+                <h3 data-lang="es">Qué dejé afuera (y por qué)</h3>
+                <p data-lang="en">
+                  Uploading a reference photo and drawing the piece. At this stage they were more confusing than
+                  helpful. I want to replace both with something more complete: a more personalised render.
+                </p>
+                <p data-lang="es">
+                  Subir una foto de referencia y dibujar el mueble. En esta etapa confundían más de lo que ayudaban.
+                  Quiero reemplazar las dos por algo más completo: un render más personalizado.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">My role and the AI</h3>
+                <h3 data-lang="es">Mi rol y el de la IA</h3>
+                <p data-lang="en">
+                  I define the problem, decide what goes in and what stays out, set priorities, test and publish. Claude
+                  (AI) writes the code.
+                </p>
+                <p data-lang="es">
+                  Yo defino el problema, decido qué entra y qué queda afuera, priorizo, pruebo y publico. Claude (IA)
+                  escribe el código.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">What's next</h3>
+                <h3 data-lang="es">Qué sigue</h3>
+                <ul>
+                  <li data-lang="en"><strong>Now:</strong> share it on LinkedIn and get feedback.</li>
+                  <li data-lang="es"><strong>Ahora:</strong> compartirla en LinkedIn y recibir feedback.</li>
+                  <li data-lang="en"><strong>Next:</strong> folding tables, tested with the one I am building.</li>
+                  <li data-lang="es">
+                    <strong>Después:</strong> mesas plegables, probadas con la que estoy construyendo.
+                  </li>
+                  <li data-lang="en"><strong>Later:</strong> a more personalised render.</li>
+                  <li data-lang="es"><strong>Más adelante:</strong> un render más personalizado.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="case__photos reveal">
+              <figure class="case__shot">
+                <img
+                  src="../assets/img/ejemplos/estante-detalle.jpg"
+                  width="651"
+                  height="1156"
+                  loading="lazy"
+                  alt=""
+                  data-alt-en="The shelf I built, in iron and wood."
+                  data-alt-es="El estante que hice, en hierro y madera."
+                />
+                <figcaption>
+                  <span data-lang="en">The shelf I built, in iron and wood.</span
+                  ><span data-lang="es">El estante que hice, en hierro y madera.</span>
+                </figcaption>
+              </figure>
+              <figure class="case__shot">
+                <img
+                  src="../assets/img/ejemplos/mesa-plegable.jpg"
+                  width="651"
+                  height="1156"
+                  loading="lazy"
+                  alt=""
+                  data-alt-en="The folding table, in progress at the workshop."
+                  data-alt-es="La mesa plegable, en proceso en el taller."
+                />
+                <figcaption>
+                  <span data-lang="en">The folding table, in progress at the workshop.</span
+                  ><span data-lang="es">La mesa plegable, en proceso en el taller.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="case" id="hilvan">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Product 02</span
+              ><span class="eyebrow" data-lang="es">Producto 02</span>
+              <h2>Hilván</h2>
+            </div>
+            <span class="badge" data-lang="en">Working prototype</span
+            ><span class="badge" data-lang="es">Prototipo funcional</span>
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd>
+                  <span data-lang="en">Product owner and testing</span
+                  ><span data-lang="es">Product owner y pruebas</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt>
+                <dd>
+                  <span data-lang="en">Personal product · Sewing patterns</span
+                  ><span data-lang="es">Producto personal · Moldes de costura</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>HTML · CSS · JavaScript · Claude (IA) · GitHub · Jira</dd>
+              </div>
+            </dl>
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">The problem</h3>
+                <h3 data-lang="es">El problema</h3>
+                <p data-lang="en">
+                  Standard sizes don't fit everyone, and drafting a made-to-measure pattern takes time.
+                </p>
+                <p data-lang="es">
+                  Los talles estándar no le quedan bien a todo el mundo, y hacer un molde a medida lleva tiempo.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">How I approached it</h3>
+                <h3 data-lang="es">Cómo lo encaré</h3>
+                <p data-lang="en">
+                  I researched methods and measurements before building. I started with a skirt, a T-shirt, a dress and
+                  trousers.
+                </p>
+                <p data-lang="es">
+                  Investigué métodos y medidas antes de construir. Empecé por falda, remera, vestido y pantalón.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Key decisions</h3>
+                <h3 data-lang="es">Decisiones clave</h3>
+                <p data-lang="en">
+                  Key measurements are never estimated (if one is missing, the site tells you). Real measurements are
+                  private, and visitors use a demo mode.
+                </p>
+                <p data-lang="es">
+                  Las medidas clave nunca se estiman (si falta una, la web avisa). Las medidas reales son privadas y las
+                  visitas usan un modo demo.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Where it is today</h3>
+                <h3 data-lang="es">Dónde está hoy</h3>
+                <p data-lang="en">
+                  I'm adjusting the dress and the trousers. The real test will be sewing a garment and seeing if it
+                  fits.
+                </p>
+                <p data-lang="es">
+                  Estoy ajustando vestido y pantalón. La prueba real va a ser coser una prenda y ver si calza.
+                </p>
+                <div class="btn-row">
+                  <a class="btn btn--solid" href="https://camloureiro.github.io/hilvan/" target="_blank" rel="noopener"
+                    ><span data-lang="en">Try the demo ↗ (in Spanish)</span><span data-lang="es">Probar la demo ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <figure class="case__shot reveal">
+              <img
+                src="../assets/img/ejemplos/hilvan-molde.jpg"
+                width="1600"
+                height="1078"
+                loading="lazy"
+                alt=""
+                data-alt-en="Hilván: options on the left and a skirt pattern with its measurements on the right"
+                data-alt-es="Hilván: opciones a la izquierda y, a la derecha, el molde de una falda con sus medidas"
+              />
+              <figcaption>
+                <span data-lang="en"
+                  >A skirt in demo mode, with made-up measurements. Drafting method: Fragor Atelier course.</span
+                ><span data-lang="es"
+                  >Una falda en modo demo, con medidas inventadas. Método de trazado: curso de Fragor Atelier.</span
+                >
+              </figcaption>
+            </figure>
+          </article>
+          <article class="case" id="comidas">
+            <div class="case__head reveal">
+              <span class="eyebrow" data-lang="en">Product 03</span
+              ><span class="eyebrow" data-lang="es">Producto 03</span>
+              <h2>Comidas</h2>
+            </div>
+            <span class="badge" data-lang="en">In discovery</span><span class="badge" data-lang="es">En discovery</span>
+            <dl class="case__meta reveal">
+              <div>
+                <dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt>
+                <dd><span data-lang="en">Product owner</span><span data-lang="es">Product owner</span></dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Type</span><span data-lang="es">Tipo</span></dt>
+                <dd>
+                  <span data-lang="en">Personal product · Name to be confirmed</span
+                  ><span data-lang="es">Producto personal · Nombre a confirmar</span>
+                </dd>
+              </div>
+              <div>
+                <dt><span data-lang="en">Tools</span><span data-lang="es">Herramientas</span></dt>
+                <dd>Jira · Google Docs</dd>
+              </div>
+            </dl>
+            <div class="case__body reveal">
+              <div class="case__block">
+                <h3 data-lang="en">The problem</h3>
+                <h3 data-lang="es">El problema</h3>
+                <p data-lang="en">
+                  Deciding what to eat every week, for two people who want to try new flavours and add more meals to
+                  their options.
+                </p>
+                <p data-lang="es">
+                  Decidir qué comer cada semana, con dos personas y con ganas de probar nuevos sabores y sumar más
+                  comidas al abanico de opciones.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">The idea</h3>
+                <h3 data-lang="es">La idea</h3>
+                <p data-lang="en">
+                  Profiles, ratings for ingredients and dishes, and a shopping list based on the weekly plan.
+                </p>
+                <p data-lang="es">
+                  Perfiles, puntaje de ingredientes y platos, y lista de compras según el plan semanal.
+                </p>
+              </div>
+              <div class="case__block">
+                <h3 data-lang="en">Where it is today</h3>
+                <h3 data-lang="es">Dónde está hoy</h3>
+                <p data-lang="en">Defining what goes into the first version.</p>
+                <p data-lang="es">Definiendo qué entra en la primera versión.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section section--accent">
+        <div class="wrap cta reveal">
+          <h2 class="cta__title--wide" data-lang="en"><em>Interested?</em></h2>
+          <h2 class="cta__title--wide" data-lang="es"><em>¿Te interesa?</em></h2>
+          <a class="btn" href="../contacto.html"
+            ><span data-lang="en">Drop me a line</span><span data-lang="es">Escribime</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER (igual en todas las páginas) ===== -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="../index.html" aria-label="Camila Loureiro"
+              ><span class="logo__mark" aria-hidden="true">CA<span class="logo__dot"></span>LO</span></a
+            >
+            <p class="muted" style="margin-top: 1rem; max-width: 34ch">
+              <span data-lang="en">From idea to launch.</span><span data-lang="es">De la idea al lanzamiento.</span>
+            </p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              <li>
+                <a href="../index.html"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a>
+              </li>
+              <li>
+                <a href="../casos.html"><span data-lang="en">Case studies</span><span data-lang="es">Casos</span></a>
+              </li>
+              <li>
+                <a href="index.html"><span data-lang="en">Products</span><span data-lang="es">Productos</span> </a>
+              </li>
+              <li>
+                <a href="../about.html"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a>
+              </li>
+              <li>
+                <a href="../contacto.html"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
+              </li>
+            </ul>
+          </nav>
+          <div style="display: grid; gap: 0.4rem; align-content: start">
+            <a href="https://www.linkedin.com/in/camilaloureiro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="../contacto.html"
+              ><span data-lang="en">Send me a message</span><span data-lang="es">Escribime</span></a
+            >
+            <span class="muted">Buenos Aires, Argentina</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span data-year>2026</span> Camila Loureiro ·
+            <span data-lang="en">Thought out and designed by me, built with the help of AI</span
+            ><span data-lang="es">Pensada y diseñada por mí, construida con ayuda de la IA</span></span
+          >
+          <span class="made-in"
+            ><span data-lang="en">Made in Argentina</span><span data-lang="es">Hecho en Argentina</span>
+            <svg
+              class="mate"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6.6 10.2c-1.7 3.4-1 8 1.6 10.3 1.9 1.6 5.7 1.6 7.6 0 2.6-2.3 3.3-6.9 1.6-10.3" />
+              <path d="M6.6 10.2c1.3 1.1 9.5 1.1 10.8 0-1.3-1.2-9.5-1.2-10.8 0z" />
+              <path d="M13.2 10.6 17.6 2.8" />
+              <path d="M16.6 2.4l2.1 1.1" />
+              <path d="M9 15.5c.4 1.6 1.4 2.8 2.6 3.4" /></svg
+          ></span>
+        </div>
+        <p class="footer-privacy">
+          <span data-lang="en"
+            >I use Google Analytics and cookies to see how this site is used. I don't store personal data.</span
+          ><span data-lang="es"
+            >Uso Google Analytics y cookies para saber cómo se usa esta web. No guardo datos personales.</span
+          >
+          <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener"
+            ><span data-lang="en">How Google uses this data</span
+            ><span data-lang="es">Cómo usa Google estos datos</span></a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
