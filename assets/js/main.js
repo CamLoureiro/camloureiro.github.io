@@ -5,10 +5,11 @@
    3. Animaciones al hacer scroll
    4. Formulario de contacto
    5. Año automático en el footer
-   0. Estadísticas (arriba de todo)
+   0. Estadísticas y aviso de cookies (arriba de todo)
    ========================================================= */
 
 /* ---------- 0. ESTADÍSTICAS (Google Analytics) ----------
+   Se carga solo si la persona aceptó las cookies (ver AVISO DE COOKIES).
    Solo en la web publicada: los borradores y las pruebas locales no cuentan.
    Sin señales de Google ni personalización de anuncios. */
 window.dataLayer = window.dataLayer || [];
@@ -25,16 +26,37 @@ try {
   if (yo === '0') localStorage.removeItem('modo-yo');
   soyYo = localStorage.getItem('modo-yo') === '1';
 } catch {
-  /* modo privado: se mide normal */
+  /* modo privado: no se puede leer la marca */
 }
 
-if (location.hostname === 'camloureiro.github.io' && !soyYo) {
+const GA_ID = 'G-ST2WRX3TPW';
+let midiendo = false;
+
+function startAnalytics() {
+  if (midiendo || soyYo || location.hostname !== 'camloureiro.github.io') return;
+  midiendo = true;
+  window['ga-disable-' + GA_ID] = false;
+  if (document.getElementById('ga-script')) return; // ya se había cargado en esta página
   const ga = document.createElement('script');
+  ga.id = 'ga-script';
   ga.async = true;
-  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-ST2WRX3TPW';
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.append(ga);
   gtag('js', new Date());
-  gtag('config', 'G-ST2WRX3TPW', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+}
+
+function stopAnalytics() {
+  midiendo = false;
+  window['ga-disable-' + GA_ID] = true;
+  // Borra las cookies de Analytics (las de CotaLab también: es el mismo sitio)
+  document.cookie.split('; ').forEach((cookie) => {
+    const name = cookie.split('=')[0];
+    if (!name.startsWith('_ga')) return;
+    ['', '; domain=' + location.hostname].forEach((domain) => {
+      document.cookie = name + '=; max-age=0; path=/' + domain;
+    });
+  });
 }
 
 /* Links a CotaLab (data-cotalab-link): UTMs solo en la web publicada,
@@ -48,10 +70,89 @@ document.querySelectorAll('[data-cotalab-link]').forEach((link) => {
     url.searchParams.set('utm_campaign', 'cotalab');
     link.href = url.toString();
   }
-  link.addEventListener('click', () => gtag('event', 'click_cotalab', { ubicacion }));
+  link.addEventListener('click', () => {
+    if (midiendo) gtag('event', 'click_cotalab', { ubicacion });
+  });
 });
 
 const root = document.documentElement;
+
+/* ---------- AVISO DE COOKIES (SCRUM-168) ----------
+   Barra abajo con Aceptar / Rechazar. La elección queda guardada en este
+   navegador y se comparte con CotaLab (mismo sitio); el botón "Cookies"
+   del footer la vuelve a abrir.
+   Va antes de IDIOMA para que setLanguage también traduzca su etiqueta. */
+const cookieBtns = document.querySelectorAll('[data-cookies-open]');
+let cookieChoice = null;
+try {
+  cookieChoice = localStorage.getItem('cookies');
+} catch {
+  /* modo privado: se pregunta en cada página */
+}
+
+const cookieBar = document.createElement('section');
+cookieBar.className = 'cookie-bar';
+cookieBar.hidden = true;
+cookieBar.tabIndex = -1;
+cookieBar.dataset.ariaEn = 'Cookie notice';
+cookieBar.dataset.ariaEs = 'Aviso de cookies';
+cookieBar.innerHTML = `
+  <div class="wrap">
+    <p>
+      <span data-lang="en">I use Google Analytics cookies to see how this site is used. Is that OK with you?</span>
+      <span data-lang="es">Uso cookies de Google Analytics para saber cómo se usa esta web. ¿Te parece bien?</span>
+    </p>
+    <div class="cookie-bar__actions">
+      <button class="btn btn--solid" type="button" data-cookies="no">
+        <span data-lang="en">Reject</span><span data-lang="es">Rechazar</span>
+      </button>
+      <button class="btn btn--solid" type="button" data-cookies="si">
+        <span data-lang="en">Accept</span><span data-lang="es">Aceptar</span>
+      </button>
+    </div>
+  </div>`;
+// Después del link "Ir al contenido": así el teclado llega enseguida
+document.querySelector('.skip-link').after(cookieBar);
+
+// Deja lugar abajo para que la barra no tape el final de la página
+function syncCookieSpace() {
+  root.style.setProperty('--cookie-h', cookieBar.offsetHeight + 'px');
+}
+new ResizeObserver(syncCookieSpace).observe(cookieBar);
+
+let openedFrom = null; // botón del footer que la abrió, para devolverle el foco
+function toggleCookieBar(show) {
+  cookieBar.hidden = !show;
+  syncCookieSpace();
+}
+
+cookieBar.querySelectorAll('[data-cookies]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    cookieChoice = btn.dataset.cookies;
+    try {
+      localStorage.setItem('cookies', cookieChoice);
+    } catch {
+      /* modo privado: vale solo para esta página */
+    }
+    if (cookieChoice === 'si') startAnalytics();
+    else stopAnalytics();
+    toggleCookieBar(false);
+    openedFrom?.focus({ preventScroll: true });
+    openedFrom = null;
+  });
+});
+
+cookieBtns.forEach((btn) => {
+  btn.hidden = soyYo; // en "modo yo" no se mide, no hay nada que elegir
+  btn.addEventListener('click', () => {
+    openedFrom = btn;
+    toggleCookieBar(true);
+    cookieBar.focus({ preventScroll: true });
+  });
+});
+
+if (cookieChoice === 'si') startAnalytics();
+else if (cookieChoice !== 'no' && !soyYo) toggleCookieBar(true);
 
 /* ---------- 1. IDIOMA ----------
    El idioma inicial ya se eligió en el <head> (script corto) para
