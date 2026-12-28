@@ -1994,6 +1994,35 @@ fieldset.field {
   gap: var(--space-m);
   max-width: 40rem;
 }
+/* Capturas y video de celular: dos por fila; las tres juntas desde tablet */
+.case__shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: var(--radius);
+}
+.case__photos--phone .case__shot {
+  margin-bottom: 0;
+}
+.case__photos--phone .case__shot:last-child {
+  grid-column: 1 / -1;
+  max-width: 18rem;
+}
+.case__note {
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (min-width: 48rem) {
+  .case__photos--phone {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 48rem;
+  }
+  .case__photos--phone .case__shot:last-child {
+    grid-column: auto;
+  }
+}
 .path--photo {
   align-items: start;
 }
