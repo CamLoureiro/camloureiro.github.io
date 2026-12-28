@@ -43,6 +43,7 @@ function startAnalytics() {
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.append(ga);
   gtag('js', new Date());
+  gtag('set', { idioma_web: document.documentElement.lang }); // va con todos los eventos
   gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
 }
 
@@ -59,6 +60,11 @@ function stopAnalytics() {
   });
 }
 
+// Registra una acción, solo si la persona aceptó las cookies
+function track(name, params) {
+  if (midiendo) gtag('event', name, params);
+}
+
 /* Links a CotaLab (data-cotalab-link): UTMs solo en la web publicada,
    así las pruebas y borradores no se mezclan, y evento de clic para esta propiedad. */
 document.querySelectorAll('[data-cotalab-link]').forEach((link) => {
@@ -70,9 +76,21 @@ document.querySelectorAll('[data-cotalab-link]').forEach((link) => {
     url.searchParams.set('utm_campaign', 'cotalab');
     link.href = url.toString();
   }
-  link.addEventListener('click', () => {
-    if (midiendo) gtag('event', 'click_cotalab', { ubicacion });
-  });
+  link.addEventListener('click', () => track('click_cotalab', { ubicacion }));
+});
+
+/* Otras acciones que se miden (SCRUM-170): clics a LinkedIn y a Hilván,
+   y qué desplegables de Casos se abren (nombre en data-detalle). */
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (link) {
+    const ubicacion = link.closest('.menu') ? 'menu' : link.closest('footer') ? 'footer' : 'contenido';
+    if (link.hostname === 'www.linkedin.com') track('click_linkedin', { ubicacion });
+    else if (link.pathname.startsWith('/hilvan/')) track('click_hilvan', { ubicacion });
+  }
+  const details = e.target.closest('summary')?.closest('[data-detalle]');
+  // Al hacer clic todavía figura cerrado: solo se cuenta cuando se abre
+  if (details && !details.open) track('abrir_detalle', { detalle: details.dataset.detalle });
 });
 
 const root = document.documentElement;
@@ -187,7 +205,14 @@ function setLanguage(lang) {
 }
 
 document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-  btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.setLang;
+    if (lang !== root.lang && midiendo) {
+      gtag('set', { idioma_web: lang });
+      track('cambio_idioma', { idioma_web: lang });
+    }
+    setLanguage(lang);
+  });
 });
 setLanguage(root.lang === 'es' ? 'es' : 'en');
 
